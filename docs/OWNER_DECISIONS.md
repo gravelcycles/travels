@@ -418,8 +418,8 @@ ready GPU surface. See the incident record.
 **O06 follow-up, 1 December 2026:** the owner asks “maybe bbus should be solid
 orange / brown not ‘dashed’?” Bus routes use a **solid warm orange-brown**
 line across every atlas, demo and fresh draft. Retain the existing brown hue;
-this supersedes the bus-specific long-dash pattern and the requirement that
-every transport mode have a unique line pattern. Keep explicit mode labels
+this supersedes the bus-specific long-dash pattern. Bus and train may both
+use solid lines, with their explicit mode labels
 and the matching solid Bus swatch/accessibility description. Apply the same
 style to overview, selected routes, photo/story maps, arrival and opening
 traces. The independent dotted TBD treatment still marks tentative legs;

@@ -28,9 +28,14 @@ the successful map-only local fixtures. This is responsive browser coverage,
 not physical-device certification. Fixtures remain ignored under
 `build/qa/solid-bus-20261201/`.
 
-Next: commit source/docs/generated pages, publish after latest-main integration,
-verify the Pages run and fresh public HTML/script/styles, then stop the owned
-preview server on port 4184.
+Complete. Refreshed/integrated main and published `d3e15bb` through successful
+[Pages run 46677512938](https://github.com/gravelcycles/travels/actions/runs/46677512938).
+All seven fresh public files (catalog, all four journey/demo pages, `app.js`
+and `styles.css`) match the tested release bytes. A fresh public guest browser
+shows the continuous brown Oradea–Cluj line, matching row/key samples and the
+accessible “Bus, solid line” cue, without captured console errors. Temporary
+viewport overrides are reset, the owned preview server is stopped and the
+main working checkout is synchronized. No requested work remains.
 
 ## Final Romanian stops — 1 December 2026
 
