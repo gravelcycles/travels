@@ -1,5 +1,18 @@
 # Changelog
 
+## 1 December 2026 — Heading East ends in Timișoara
+
+- Set the final stays to Oradea 19–22 November, Cluj-Napoca 22–23,
+  Sighișoara 23–26 (interpreting the typed “36” from Brașov's arrival),
+  Brașov 26–28, Arad 28–29 and Timișoara 29 November–2 December.
+- End the trip in Timișoara, removing the separate Sibiu stay and planned
+  onward tail from the map and navigation. The final Romanian legs are
+  trains except Oradea–Cluj FlixBus, as clarified by the owner.
+- Reuse reviewed rail geometry, split at the existing Arad station vertex,
+  preserve all 34 unaffected lines and every saved media/editorial record.
+  The [trip record](docs/HEADING_EAST.md#final-romanian-stops--1-december-2026)
+  owns current facts and provenance; shared viewer behavior is unchanged.
+
 ## 20 November 2026 — Keep map stop groups local
 
 - Fixed a chain of nearby stops merging distant places under the final

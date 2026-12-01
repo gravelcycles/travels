@@ -126,8 +126,9 @@ range with its contrast and upright orientation preserved.
 Timestamp insertion also accepts older yearless still labels within their owning
 event's calendar range, without rewriting saved photo labels or order.
 
-Heading East exercises the shared city-stay contract with twenty dated stays through
-Cluj-Napoca, 23 November 2026, fourteen undated stays and 53 reconstructed route legs. Extensions remain
+Heading East exercises the shared city-stay contract with 24 dated stays through
+Timișoara, 2 December 2026, and 36 reconstructed route legs. It has no TBD tail.
+Itinerary updates remain
 content-only; see [its intake and route evidence](HEADING_EAST.md).
 Its [chronological city photo order](HEADING_EAST.md#chronological-city-albums--12-october-2026)
 uses the existing album-order overrides, with no shared renderer change.
@@ -257,6 +258,11 @@ The [20 November update](HEADING_EAST.md#slovakia-hungary-and-romania-update--20
 confirms Bratislava, Budapest, Oradea and Cluj-Napoca (22–23 November after the
 owner's correction), then adds undated Sighișoara and Brașov before Sibiu.
 FlixBus reaches Cluj; the next three legs use researched railway corridors.
+The [1 December final itinerary](HEADING_EAST.md#final-romanian-stops--1-december-2026)
+confirms the remaining dates, replaces the Sibiu stay with Arad, and ends
+in Timișoara on 2 December. All final Romanian legs are trains except the
+retained Oradea–Cluj FlixBus. It removes the planned onward tail and unused
+map geometry while preserving saved media and earlier reviewed lines.
 Route order, dates and network provenance remain trip content. The Vienna
 [28 October access correction](HEADING_EAST.md#vienna-access-correction--28-october-2026)
 uses bus 110 to Tolmezzo, bus 100 to Udine, then ÖBB Railjet to Vienna. The

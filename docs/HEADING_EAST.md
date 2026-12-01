@@ -1,6 +1,78 @@
 # Backpacking Europe: Heading East
 
+## Final Romanian stops — 1 December 2026
+
+Owner direction: “we're ending the trip in timisoara”, followed by the final
+stay dates below. The same-task clarification, “everything by train except
+oradea to cluj”, confirms train for the remaining Romanian legs and retains
+the existing FlixBus leg to Cluj-Napoca. No departure or precise railway
+corridor was supplied.
+
+| Stay | Arrival–departure, 2026 |
+| --- | --- |
+| Oradea | 19–22 November |
+| Cluj-Napoca | 22–23 November |
+| Sighișoara | 23–26 November |
+| Brașov | 26–28 November |
+| Arad | 28–29 November |
+| Timișoara | 29 November–2 December |
+
+The typed Sighișoara end “36” is interpreted as **26 November**, matching
+Brașov's supplied arrival; this is a recorded typo interpretation, not a
+separate owner-confirmed correction. Timișoara is the final stay and `endDate`
+becomes **2 December 2026**. Remove the separate Sibiu stay and all planned
+stays after Timișoara, with their unused routes, geometry and itinerary places.
+This supersedes the 20 November onward/TBD plan and the itinerary summary
+below. Retain existing stay IDs and all traveler copy, media, album order,
+photo pins and overrides; Arad receives its own new stable stay ID. A railway
+passing through a city does not add a stay there.
+
+Acceptance: 24 dated stays ending Sighișoara → Brașov → Arad → Timișoara,
+no TBD tail or southward map extension, and no navigation after Timișoara.
+Check transfer-date matching into each arriving city, the cross-month final
+range, network geometry and desktop/phone navigation. Implementation,
+verification and publication status live in
+[WIP](../WIP.md#final-romanian-stops--1-december-2026).
+
+The final map has **24 stays and 36 legs (29 rail, seven bus)**. All 34
+unaffected route lines are unchanged. Brașov → Arad joins the reviewed
+Brașov–Sibiu line to the Sibiu–Arad prefix of the former Timișoara leg;
+Arad → Timișoara reuses its remaining suffix, including the reviewed local
+OSM railway graph. The Sibiu join is identical and Arad splits at an existing
+station vertex: no connector, rerouting or resimplification is introduced.
+Measured lengths are **474.4 km** to Arad and **63.7 km** to Timișoara.
+Sibiu remains only a shaping anchor in the representative rail corridor,
+without a stay or an asserted transfer.
+
+[MÁV's Arad route table](https://www.mavcsoport.hu/sites/default/files/upload/page/nk_mnr_arad.pdf)
+supports the Brașov–Sibiu–Simeria–Arad and Arad–Timișoara topology. It is used
+as corridor evidence, not a date-specific timetable result. The owner confirms
+the mode; the exact train, track, routing and transfers remain unrecorded.
+[CFR's November works notice](https://www.cfrcalatori.ro/comunicate/modificari-in-circulatia-trenurilor-ca-urmare-a-lucrarilor-efectuate-de-catre-cfr-sa-pe-sectiunea-sag-aradu-nou/)
+ends before the supplied 29 November leg and is not evidence of a replacement
+bus on that date. Original provider queries, source hashes and local graph
+provenance remain nested in the [route manifest](../content/route-sources/backpacking-europe-heading-east.json),
+alongside the exact derivation and split vertex. Geometry input counts and
+distances for the derived legs refer to the already reviewed slices; the
+original unsimplified response diagnostics stay in their source provenance.
+No photo, saved-place, video or override source changes are required.
+
+Verification: all **974 tests**, the production build and strict route build
+pass (36 lines preserved, zero warnings). Source comparisons confirm all 34
+unaffected lines, retained place records, traveler copy and media are unchanged;
+the final two lines exactly reproduce their reviewed source slices. Transfer
+matching now reaches the arriving city on 23, 26, 28 and 29 November and keeps
+2 December within Timișoara. Desktop/390 px internal-browser checks show the
+six supplied date/mode rows, Arad's map/travel details, the final empty-media
+state and disabled Next navigation without captured console errors. This is
+responsive local-preview coverage, not physical-device or exact-service
+certification. Publication remains pending in the linked WIP entry.
+
 ## Slovakia, Hungary and Romania update — 20 November 2026
+
+Historical release receipt: the onward order, undated tail, end date and counts
+are superseded by [the final Romanian stops](#final-romanian-stops--1-december-2026).
+Retained earlier dates, mode evidence and geometry provenance remain relevant.
 
 Owner direction: “some dates have solidified and some routes have changed
 slightly … figure out train/buses accordingly”. Confirm Bratislava **13–14
@@ -522,14 +594,15 @@ Forni di Sopra (23–29 October) → Vienna (29 October–1 November) →
 Warsaw (2–6 November, via Kraków) → Kraków (6–10 November) →
 Zakopane (10–13 November) → Bratislava
  (13–14 November) → Budapest (14–19 November) → Oradea (19–22 November) →
-Cluj-Napoca (22–23 November) → Sighișoara → Brașov → Sibiu → Timișoara →
-Belgrade → Zagreb → Ljubljana → Lake Bled
-→ Split → Dubrovnik → Sarajevo → Ohrid → Qeparo → Athens.
+Cluj-Napoca (22–23 November) → Sighișoara (23–26 November) →
+Brașov (26–28 November) → Arad (28–29 November) →
+Timișoara (29 November–2 December), where the trip ends.
 
-Forni through Cluj-Napoca are supplied city stays with no TBD flag.
-`endDate` is 23 November; all fourteen stays from Sighișoara remain undated/TBD.
+All 24 stays are dated, without a TBD tail. `endDate` is 2 December 2026.
+The [1 December final itinerary](#final-romanian-stops--1-december-2026)
+supersedes the Sibiu stay and the planned continuation beyond Timișoara.
 The [20 November update](#slovakia-hungary-and-romania-update--20-november-2026)
-owns the current Slovakia/Hungary/Romania dates and route selection; the
+retains the Slovakia/Hungary dates and earlier Romanian route evidence; the
 [11 November correction](#kraków-and-zakopane-dates--11-november-2026) retains
 the Poland dates and Poprad connection.
 Retain the original eleven
@@ -544,9 +617,8 @@ passes through Mestre; no specific train departure has been selected here.
 | Zakopane | Researched Kraków–Zakopane rail candidate (11 November addition) |
 | Bratislava | FlixBus from Zakopane to Poprad, then rail from Poprad-Tatry (owner follow-up, 11 November; supersedes direct Kraków route) |
 | Budapest | Remaining retained Bratislava–Štúrovo–Vác railway |
-| Ljubljana | Rail from Zagreb via Dobova and Zidani Most |
-| Lake Bled | Retain Ljubljana–Kranj–Lesce-Bled rail plus local bus |
-| Split | Retain Bled–Lesce local bus; reverse reviewed rail through Ljubljana to Zagreb, then retain Zagreb–Split rail |
+| Arad | Representative retained rail via Făgăraș, Sibiu, Vințu de Jos and Simeria; no Sibiu stay |
+| Timișoara | Reviewed Arad–Timișoara railway suffix; final stay through 2 December |
 
 ### Matching Forni bus corridors — 28 October follow-up
 

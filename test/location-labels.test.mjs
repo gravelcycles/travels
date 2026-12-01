@@ -8,6 +8,9 @@ import '../dist/assets/location-labels.js';
 const { groupsForJourney, dayText, overlaps, crossesRoute, clusterGroups, placePin } = globalThis.JOURNEY_ATLAS_LOCATION_LABELS;
 const { data, routes } = loadContent(new URL('../', import.meta.url).pathname);
 const overrides = readOverrides(new URL('../', import.meta.url).pathname);
+// Retain the original Salzburg/Qeparo failure after the real itinerary ends in
+// Timișoara. This is map-only historical fixture data, never public trip content.
+const novemberHeadingEastGroups = JSON.parse(fs.readFileSync(new URL('./fixtures/location-labels/heading-east-20261120.json', import.meta.url), 'utf8'));
 function helpers(journey) {
   const place = id => journey.places.find(p => p.id === id);
   return { destinationForDay: day => place(day.destinationId || day.placeId),
@@ -78,8 +81,10 @@ function europeProjection(zoom=3) {
   return ([lng,lat])=>({x:400+(lng-15)/360*scale,y:300+(y(lat)-y(47))*scale});
 }
 
-test('Heading East never clusters Salzburg with the distant final Qeparo origin at wide zoom', () => {
-  const journey=data.journeys.find(j=>j.id==='backpacking-europe-heading-east'),groups=groupsForJourney(journey,helpers(journey),null,'journey');
+test('current and November Heading East maps keep Salzburg previews local at wide zoom', () => {
+  const journey=data.journeys.find(j=>j.id==='backpacking-europe-heading-east'),current=groupsForJourney(journey,helpers(journey),null,'journey');
+  assert.ok(novemberHeadingEastGroups.some(g=>g.name==='Qeparo'),'Retain the reported distant-origin regression');
+  for(const groups of [current,novemberHeadingEastGroups]){
   for(const zoom of [2.5,3,3.25,3.5,4])for(const spacing of [40,52]){
     const project=europeProjection(zoom),clustered=clusterGroups(groups,project,spacing),salzburg=clustered.find(c=>c.days.some(d=>d.title==='Salzburg'));
     assert.ok(!salzburg.members.some(m=>m.name==='Qeparo'),'The final origin must not inherit an unrelated city preview');
@@ -87,7 +92,8 @@ test('Heading East never clusters Salzburg with the distant final Qeparo origin 
       const anchor=project(cluster.coordinate),point=project(member.coordinate);
       assert.ok(Math.abs(point.x-anchor.x)<spacing&&Math.abs(point.y-anchor.y)<spacing,'A marker can only represent nearby destinations');
     }
-    assert.deepEqual(new Set(clustered.flatMap(c=>c.days.map(d=>d.id))),new Set(journey.days.map(d=>d.id)));
+    assert.deepEqual(new Set(clustered.flatMap(c=>c.days.map(d=>d.id))),new Set(groups.flatMap(g=>g.days.map(d=>d.id))));
+  }
   }
 });
 
@@ -193,7 +199,7 @@ function previewFixture({groups:initialGroups,project=([x,y])=>({x,y})}={}) {
 }
 
 test('a Salzburg preview highlights a local pin and clears without highlighting or opening a card at Qeparo', () => {
-  const journey=data.journeys.find(j=>j.id==='backpacking-europe-heading-east'),groups=groupsForJourney(journey,helpers(journey),null,'journey');
+  const groups=novemberHeadingEastGroups;
   const salzburg=groups.find(g=>g.name==='Salzburg'),qeparo=groups.find(g=>g.name==='Qeparo'),project=europeProjection(3),f=previewFixture({groups,project});
   f.controller.setPreview([salzburg.days[0].id],{show:true});
   const active=f.pins.filter(pin=>pin.button.classList.contains('is-preview'));

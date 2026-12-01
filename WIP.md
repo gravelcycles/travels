@@ -1,5 +1,41 @@
 # Current workstreams
 
+## Final Romanian stops — 1 December 2026
+
+Authorized: end Heading East in Timișoara, **29 November–2 December**; retain
+Oradea **19–22 November** and Cluj **22–23**; set Sighișoara **23–26** (typed
+“23–36”, interpreted from Brașov's arrival), Brașov **26–28** and new Arad
+**28–29**. Owner clarification: “everything by train except oradea to cluj”.
+Remove the Sibiu stay and planned onward tail. Preserve saved media/copy,
+stable retained IDs and reviewed unaffected geometry. The
+[trip record](docs/HEADING_EAST.md#final-romanian-stops--1-december-2026)
+owns the dates, scope, interpretation and supersession.
+
+Implemented on `codex/heading-east-finale-20261201`, base `a510857`, still
+matching freshly refreshed remote main. There are 24 dated stays and 36 legs
+(29 rail, seven bus). Both final lines derive from reviewed geometry without
+moving a coordinate; all 34 other lines, retained places/IDs/copy and every
+photo, saved-place, video and override source are preserved. Unused onward
+places and all retired leg/manifest/geometry entries are removed. Current
+trip, framework, feature and journey/route guidance is reconciled. The original
+Qeparo clustering failure remains in a map-only historical test fixture after
+its planned stay is removed from the actual trip.
+
+Verified: all **974 tests**, strict route build (36 preserved, zero warnings),
+production build and diff checks pass. The initial sandbox-only full run hit
+loopback permission errors; the full run with server access passes. Target
+browser review at 1440 × 1000 and 390 × 844 confirms all final date/mode rows,
+Arad's full rail corridor, travel details, map return, deliberate empty-media
+state and Timișoara's disabled Next control. No console errors captured in
+the successful local preview (`photoSource=local`); responsive checks do not
+certify a physical phone or a date-specific train. Photo-manifest comparisons
+confirm no media belongs to removed stays; protected-media eligibility and
+Worker indexes are unchanged. No shared viewer change or media upload is needed.
+
+Next: commit the source/docs/generated output, push the checked update to main,
+verify the Pages deployment and compare fresh public HTML/data with the release.
+The owned preview server is on port 4184; stop it after verification.
+
 ## Unrelated Qeparo marker highlight — 20 November 2026
 
 Owner report: Qeparo's dot highlights while previewing unrelated parts of
@@ -47,6 +83,9 @@ viewport overrides are reset and the local review server is stopped.
 No implementation or publication work remains for this correction.
 
 ## Slovakia, Hungary and Romania update — 20 November 2026
+
+Historical delivery receipt. Its onward/TBD order, last date and total counts
+are superseded by [the final Romanian stops](#final-romanian-stops--1-december-2026).
 
 Authorized: confirm Bratislava 13–14 November, Budapest 14–19 and Oradea
 19–22; add Cluj-Napoca 22–23 via FlixBus (owner follow-up supersedes the

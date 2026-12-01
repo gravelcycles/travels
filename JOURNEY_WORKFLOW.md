@@ -206,6 +206,12 @@ Heading East's Salzburg → Innsbruck → Bolzano → Venice extension uses this
 Its [later Romania update](docs/HEADING_EAST.md#slovakia-hungary-and-romania-update--20-november-2026)
 shows confirming existing undated stays and inserting new cities before the
 remaining undated tail without moving any saved media or inventing dates.
+Its [final Romanian itinerary](docs/HEADING_EAST.md#final-romanian-stops--1-december-2026)
+shows confirming the remaining stays and ending a trip earlier than its old
+plan: keep retained stay IDs and media, add Arad as a new stay, remove obsolete
+tail events and their unused places/legs/geometry/manifest entries, and update
+both machine and displayed end dates. A former stay used only as a rail
+shaping anchor does not become a visit or asserted transfer.
 
 Studio's Stop copy edits city titles and stories; Trip plan edits arrival and
 departure dates and adds city stops. Adjust both sides of a changed transfer date. Changing the trip

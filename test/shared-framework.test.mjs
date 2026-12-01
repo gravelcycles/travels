@@ -338,7 +338,7 @@ test('photo intake skips undated TBD entries for the reference, demo and a fresh
   }
   const city = data.journeys.find(j => j.id === 'backpacking-europe-heading-east');
   const config = photoImportConfig(root, data, { journey: city.id });
-  assert.equal(config.daysByDate.size, 84);
+  assert.equal(config.daysByDate.size, 93);
   assert.equal(config.daysByDate.get('2026-09-30').title, 'Düsseldorf');
   assert.equal(config.daysByDate.get('2026-10-24').title, 'Forni di Sopra');
   assert.equal(config.daysByDate.get('2026-10-30').title, 'Vienna');
@@ -350,8 +350,10 @@ test('photo intake skips undated TBD entries for the reference, demo and a fresh
   assert.equal(config.daysByDate.get('2026-11-14').title, 'Budapest');
   assert.equal(config.daysByDate.get('2026-11-19').title, 'Oradea');
   assert.equal(config.daysByDate.get('2026-11-22').title, 'Cluj-Napoca');
-  assert.equal(config.daysByDate.get('2026-11-23').title, 'Cluj-Napoca');
-  assert.equal(config.daysByDate.has('2026-11-24'), false);
+  for (const [date,title] of [['2026-11-23','Sighișoara'],['2026-11-26','Brașov'],['2026-11-28','Arad'],['2026-11-29','Timișoara'],['2026-12-02','Timișoara']]) {
+    assert.equal(config.daysByDate.get(date).title,title);
+  }
+  assert.equal(config.daysByDate.has('2026-12-03'), false);
 });
 
 test('full-trip Replay stays inaccessible while arrival works for reference, demo and populated city draft', t => {
@@ -1597,12 +1599,13 @@ test('day visibility uses trip-local dates, including today, ongoing stays and d
 test('Heading East groups the real city stays without inventing onward dates or changing confirmation', () => {
   const journey = loadContent(repo).data.journeys.find(j => j.id === 'backpacking-europe-heading-east');
   const utils = globalThis.JOURNEY_ATLAS_UTILS, now = new Date('2026-10-11T12:00:00Z');
-  assert.deepEqual(utils.planningCounts(journey, now), {past:8,locked:12,tbd:14});
+  assert.deepEqual(utils.planningCounts(journey, now), {past:8,locked:16,tbd:0});
+  assert.deepEqual(utils.planningCounts(journey, new Date('2026-12-01T12:00:00Z')), {past:24,locked:0,tbd:0});
   const snapshot = JSON.stringify(journey);
   const locked = utils.projectPlanning(journey, {past:false,locked:true,tbd:false}, now);
-  assert.deepEqual(locked.days.map(day => day.title), ['Innsbruck','Bolzano','Venice','Forni di Sopra','Vienna','Warsaw','Kraków','Zakopane','Bratislava','Budapest','Oradea','Cluj-Napoca']);
-  assert.deepEqual(locked.days.map(day => day.number), [9,10,11,12,13,14,15,16,17,18,19,20]);
-  assert.equal(locked.segments.length, 21);
+  assert.deepEqual(locked.days.map(day => day.title), ['Innsbruck','Bolzano','Venice','Forni di Sopra','Vienna','Warsaw','Kraków','Zakopane','Bratislava','Budapest','Oradea','Cluj-Napoca','Sighișoara','Brașov','Arad','Timișoara']);
+  assert.deepEqual(locked.days.map(day => day.number), [9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24]);
+  assert.equal(locked.segments.length, 25);
   assert.ok(locked.places.some(place => place.name === 'Zawiercie'), 'transfer survives the confirmed-stay projection');
   assert.ok(!locked.places.some(place => /Athens|Prague/.test(place.name)));
   assert.equal(JSON.stringify(journey), snapshot);

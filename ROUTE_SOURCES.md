@@ -132,11 +132,17 @@ visible in the stories. All precise private accommodation data stays local.
 
 See [the researched itinerary and limitations](docs/HEADING_EAST.md) and
 [its preserved route manifest](content/route-sources/backpacking-europe-heading-east.json).
-The 53 legs (33 rail, 20 bus) use preserved OSM network reconstructions.
+The 36 legs (29 rail, seven bus) use preserved OSM network reconstructions.
+The [1 December final itinerary](docs/HEADING_EAST.md#final-romanian-stops--1-december-2026)
+ends in Timișoara on 2 December, with Arad before it and no separate Sibiu stay
+or planned onward tail. All remaining Romanian legs are trains except the
+Oradea–Cluj FlixBus. The final two rail lines join/split reviewed geometry at
+identical Sibiu and Arad vertices; all 34 unaffected lines are unchanged.
+Exact trains and transfers are unrecorded; Sibiu is only a shaping anchor.
 The [20 November update](docs/HEADING_EAST.md#slovakia-hungary-and-romania-update--20-november-2026)
 replaces Oradea–Sibiu with FlixBus to Cluj-Napoca, then rail through Sighișoara
-and Brașov to Sibiu. The corrected Cluj dates are 22–23 November; later stays
-remain undated. All 49 retained lines are unchanged. Terminal choices and
+and Brașov. The corrected Cluj dates remain 22–23 November; its later undated
+tail is superseded by the final itinerary above. Terminal choices and
 departures remain unconfirmed; bus road endpoints are separate from rail pins.
 The [1 November correction](docs/HEADING_EAST.md#vienna-and-poland-dates--1-november-2026)
 replaces Wrocław with the researched Vienna–Břeclav–Bohumín–Kraków trains,

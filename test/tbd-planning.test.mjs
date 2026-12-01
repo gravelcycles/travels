@@ -11,13 +11,13 @@ const {data,routes}=loadContent(root);
 const j=data.journeys.find(j=>j.id==='backpacking-europe-heading-east');
 const utils=globalThis.JOURNEY_ATLAS_UTILS;
 
-test('confirmed stays through Cluj retain the revised Romanian order, undated tail and reviewed transport geometry',()=>{
+test('Heading East ends in Timișoara with confirmed Romanian dates and reviewed train corridors',()=>{
  const pending=j.days.slice(12);
- assert.deepEqual(pending.map(d=>d.title),['Vienna','Warsaw','Kraków','Zakopane','Bratislava','Budapest','Oradea','Cluj-Napoca','Sighișoara','Brașov','Sibiu','Timișoara','Belgrade','Zagreb','Ljubljana','Lake Bled','Split','Dubrovnik','Sarajevo','Ohrid','Qeparo','Athens']);
- assert.deepEqual(pending.slice(0,8).map(d=>[d.calendarDate,d.calendarEndDate,d.planningStatus]),[['2026-10-29','2026-11-01',undefined],['2026-11-02','2026-11-06',undefined],['2026-11-06','2026-11-10',undefined],['2026-11-10','2026-11-13',undefined],['2026-11-13','2026-11-14',undefined],['2026-11-14','2026-11-19',undefined],['2026-11-19','2026-11-22',undefined],['2026-11-22','2026-11-23',undefined]]);
- assert.ok(pending.slice(8).every(d=>d.planningStatus==='tbd' && !d.calendarDate && !d.calendarEndDate));
- assert.equal(j.days.length,34);assert.equal(j.endDate,'2026-11-23');
- assert.equal(j.segments.length,53);
+ assert.deepEqual(pending.map(d=>d.title),['Vienna','Warsaw','Kraków','Zakopane','Bratislava','Budapest','Oradea','Cluj-Napoca','Sighișoara','Brașov','Arad','Timișoara']);
+ assert.deepEqual(pending.map(d=>[d.calendarDate,d.calendarEndDate,d.planningStatus]),[['2026-10-29','2026-11-01',undefined],['2026-11-02','2026-11-06',undefined],['2026-11-06','2026-11-10',undefined],['2026-11-10','2026-11-13',undefined],['2026-11-13','2026-11-14',undefined],['2026-11-14','2026-11-19',undefined],['2026-11-19','2026-11-22',undefined],['2026-11-22','2026-11-23',undefined],['2026-11-23','2026-11-26',undefined],['2026-11-26','2026-11-28',undefined],['2026-11-28','2026-11-29',undefined],['2026-11-29','2026-12-02',undefined]]);
+ assert.ok(j.days.every(d=>d.planningStatus!=='tbd'));
+ assert.equal(j.days.length,24);assert.equal(j.endDate,'2026-12-02');
+ assert.equal(j.dates,'1 Sep – 2 Dec 2026');assert.equal(j.segments.length,36);
  assert.equal(utils.eventForDate(j,'2026-10-23').title,'Forni di Sopra');
  assert.equal(utils.eventForDate(j,'2026-10-29').title,'Vienna');
  assert.equal(utils.eventForDate(j,'2026-11-01').title,'Vienna');
@@ -30,11 +30,13 @@ test('confirmed stays through Cluj retain the revised Romanian order, undated ta
  assert.equal(utils.eventForDate(j,'2026-11-14').title,'Budapest');
  assert.equal(utils.eventForDate(j,'2026-11-19').title,'Oradea');
  assert.equal(utils.eventForDate(j,'2026-11-22').title,'Cluj-Napoca');
- assert.equal(utils.eventForDate(j,'2026-11-23').title,'Cluj-Napoca','An undated onward stay must not claim a capture date');
- assert.equal(utils.eventForDate(j,'2026-11-24'),undefined);
+ for(const [date,title] of [['2026-11-23','Sighișoara'],['2026-11-26','Brașov'],['2026-11-28','Arad'],['2026-11-29','Timișoara'],['2026-12-01','Timișoara'],['2026-12-02','Timișoara']]){
+  assert.equal(utils.eventForDate(j,date).title,title,'Final transfer dates belong to the arriving city');
+ }
+ assert.equal(utils.eventForDate(j,'2026-12-03'),undefined);
  const manifest=JSON.parse(fs.readFileSync(new URL('../content/route-sources/backpacking-europe-heading-east.json',import.meta.url)));
  const legs=pending.flatMap(d=>d.segmentIds.map(id=>j.segments.find(s=>s.id===id)));
- assert.equal(legs.filter(s=>s.mode==='train').length,19);assert.equal(legs.filter(s=>s.mode==='bus').length,17);
+ assert.equal(legs.filter(s=>s.mode==='train').length,15);assert.equal(legs.filter(s=>s.mode==='bus').length,4);
  for(const s of legs){
   const coords=routes[s.id],p=manifest.segments[s.id].provenance;
   assert.equal(manifest.segments[s.id].strategy,'preserve');assert.ok(coords.length>20);
@@ -59,10 +61,8 @@ test('confirmed stays through Cluj retain the revised Romanian order, undated ta
   assert.ok(Math.abs(s.distanceKm-p.distanceKm)<.051);
   if(s.mode==='bus'){assert.match(p.provider,/OSRM/);assert.equal(p.profile,'driving');assert.ok((p.requestUrls||[p.requestUrl]).every(url=>url.includes('overview=full')&&url.includes('geometries=geojson')));}
  }
- // The moved Slovenian stays retain the direct Sava rail corridor, then
- // return through Lesce/Ljubljana/Zagreb without creating another Zagreb stay.
- assert.ok(legs.find(s=>s.id.endsWith('-zagreb-ljubljana')).distanceKm<160);
- assert.ok(legs.find(s=>s.id.endsWith('-lesce-zagreb')).distanceKm<220);
+ assert.ok(!j.days.some(d=>/Sibiu|Belgrade|Zagreb|Ljubljana|Lake Bled|Split|Dubrovnik|Sarajevo|Ohrid|Qeparo|Athens/.test(d.title)));
+ assert.ok(!j.places.some(p=>/Sibiu|Belgrade|Zagreb|Ljubljana|Lesce|Lake Bled|Split|Dubrovnik|Sarajevo|Ohrid|Qeparo|Athens|Tirana|Skopje|Sarandë|Novi Pazar/.test(p.name)),'Unused onward places cannot expand the overview');
  const forni=j.days[11];
  assert.deepEqual([forni.title,forni.calendarDate,forni.calendarEndDate],['Forni di Sopra','2026-10-23','2026-10-29']);
  assert.equal(forni.planningStatus,undefined);
@@ -125,11 +125,12 @@ test('confirmed stays through Cluj retain the revised Romanian order, undated ta
    assert.ok(line.every(point=>offset(point,other)<.35),`Bus ${service} must not invent a different corridor on return`);
  }
  assert.ok(j.segments.find(s=>s.id.endsWith('-udine-tolmezzo')).distanceKm<51);
- const romanian=j.days.slice(19,23).flatMap(day=>day.segmentIds.map(id=>j.segments.find(s=>s.id===id)));
- assert.deepEqual(romanian.map(s=>s.mode),['bus','train','train','train']);
- assert.deepEqual(romanian.map(s=>placeName(s.to)),['Cluj-Napoca','Sighișoara','Brașov','Sibiu']);
- assert.deepEqual(romanian.slice(1).map(s=>s.via.map(p=>p.name)),[['Teiuș'],['Racoș'],['Făgăraș']]);
- for(const old of ['tolmezzo-carnia','carnia-tarvisio','tarvisio-boscoverde','boscoverde-vienna','vienna-wroclaw','wroclaw-warsaw','krakow-bratislava','oradea-sibiu']) {
+ const romanian=j.days.slice(19).flatMap(day=>day.segmentIds.map(id=>j.segments.find(s=>s.id===id)));
+ assert.deepEqual(romanian.map(s=>s.mode),['bus','train','train','train','train']);
+ assert.deepEqual(romanian.map(s=>placeName(s.to)),['Cluj-Napoca','Sighișoara','Brașov','Arad','Timișoara']);
+ assert.deepEqual(romanian.slice(1).map(s=>(s.via||[]).map(p=>p.name)),[['Teiuș'],['Racoș'],['Făgăraș','Sibiu','Vințu de Jos','Simeria'],[]]);
+ assert.deepEqual(routes[romanian.at(-2).id].at(-1),routes[romanian.at(-1).id][0],'The final railway legs meet at the existing Arad station vertex');
+ for(const old of ['tolmezzo-carnia','carnia-tarvisio','tarvisio-boscoverde','boscoverde-vienna','vienna-wroclaw','wroclaw-warsaw','krakow-bratislava','oradea-sibiu','brasov-sibiu','sibiu-timisoara','timisoara-belgrade']) {
   const id='backpacking-europe-heading-east-'+old;
   assert.ok(!j.segments.some(s=>s.id===id));
   assert.equal(routes[id],undefined); assert.equal(manifest.segments[id],undefined);
@@ -141,11 +142,16 @@ test('confirmed stays through Cluj retain the revised Romanian order, undated ta
   assert.equal(incoming.at(-1).to,day.destinationId);
  }
  assert.deepEqual(new Set(j.days.flatMap(d=>d.segmentIds)),new Set(j.segments.map(s=>s.id)));
+ assert.deepEqual(new Set(Object.keys(manifest.segments)),new Set(j.segments.map(s=>s.id)));
+ assert.deepEqual(new Set(Object.keys(routes).filter(id=>id.startsWith(j.id+'-'))),new Set(j.segments.map(s=>s.id)),'Removed routes stay out of public geometry');
 });
 
 test('date resizing preserves undated city and calendar-day tails',()=>{
- const shifted=resizeCalendar(j,'2026-09-02','2026-11-24','itinerary');
- assert.deepEqual(shifted.days.slice(20),j.days.slice(20));
+ const tail={id:'fixture-undated-city',number:25,title:'Undecided city',planningStatus:'tbd',date:'TBD',text:'',segmentIds:[]};
+ const city={...structuredClone(j),days:[...structuredClone(j.days),tail]};
+ const shifted=resizeCalendar(city,'2026-09-02','2026-12-03','itinerary');
+ assert.deepEqual(shifted.days.at(-1),tail);
+ assert.equal(shifted.days.at(-2).calendarEndDate,'2026-12-03');
  assert.equal(shifted.days[11].calendarEndDate,'2026-10-30');
  assert.equal(shifted.days[12].calendarEndDate,'2026-11-02');
  assert.equal(shifted.days[13].calendarDate,'2026-11-03');
