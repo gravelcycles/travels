@@ -1,5 +1,37 @@
 # Current workstreams
 
+## Solid bus routes — 1 December 2026
+
+Owner direction: “maybe bbus should be solid orange / brown not ‘dashed’?”
+Apply the shared solid warm-brown Bus line and matching swatches/accessible
+legend description to every atlas, demo and fresh draft. Retain separate
+dotted TBD styling and reviewed geometry. The
+[O06 correction](docs/OWNER_DECISIONS.md#standing-decisions-and-acceptance-checks)
+owns scope and supersession.
+
+Implemented on `codex/solid-bus-routes-20261201`, base `3db3639`: shared Bus
+paint is solid `#a85c00`, the legend cue says solid and the CSS samples match.
+No trip data, geometry, private media or Worker indexes change. O06, the
+principles, framework, feature inventory and route workflow are reconciled.
+Route harnesses now read the actual production mode styles; the new shared
+regression checks reference/city/demo/fresh Bus paint, context/focus, the
+accessible legend and independent TBD dash/casing behavior.
+
+Verified: all **975 tests**, production build and diff checks pass. Internal
+browser checks at 1440 × 1000 and 390 × 844 cover Heading East's Oradea–Cluj
+line, the reference's Bellagio–Como Bus, Alpine demo and an independently
+created empty then populated city draft. Confirmed Bus lines and row/key
+samples are continuous brown, the accessible cue says solid, other transport
+patterns remain and the populated draft's tentative Bus still has its dotted
+confidence treatment and separate TBD key. No captured console errors in
+the successful map-only local fixtures. This is responsive browser coverage,
+not physical-device certification. Fixtures remain ignored under
+`build/qa/solid-bus-20261201/`.
+
+Next: commit source/docs/generated pages, publish after latest-main integration,
+verify the Pages run and fresh public HTML/script/styles, then stop the owned
+preview server on port 4184.
+
 ## Final Romanian stops — 1 December 2026
 
 Authorized: end Heading East in Timișoara, **29 November–2 December**; retain

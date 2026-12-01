@@ -28,7 +28,9 @@ Specific current decisions and their supersessions are recorded there.
   in their transport colors, with greater width and full opacity. Keep those
   colors, width and opacity after arrival playback, skipping and city framing,
   and during route inspection so the map key remains consistent.
-- Line patterns should remain distinguishable without relying only on color.
+- Keep transport labels alongside matching line samples. Bus uses solid warm
+  orange-brown under [O06](docs/OWNER_DECISIONS.md#standing-decisions-and-acceptance-checks);
+  other mode patterns and the independent dotted TBD treatment remain.
 - Every shared feature change must also work on the demo page.
 - Preserve private photo originals; publish reviewed, optimized derivatives.
 - Keep human-edited photo and route overrides as readable JSON sources; treat

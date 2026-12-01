@@ -7,6 +7,10 @@ export function viewerFunction(name) {
   const start = source.indexOf(`  function ${name}(`);
   return source.slice(start, source.indexOf('\n  function ', start + 1));
 }
+export function viewerModeStyles() {
+  const literal = source.match(/  const modeStyles = (\{[\s\S]*?\n  \});/)[1];
+  return JSON.parse(JSON.stringify(vm.runInNewContext(`(${literal})`)));
+}
 // Exercise real entry/navigation functions with rendering isolated; no copied
 // navigation decisions, browser source snippets, or journey-specific branches.
 export function photoEntryFixture(journey, media = journey.photos || [], {mobile = false} = {}) {

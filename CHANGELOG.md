@@ -1,5 +1,13 @@
 # Changelog
 
+## 1 December 2026 — Solid brown bus routes
+
+- Bus routes and their legend/stop-row samples use a continuous warm-brown
+  line across every atlas, demo and new draft. The accessible cue says solid.
+- Keep the independent dotted TBD treatment, existing transport colors,
+  reviewed geometry and route/arrival behavior. Current direction is recorded
+  in [O06](docs/OWNER_DECISIONS.md#standing-decisions-and-acceptance-checks).
+
 ## 1 December 2026 — Heading East ends in Timișoara
 
 - Set the final stays to Oradea 19–22 November, Cluj-Napoca 22–23,

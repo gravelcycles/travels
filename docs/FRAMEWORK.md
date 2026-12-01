@@ -188,6 +188,14 @@ Mercator values with one affine projection on a flat map, and fall back to
 `map.project` per point for anything else. See the
 [measurements](PERFORMANCE_PASS_2026-11-10.md).
 
+**Solid bus routes (1 December 2026):** `app.js`'s shared `modeStyles.bus`
+keeps `#a85c00` and uses no mode dash; its cue is `solid`. The Bus swatch in
+`styles.css` is the same continuous line. Main/story/photo maps and both
+canvas traces consume this style; no trip data or geometry changes. The
+independent `planningStatus: "tbd"` override still supplies dotted routes
+and transparent casings. [O06](OWNER_DECISIONS.md#standing-decisions-and-acceptance-checks)
+records the owner correction and supersession.
+
 **Source/output exception:** hand-authored JS/CSS currently lives under `dist`.
 Do not delete that directory or treat all its files as generated. Generated
 files are public HTML, `generated-pages.json`, `generated-data.json`, and these data bundles:

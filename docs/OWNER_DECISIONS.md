@@ -415,6 +415,21 @@ ready GPU surface. See the incident record.
 
 ## Standing decisions and acceptance checks
 
+**O06 follow-up, 1 December 2026:** the owner asks “maybe bbus should be solid
+orange / brown not ‘dashed’?” Bus routes use a **solid warm orange-brown**
+line across every atlas, demo and fresh draft. Retain the existing brown hue;
+this supersedes the bus-specific long-dash pattern and the requirement that
+every transport mode have a unique line pattern. Keep explicit mode labels
+and the matching solid Bus swatch/accessibility description. Apply the same
+style to overview, selected routes, photo/story maps, arrival and opening
+traces. The independent dotted TBD treatment still marks tentative legs;
+itinerary confidence is separate from transport mode. Verify the reference,
+Heading East's Oradea–Cluj leg, a bus-bearing demo and an independently
+populated fresh draft on desktop/phone, including selected/context states and
+TBD overlap. [Route representation](../ROUTE_GEOMETRY_WORKFLOW.md#review-the-published-representation)
+owns the technical check; [WIP](../WIP.md#solid-bus-routes--1-december-2026)
+records delivery.
+
 **O07 follow-up, 20 November 2026:** the owner reports “why is this qeparo dot
 highlighted in parts of the trip that are unrelated?”, adding that it is the
 last start point. The screenshot previews Salzburg while the bright dot/card

@@ -135,7 +135,7 @@ button { color: inherit; }
 .line-swatch { --swatch: var(--route); width: 32px; height: 9px; display: inline-block; flex: 0 0 auto; background-position: center; background-repeat: repeat-x; filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff); }
 .line-swatch.train { --swatch: #0072b2; background: linear-gradient(var(--swatch), var(--swatch)) center / 100% 5px no-repeat; }
 .line-swatch.boat { --swatch: #007f8b; background: repeating-linear-gradient(90deg, var(--swatch) 0 6px, transparent 6px 10px) center / 100% 4px no-repeat; }
-.line-swatch.bus { --swatch: #a85c00; background: repeating-linear-gradient(90deg, var(--swatch) 0 13px, transparent 13px 19px) center / 100% 5px no-repeat; }
+.line-swatch.bus { --swatch: #a85c00; background: linear-gradient(var(--swatch), var(--swatch)) center / 100% 5px no-repeat; }
 .line-swatch.gondola { position: relative; overflow: hidden; background: linear-gradient(var(--swatch), var(--swatch)) center / 100% 1px no-repeat; }
 .line-swatch.gondola { --swatch: #7b4ba3; }
 .line-swatch.gondola::after { content: "◆  ◆  ◆"; position: absolute; inset: -4px 0 0; color: var(--swatch); font-size: 12px; font-weight: 900; white-space: nowrap; }

@@ -32,7 +32,7 @@
   const modeStyles = {
     train: { color: "#0072b2", width: 5.8, dash: null, cue: "solid" },
     boat: { color: "#007f8b", width: 5.1, dash: [1.1, 1.6], cue: "short dash" },
-    bus: { color: "#a85c00", width: 5, dash: [5.5, 2.2], cue: "long dash" },
+    bus: { color: "#a85c00", width: 5, dash: null, cue: "solid" },
     gondola: { color: "#7b4ba3", width: 4.2, dash: [0.5, 2.1], cue: "spaced dot" },
     walk: { color: "#3d4a4d", width: 4, dash: [0.1, 1.5], cue: "fine dot" },
     car: { color: "#a43a2f", width: 5.4, dash: [7, 1.8, 1.2, 1.8], cue: "dash-dot" },

@@ -118,6 +118,13 @@ router and require no external API requests in the viewer.
 
 ## Review the published representation
 
+Bus uses the existing warm orange-brown hue as a solid line, including its
+legend/stop-row samples and accessible cue (owner correction, 1 December 2026,
+[O06](docs/OWNER_DECISIONS.md#standing-decisions-and-acceptance-checks)). Verify
+overview, selected routes, story/photo maps and opening/arrival traces on
+desktop and phone. Dotted TBD styling remains an independent confidence
+override for tentative legs; it is not the Bus mode pattern.
+
 Arrival completion/city framing keeps the selected event’s transport colors,
 selected width and full opacity; it must not fade into grey context after
 playback. Check completion, Skip to city, Replay arrival, reduced motion and

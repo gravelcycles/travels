@@ -1874,6 +1874,39 @@ test('public build rejects malformed or external AVIF descriptors before replaci
 });
 
 
+test('solid brown bus routes and labelled legends inherit across reference, city, demo and fresh draft', t => {
+  const root=fixture(t),draft=createJourney(root,{...input,eventMode:'city'}),{data,routes}=loadContent(root);
+  draft.places=[{id:'fresh-origin',name:'Origin',lng:139,lat:35},{id:'fresh-city',name:'City',lng:139.1,lat:35.1}];
+  draft.segments=[{id:'fresh-bus',from:'fresh-origin',to:'fresh-city',mode:'bus',geometry:[[139,35],[139.1,35.1]]}];
+  draft.days[0].placeId='fresh-city';draft.days[0].destinationId='fresh-city';draft.days[0].segmentIds=['fresh-bus'];
+  const journeys=[data.journeys.find(j=>j.id==='switzerland-italy-family-2026'),
+    data.journeys.find(j=>j.id==='backpacking-europe-heading-east'),
+    data.journeys.find(j=>j.kind==='demo'&&j.segments.some(s=>s.mode==='bus')),draft];
+  for(const source of journeys){
+    const journey=structuredClone(source),bus=journey.segments.find(s=>s.mode==='bus'&&s.planningStatus!=='tbd');
+    assert.ok(bus,`${source.id}: use a populated Bus leg`);
+    const day=journey.days.find(d=>d.segmentIds.includes(bus.id)),snapshot=JSON.stringify(source);
+    const pending={...bus,id:`${bus.id}-tentative`,planningStatus:'tbd',geometry:bus.geometry||routes[bus.id]};
+    journey.segments.push(pending);journey.days.push({id:'tentative-bus-day',segmentIds:[pending.id],planningStatus:'tbd'});
+    for(const selected of [null,day.id,'tentative-bus-day']){
+      const h=routeOverlapHarness(journey,routes,selected),solid=h.map.getLayer(`main-line-${bus.id}`),dotted=h.map.getLayer(`main-line-${pending.id}`);
+      assert.equal(solid.paint['line-dasharray'],undefined,'Confirmed Bus has no gaps in overview or focus');
+      assert.equal(solid.paint['line-color'].at(-1),selected&&selected!==day.id?'#71878a':'#a85c00');
+      assert.deepEqual(Array.from(dotted.paint['line-dasharray']),[1,1.4],'TBD confidence remains independent of Bus mode');
+      assert.equal(h.map.getLayer(`main-casing-${pending.id}`).paint['line-opacity'],0);
+      const legend={innerHTML:''};
+      Object.assign(h.context,{$:()=>legend,eventWord:form=>form==='title'?'Stop':'stops',
+        labels:{train:'Train',boat:'Ferry',bus:'Bus',gondola:'Gondola',walk:'Walk',car:'Car',bike:'Bike'},
+        segmentsForDay:d=>journey.segments.filter(s=>d.segmentIds.includes(s.id))});
+      vm.runInContext(['escapeHtml','lineSwatch','renderLegend'].map(viewerFunction).join('\n'),h.context);
+      h.context.renderLegend();
+      assert.match(legend.innerHTML,/aria-label="Bus, solid line"/);
+      assert.doesNotMatch(legend.innerHTML,/Bus[^<]*long dash/);
+    }
+    assert.equal(JSON.stringify(source),snapshot,'Styling never changes trip facts');
+  }
+});
+
 test('overlapping solid/TBD routes preserve overview and selected-leg priority across every event model', t => {
   const root=fixture(t), draft=createJourney(root,{...input,eventMode:'city'}),{data,routes}=loadContent(root);
   draft.places=[{id:'north',name:'North',lng:139,lat:35},{id:'south',name:'South',lng:139.1,lat:35.1}];

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
-import { viewerFunction } from './viewer-flow-harness.mjs';
+import { viewerFunction, viewerModeStyles } from './viewer-flow-harness.mjs';
 import { libertyLabels } from './map-style-harness.mjs';
 import '../dist/assets/map-style.js';
 
@@ -60,7 +60,7 @@ function harness(journey, { scope = 'journey', dayId = 'd1', map = recordingMap(
     mainDecorations: { markers: [], layerIds: [], sourceIds: [], hitLayerIds: [], routeLayers: [] },
     window: { JOURNEY_ATLAS_MAP_STYLE: globalThis.JOURNEY_ATLAS_MAP_STYLE },
     palette: { route: '#006f92', casing: '#fffef8', muted: '#71878a' },
-    modeStyles: { train: { color: '#0072b2', width: 5.8 }, bus: { color: '#a85c00', width: 5, dash: [5.5, 2.2] } },
+    modeStyles: viewerModeStyles(),
     segmentCoordinates: segment => segment.geometry || routes[segment.id] || [[1, 1], [2, 2]],
     activeDay: () => context.journey.days.find(day => day.id === context.activeDayId),
     mapIsReady: () => true, renderPlanningFilters() {}, photoBubbles: null, renderLegend() {},
