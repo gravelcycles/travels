@@ -32,9 +32,14 @@ certify a physical phone or a date-specific train. Photo-manifest comparisons
 confirm no media belongs to removed stays; protected-media eligibility and
 Worker indexes are unchanged. No shared viewer change or media upload is needed.
 
-Next: commit the source/docs/generated output, push the checked update to main,
-verify the Pages deployment and compare fresh public HTML/data with the release.
-The owned preview server is on port 4184; stop it after verification.
+Complete. Refreshed/integrated main and published `49f4a31` through successful
+[Pages run 46650131226](https://github.com/gravelcycles/travels/actions/runs/46650131226).
+Six fresh public HTML/data files (catalog and trip HTML, catalog data, scoped
+trip data, full journey data and geometry) match the tested release bytes.
+The fresh public guest browser confirms the six final date/mode rows, all 24
+stays and Timișoara as Stop 24 with Next disabled; no console errors captured.
+The main working checkout is synchronized and the temporary preview server is
+stopped. No implementation or publication work remains for this correction.
 
 ## Unrelated Qeparo marker highlight — 20 November 2026
 

@@ -66,7 +66,13 @@ matching now reaches the arriving city on 23, 26, 28 and 29 November and keeps
 six supplied date/mode rows, Arad's map/travel details, the final empty-media
 state and disabled Next navigation without captured console errors. This is
 responsive local-preview coverage, not physical-device or exact-service
-certification. Publication remains pending in the linked WIP entry.
+certification. Published implementation `49f4a31` through successful
+[Pages run 46650131226](https://github.com/gravelcycles/travels/actions/runs/46650131226).
+Six fresh public HTML/data files match the tested release; a fresh public guest
+browser confirms the six final date/mode rows, 24 stays and Timișoara's disabled
+Next control without captured console errors. The main working checkout is
+synchronized and the temporary preview server is stopped. No requested work
+remains; the linked WIP entry retains the delivery receipt.
 
 ## Slovakia, Hungary and Romania update — 20 November 2026
 
