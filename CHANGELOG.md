@@ -76,9 +76,18 @@
   `animationend` with non-overlapping step cadence; `motion-120hz.js` moves the
   hidden ProMotion scroller off-viewport (`-4px`) and exposes an opt-in
   `?debug=1` copyable event log pill for field diagnostics.
+- Feature-parity regression audit (`1e18a9a..HEAD`): restored desktop
+  click-outside-photo dismissal on the dark teal letterbox stage (`photo-zoom.js`
+  + `app.js`, preserving click-inside-photo zoom and updating cursor over the
+  backdrop); included floating Liquid Glass headers/stop cards in `mapPadding()`
+  and pin `obstacles()`; restored phone `.mobile-nav` `z-index: 1200` above
+  `#places-panel` and lifted `.mobile-header` above `.trip-intro` without a top
+  gap; removed dialog `overflow: visible` and `.pp-panel::after` overlap; raised
+  phone `.map-status` and `.map-feedback` above floating glass chrome; and added
+  scrollable `max-height` to phone `.bubble-card`.
 - Updated `docs/OWNER_DECISIONS.md`, `docs/FRAMEWORK.md`, `docs/FEATURES.md`,
   `docs/ARRIVAL_CITY_DEMO.md`, `WIP.md` and added
-  `test/motion-liquid-splitflap.test.mjs` (all 983 tests and production build
+  `test/motion-liquid-splitflap.test.mjs` (all 984 tests and production build
   pass).
 
 ## 1 January 2027 — Approved 40 GB R2 video budget

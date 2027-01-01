@@ -30,14 +30,14 @@ function fixture({mobile = false, reducedMotion = false, normalizeTransform = fa
     ResizeObserver: class {constructor(fn) { resize = fn; } observe() {}}};
   const context = vm.createContext({window: root});
   vm.runInContext(fs.readFileSync(new URL('../dist/assets/photo-zoom.js', import.meta.url), 'utf8'), context);
-  const swipes = [], controller = root.JourneyPhotoZoom.createController({dialog, frame, image, viewer, onSwipe: step => swipes.push(step)});
+  const swipes = [], backdropClicks = [], controller = root.JourneyPhotoZoom.createController({dialog, frame, image, viewer, onSwipe: step => swipes.push(step), onBackdropClick: () => backdropClicks.push(true)});
   controller.setPhoto({id: 'a'});
   function send(type, detail = {}, targetNode = frame) {
     const event = {type, target: frame, pointerId: 1, button: 0, clientX: 600, clientY: 450,
       deltaX: 0, deltaY: 0, deltaMode: 0, preventDefault() { this.prevented = true; }, ...detail};
     targetNode.handlers.get(type)?.(event); return event;
   }
-  return {controller, frame, image, dialog, viewer, swipes, send, node,
+  return {controller, frame, image, dialog, viewer, swipes, backdropClicks, send, node,
     tick(ms = 200) { now += ms; const tasks = [...frames.values()]; frames.clear(); tasks.forEach(task => task(now)); },
     resize() { events.get('resize')(); }, observeResize() { resize(); },
     mobile(value) { const query = queries.get('(min-width: 901px)'); query.matches = !value; query.changed(); },
@@ -246,4 +246,27 @@ test('single-click zooms in at cursor and a second single-click zooms out withou
   f.send('dblclick', {clientX: 700, clientY: 400});
   f.tick();
   near(f.controller.state().scale, 2.5);
+});
+
+test('clicking outside a letterboxed photo on the dark teal backdrop exits the viewer instead of zooming', () => {
+  const f = fixture();
+  // Frame is 1000x800 (left=100, top=50 -> center 600, 450). Portrait photo 400x800 fits to 400x800 -> x in [400, 800].
+  f.image.width = 400; f.image.height = 800;
+  f.send('pointermove', {clientX: 220, clientY: 450});
+  assert.equal(f.viewer.dataset.overBackdrop, 'true');
+  f.send('pointerdown', {clientX: 220, clientY: 450});
+  f.send('pointerup', {clientX: 220, clientY: 450});
+  f.send('click', {detail: 1, clientX: 220, clientY: 450});
+  assert.equal(f.backdropClicks.length, 1, 'Click on letterbox background fires onBackdropClick');
+  near(f.controller.state().scale, 1, 'Backdrop click does not zoom in');
+
+  // Clicking inside the portrait photo bounds zooms in normally.
+  f.send('pointermove', {clientX: 600, clientY: 450});
+  assert.equal(f.viewer.dataset.overBackdrop, undefined);
+  f.send('pointerdown', {clientX: 600, clientY: 450});
+  f.send('pointerup', {clientX: 600, clientY: 450});
+  f.send('click', {detail: 1, clientX: 600, clientY: 450});
+  f.tick();
+  assert.equal(f.backdropClicks.length, 1);
+  assert.ok(f.controller.state().scale > 1);
 });

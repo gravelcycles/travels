@@ -38,7 +38,7 @@ Implemented on `main`:
   120 Hz `OffscreenCanvas` WebGL SDF rounded-pill refraction lens on
   `.mobile-nav` and `#day-navigator`.
 
-Verified: all **983 tests** (`npm test`) including new unit/contract coverage in
+Verified: all **984 tests** (`npm test`) including new unit/contract coverage in
 `test/motion-liquid-splitflap.test.mjs`, production build (`npm run build`),
 and CSS layout/specificity audit pass. Cleanup pass fixed: full-bleed map
 underneath detached floating Liquid Glass headers/cards/pills (with `mainMap.resize()`
@@ -81,7 +81,15 @@ on phone). Flash-elimination pass waited for `photo-swipe-raster.js`'s worker
 resizes on `arrival-chapter.js` `project()`, synced `split-flap.js` flap
 completion to `animationend` with non-overlapping intervals, moved the hidden
 ProMotion scroller off-viewport (`-4px`), and added an inert-by-default
-`?debug=1` copyable timeline log pill in `motion-120hz.js`. Live
+`?debug=1` copyable timeline log pill in `motion-120hz.js`. Regression audit
+against `1e18a9a` and `docs/FEATURES.md` restored desktop click-outside-photo
+backdrop dismissal on the dark teal `#0a1b1f` letterbox area (`photo-zoom.js` +
+`app.js`, with cursor distinguishing photo vs backdrop), added floating glass
+headers/cards to `mapPadding()` and pin `obstacles()` so routes and markers
+never hide behind full-bleed Liquid Glass chrome, restored `.mobile-nav`
+`z-index: 1200` above `#places-panel`, removed dialog `overflow: visible` and
+`.trip-intro` top gap, lifted phone `.map-status` / `.map-feedback` clear of
+floating bars, and bounded `.bubble-card` height on small phones. Live
 Chrome DevTools inspection could not connect (`DevToolsActivePort` absent on
 host); physical ProMotion iPhone Safari verification remains the real test after
 publication.

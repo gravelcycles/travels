@@ -15,7 +15,7 @@
     const x = panLimit(width, state.scale, viewportWidth), y = panLimit(height, state.scale, viewportHeight);
     return {scale: state.scale, x: clamp(state.x, -x, x) || 0, y: clamp(state.y, -y, y) || 0};
   }
-  function createController({dialog, frame, image, viewer, onSwipe}) {
+  function createController({dialog, frame, image, viewer, onSwipe, onBackdropClick}) {
     const desktop = root.matchMedia('(min-width: 901px)'), reduced = root.matchMedia('(prefers-reduced-motion: reduce)');
     let state = {scale: 1, x: 0, y: 0}, photoId = null, ownedTransform = null;
     let pointers = new Map(), drag = null, pinch = null, nativeGesture = null, animation = null;
@@ -24,6 +24,18 @@
     const nowMs = () => (root.performance?.now ? root.performance.now() : Date.now());
     const active = () => desktop.matches && dialog.open && !image.hidden && viewer.dataset.mediaType !== 'video';
     const eligible = event => active() && !event.target.closest('button, a, input, select, textarea, video, #viewer-video, #viewer-photo-feedback');
+    function isInsidePhoto(pt) {
+      const {width, height} = dimensions();
+      return Math.abs(pt.x - state.x) <= (width * state.scale) / 2 + 1 &&
+        Math.abs(pt.y - state.y) <= (height * state.scale) / 2 + 1;
+    }
+    function syncBackdropState(overBackdrop) {
+      const next = overBackdrop ? 'true' : undefined;
+      if (viewer.dataset.overBackdrop !== next) {
+        if (next) viewer.dataset.overBackdrop = next;
+        else delete viewer.dataset.overBackdrop;
+      }
+    }
     function setBoost(on) {
       if (on && !releaseBoost) releaseBoost = root.JOURNEY_ATLAS_120HZ?.acquireBoost?.() || null;
       else if (!on && releaseBoost) { releaseBoost(); releaseBoost = null; }
@@ -65,7 +77,7 @@
     }
     function clearGesture() { pointers.clear(); drag = pinch = nativeGesture = null; movedSinceDown = false; setBoost(false); if (viewer.dataset.desktopPanning) delete viewer.dataset.desktopPanning; }
     function reset() {
-      stopAnimation(); clearGesture(); clearDims(); lastClickToggle = null; state = {scale: 1, x: 0, y: 0};
+      stopAnimation(); clearGesture(); clearDims(); lastClickToggle = null; syncBackdropState(false); state = {scale: 1, x: 0, y: 0};
       // The mobile breakpoint listener may already have painted its transform.
       // Release only our own value regardless of matchMedia callback ordering.
       if (ownedTransform !== null && image.style.transform === ownedTransform) image.style.transform = '';
@@ -107,8 +119,13 @@
       if (state.scale > 1 || pinch) event.preventDefault();
     });
     frame.addEventListener('pointermove', event => {
-      if (!active() || !pointers.has(event.pointerId)) return;
-      const current = point(event); lastPoint = current; pointers.set(event.pointerId, current);
+      if (!active()) return;
+      const current = point(event); lastPoint = current;
+      if (!pointers.has(event.pointerId)) {
+        syncBackdropState(state.scale === 1 && !isInsidePhoto(current));
+        return;
+      }
+      pointers.set(event.pointerId, current);
       if (pointers.size > 1 && pinch) {
         const next = pair();
         zoom(state.scale * next.distance / Math.max(1, pinch.distance), pinch.center, next.center);
@@ -144,11 +161,20 @@
       drag = null;
     }
     for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) frame.addEventListener(type, finishPointer);
+    frame.addEventListener('pointerleave', () => syncBackdropState(false));
     frame.addEventListener('dragstart', event => { if (active()) event.preventDefault(); });
     frame.addEventListener('click', event => {
       if (!eligible(event) || movedSinceDown || (event.detail || 0) > 1) return;
-      event.preventDefault();
       const focus = point(event);
+      // Clicking outside the fitted photograph on the dark teal letterbox
+      // background exits the photo viewer when unzoomed, instead of zooming in.
+      if (state.scale === 1 && !isInsidePhoto(focus)) {
+        event.preventDefault();
+        lastClickToggle = null;
+        onBackdropClick?.();
+        return;
+      }
+      event.preventDefault();
       const {rect, width, height} = dimensions();
       const cover = Math.max(rect.width / Math.max(1, width), rect.height / Math.max(1, height));
       const targetScale = state.scale > 1 ? 1 : Math.max(2.5, cover);
@@ -157,6 +183,8 @@
     });
     frame.addEventListener('dblclick', event => {
       if (!eligible(event)) return;
+      const focus = point(event);
+      if (state.scale === 1 && !isInsidePhoto(focus)) return;
       event.preventDefault();
       const now = nowMs();
       if (lastClickToggle && now - lastClickToggle.time < 450) {
@@ -168,7 +196,7 @@
       lastClickToggle = null;
       const {rect, width, height} = dimensions();
       const cover = Math.max(rect.width / Math.max(1, width), rect.height / Math.max(1, height));
-      zoomAnimated(state.scale > 1 ? 1 : Math.max(2.5, cover), point(event));
+      zoomAnimated(state.scale > 1 ? 1 : Math.max(2.5, cover), focus);
     });
     frame.addEventListener('wheel', event => {
       if (!eligible(event) || !event.ctrlKey && state.scale === 1) return;

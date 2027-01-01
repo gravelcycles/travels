@@ -709,6 +709,7 @@ html[data-input-mode="pointer"] :focus:not(:is(input, textarea, [contenteditable
   .photo-stage > .photo-next { justify-self: end; }
   .photo-viewer[data-media-type="photo"] #viewer-photo-frame { touch-action: none; }
   .photo-viewer[data-media-type="photo"] #modal-photo { cursor: zoom-in; user-select: none; -webkit-user-drag: none; transform-origin: center; }
+  .photo-viewer[data-media-type="photo"][data-over-backdrop="true"] #modal-photo { cursor: default; }
   .photo-viewer[data-desktop-zoomed="true"] #modal-photo { cursor: grab; }
   .photo-viewer[data-desktop-panning="true"] #modal-photo { cursor: grabbing; }
 }

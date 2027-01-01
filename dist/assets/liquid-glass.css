@@ -544,7 +544,7 @@
     right: 10px;
     height: 48px;
     padding: 0 6px;
-    z-index: 900;
+    z-index: 1150;
     border-radius: 999px;
     background: var(--glass-surface);
     -webkit-backdrop-filter: var(--glass-blur);
@@ -554,7 +554,15 @@
   }
   :root[data-liquid-glass="on"] .trip-intro {
     inset: 0;
-    padding-top: calc(64px + env(safe-area-inset-top));
+    padding-top: 0;
+  }
+  :root[data-liquid-glass="on"] .map-status {
+    top: calc(64px + env(safe-area-inset-top));
+    z-index: 560;
+  }
+  :root[data-liquid-glass="on"] .map-panel > .map-feedback {
+    bottom: calc(var(--day-summary-height, 140px) + 88px + env(safe-area-inset-bottom));
+    z-index: 560;
   }
   /* Scrollable story & picker flow cleanly behind the floating glass header & bottom pill */
   :root[data-liquid-glass="on"] .route-panel,
@@ -604,7 +612,7 @@
     bottom: max(10px, env(safe-area-inset-bottom));
     height: 54px;
     padding: 0 5px;
-    z-index: 900;
+    z-index: 1200;
     border-radius: 999px;
     background: var(--glass-surface);
     -webkit-backdrop-filter: blur(28px) saturate(230%) brightness(1.08);
@@ -688,6 +696,8 @@
     left: 10px;
     right: 10px;
     bottom: calc(74px + env(safe-area-inset-bottom));
+    max-height: calc(100dvh - 154px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    overflow-y: auto;
     z-index: 540;
     border-radius: 24px;
     border: 1px solid var(--glass-border);
@@ -696,26 +706,12 @@
     opacity: 0;
     pointer-events: none;
   }
-  /* Floating Liquid Glass Places sheet with Silk bleeding overscroll skirt */
+  /* Floating Liquid Glass Places sheet docked cleanly above bottom nav pill */
   :root[data-liquid-glass="on"] .pp-panel {
     inset: auto 8px calc(74px + env(safe-area-inset-bottom));
     border-radius: 26px;
     border: 1px solid var(--glass-border);
     box-shadow: var(--glass-rim), 0 14px 44px rgba(12, 32, 38, .24);
-  }
-  :root[data-liquid-glass="on"] .pp-panel::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 100%;
-    height: 120px;
-    background: inherit;
-    pointer-events: none;
-  }
-  /* Bleeding overscroll skirt on bottom-anchored dialog sheets (Silk pattern) */
-  :root[data-liquid-glass="on"] :is(.comments-dialog, .trip-notifications-dialog, .notes-dialog) {
-    overflow: visible;
   }
 }
 

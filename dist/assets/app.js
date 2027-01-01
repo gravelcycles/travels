@@ -609,10 +609,14 @@
         },
         obstacles: () => {
           const mapRect = mainMap.getContainer().getBoundingClientRect();
-          return ['#day-navigator', '#map-planning-filter', '#map-legend', '#arrival-chapter', '#route-inspector', '.maplibregl-ctrl-top-right', '.maplibregl-ctrl-bottom-right']
+          const glass = document.documentElement.dataset.liquidGlass === 'on';
+          const selectors = ['#day-navigator', '#map-planning-filter', '#map-legend', '#arrival-chapter', '#route-inspector', '.maplibregl-ctrl-top-right', '.maplibregl-ctrl-bottom-right'];
+          if (glass) selectors.push('.map-header', '.mobile-header', '.mobile-day-summary', '.mobile-nav');
+          return selectors
             .map(selector => mainMap.getContainer().querySelector(selector) || $(selector))
             .filter(element => element && !element.hidden && element.getClientRects().length)
-            .map(element => { const r = element.getBoundingClientRect(); return { left: r.left - mapRect.left, right: r.right - mapRect.left, top: r.top - mapRect.top, bottom: r.bottom - mapRect.top }; });
+            .map(element => { const r = element.getBoundingClientRect(); return { left: r.left - mapRect.left, right: r.right - mapRect.left, top: r.top - mapRect.top, bottom: r.bottom - mapRect.top }; })
+            .filter(r => r.right > 0 && r.bottom > 0 && r.left < mapRect.width && r.top < mapRect.height);
         }
       });
       locationLabels.setSuspended(mainMapCovered);
@@ -975,9 +979,27 @@
     const height = Math.max(mapElement.clientHeight, 260);
     const side = Math.max(28, Math.min(62, Math.floor(width * 0.08)));
     const filterRoom = mapScope === 'journey' && !$('#map-planning-filter').hidden ? 68 : 0;
-    const top = Math.max(filterRoom, 28, Math.min(56, Math.floor(height * 0.11)));
+    let top = Math.max(filterRoom, 28, Math.min(56, Math.floor(height * 0.11)));
     const legendRoom = legend ? legend.offsetHeight + 30 : 70;
-    const bottom = Math.min(Math.max(legendRoom, extraBottom || 0), Math.floor(height * 0.36));
+    let bottom = Math.min(Math.max(legendRoom, extraBottom || 0), Math.floor(height * 0.36));
+    if (document.documentElement.dataset.liquidGlass === 'on') {
+      const mapRect = mapElement.getBoundingClientRect();
+      const phone = window.matchMedia('(max-width: 900px)').matches;
+      const topBar = $(phone ? '.mobile-header' : '.map-header');
+      if (topBar && topBar.getClientRects().length) {
+        const barBottom = topBar.getBoundingClientRect().bottom - mapRect.top;
+        if (barBottom > 0) top = Math.max(top, Math.min(Math.ceil(barBottom + 18), Math.floor(height * 0.28)));
+      }
+      if (phone) {
+        const card = $('.mobile-day-summary');
+        const nav = $('.mobile-nav');
+        const bottomEl = card && card.getClientRects().length ? card : nav;
+        if (bottomEl && bottomEl.getClientRects().length) {
+          const overlap = mapRect.bottom - bottomEl.getBoundingClientRect().top;
+          if (overlap > 0) bottom = Math.max(bottom, Math.min(Math.ceil(overlap + 18), Math.floor(height * 0.44)));
+        }
+      }
+    }
     return { top, right: side, bottom, left: side };
   }
 
@@ -2647,7 +2669,7 @@
   let viewerImage = $('#modal-photo');
   photoZoom = window.JourneyPhotoZoom?.createController({
     dialog: photoDialog, frame: $('#viewer-photo-frame'), image: viewerImage,
-    viewer: $('.photo-viewer'), onSwipe: moveViewer
+    viewer: $('.photo-viewer'), onSwipe: moveViewer, onBackdropClick: () => photoDialog.close()
   });
   new ResizeObserver(sizeViewerBackdrop).observe($('#viewer-photo-frame'));
   $('#viewer-photo-frame').addEventListener('atlas-photo-state', event => {
@@ -2717,7 +2739,15 @@
     window.JOURNEY_ATLAS_MOBILE_UI?.gridSelected(origin);
   });
   photoDialog.addEventListener("click", (event) => {
-    if (event.target === photoDialog) photoDialog.close();
+    if (event.target === photoDialog) { photoDialog.close(); return; }
+    // On desktop, clicking the dark teal stage/backdrop outside the photo, video,
+    // buttons or context sidebar also exits photo viewing mode cleanly.
+    if (!window.matchMedia('(max-width: 900px)').matches &&
+        (event.target === $('.photo-stage') || event.target === $('.photo-stage figure') ||
+         event.target === $('#viewer-empty') ||
+         (event.target === $('#viewer-photo-frame') && $('.photo-viewer').dataset.mediaType === 'video'))) {
+      photoDialog.close();
+    }
   });
   document.addEventListener("keydown", (event) => {
     if (event.target.closest('#viewer-video')) return;
