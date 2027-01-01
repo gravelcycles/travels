@@ -128,7 +128,16 @@ test('split-flap board parses routes, preserves European diacritics and settles 
   assert.equal(destLetters, 'TIMIȘOARA');
 
   board.show('Milan → Bellagio', { phase: 'framing', mode: 'Train + Ferry', reducedMotion: false, force: true });
-  assert.ok(timers.size > 0, 'Animated arrival queues staggered mechanical tile flips');
+  const initialTimers = timers.size;
+  const trackBefore = host.children[1];
+  assert.ok(initialTimers > 0, 'Animated arrival queues staggered mechanical tile flips');
+  // Transitioning framing -> arrival on the same route updates only the status rail
+  // without wiping the DOM or restarting the flip animation (no double-flash).
+  board.show('Milan → Bellagio', { phase: 'arrival', mode: 'Train + Ferry', reducedMotion: false });
+  assert.equal(host.children[1], trackBefore, 'Same-route phase change preserves mounted tiles');
+  assert.equal(timers.size, initialTimers, 'Same-route phase change does not re-flash tiles');
+  assert.match(host.children[0].children[1].textContent, /EN ROUTE · TRAIN \+ FERRY/);
+  assert.deepEqual([...api.drumSequence('M', 5)], ['I', 'J', 'K', 'L', 'M'], 'Drum steps sequentially forward through the alphabet');
   board.clear();
   assert.equal(timers.size, 0, 'Clearing cancels all pending flip timers');
   assert.equal(host.hidden, true);
@@ -244,6 +253,11 @@ test('liquid-glass CSS opts out of iOS 10 Hz scroll throttle and enables full-bl
   assert.match(css, /:root\[data-liquid-glass="on"\] \.map-panel #map \{[\s\S]*position: absolute;/, 'Desktop and phone maps run full-bleed behind floating Liquid Glass');
   assert.match(css, /:root\[data-liquid-glass="on"\] \.mobile-nav \{[\s\S]*position: fixed;[\s\S]*border-radius: 999px;/, 'Phone nav floats as a detached Liquid Glass pill over the full-bleed map');
   assert.match(css, /--sheet-drag-progress/, 'Sheet drag synchronizes backdrop dimming');
+  assert.match(css, /\.photo-prev\s*\{\s*justify-self:\s*start;\s*\}/, 'Left fullscreen arrow stays on the left edge');
+  assert.match(css, /\.photo-next\s*\{\s*justify-self:\s*end;\s*\}/, 'Right fullscreen arrow stays on the right edge');
+  assert.match(css, /:root\[data-liquid-glass="on"\] \.location-pin-number \{[\s\S]*backdrop-filter:/, 'Map stop pins render as translucent Liquid Crystal');
+  assert.match(css, /:root\[data-liquid-glass="on"\] \.photo-bubble::before \{/, 'Map photo bubbles carry convex glass dome highlights');
+  assert.match(css, /:root\[data-liquid-glass="on"\] \.pp-pin \{[\s\S]*backdrop-filter:/, 'Map place pins render as Liquid Crystal orbs');
 });
 
 test('liquid-glass defaults off, toggles cleanly on/off with persistence, and mounts/tears down lens bars', () => {

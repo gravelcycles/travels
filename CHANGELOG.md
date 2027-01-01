@@ -35,6 +35,13 @@
   the mobile split-flap board full-width above `Skip to city`; added the iOS
   Safari 10 Hz scroll-throttle opt-out (`animation-timeline: scroll(root)`) and
   gesture-synced sheet backdrop dimming + bleeding overscroll skirt.
+- Follow-up fixes: restored left/right edge alignment on desktop fullscreen
+  `.photo-prev`/`.photo-next` glass buttons; fixed the split-flap board
+  re-flashing between `framing` and `arrival` and rebuilt it with realistic
+  sequential forward Solari drum flips (~125 ms gravity-weighted cards,
+  `DIN Condensed` lettering and side hinge pins); added Liquid Crystal styling
+  for map stop signposts, photo bubbles, curated place orbs, rail endpoints and
+  map popups when Liquid Glass is toggled on.
 - Updated `docs/OWNER_DECISIONS.md`, `docs/FRAMEWORK.md`, `docs/FEATURES.md`,
   `docs/ARRIVAL_CITY_DEMO.md`, `WIP.md` and added
   `test/motion-liquid-splitflap.test.mjs` (all 982 tests and production build

@@ -1,10 +1,11 @@
 (function (root) {
   'use strict';
 
-  // Vintage Solari-style mechanical split-flap departure board for arrival
-  // animations ("FROM → TO"). Renders crisp uppercase flap cells with 3D
-  // hinged top/bottom leaf flips, European diacritic support, and instant
-  // reduced-motion settlement.
+  // Vintage Solari di Udine mechanical split-flap departure board for arrival
+  // animations ("FROM → TO"). Steps sequentially forward along an ordered
+  // letter drum with realistic ~125 ms gravity-weighted flap drops, preserves
+  // European diacritics, never double-flashes between framing -> arrival on
+  // the same route, and settles immediately under reduced motion.
   const DRUM = ' ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789·-./&';
 
   function normalizeSegment(text, maxChars = 16) {
@@ -30,9 +31,32 @@
     };
   }
 
-  function randomDrumChar(seed) {
-    const index = Math.abs(Math.floor(seed)) % (DRUM.length - 1) + 1;
-    return DRUM[index];
+  function baseDrumIndex(ch) {
+    const direct = DRUM.indexOf(ch);
+    if (direct >= 0) return direct;
+    const stripped = ch.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const fallback = DRUM.indexOf(stripped[0] || '');
+    return fallback >= 0 ? fallback : 1;
+  }
+
+  // Build an ordered forward drum sequence ending cleanly on targetChar.
+  // E.g. landing on 'M' steps sequentially: F -> G -> H -> I -> J -> K -> L -> M.
+  function drumSequence(targetChar, steps) {
+    if (targetChar === ' ') return [' '];
+    const targetIdx = baseDrumIndex(targetChar);
+    const len = DRUM.length - 1; // exclude leading space from spinning glyphs
+    const seq = [];
+    for (let i = steps - 1; i >= 1; i--) {
+      const idx = (((targetIdx - 1 - i) % len) + len) % len + 1;
+      seq.push(DRUM[idx]);
+    }
+    seq.push(targetChar);
+    return seq;
+  }
+
+  function statusCopy(phase, mode) {
+    const prefix = phase === 'framing' ? 'BOARDING' : phase === 'arrival' ? 'EN ROUTE' : 'ARRIVED';
+    return `${prefix}${mode ? ` · ${mode.toLocaleUpperCase()}` : ''}`;
   }
 
   function createTile(doc, initialChar, { accent = false } = {}) {
@@ -51,17 +75,20 @@
     return { tile, top, bottom, leafTop, leafBottom, current: initialChar, timer: null };
   }
 
-  function flipTile(cell, nextChar, reduced) {
+  function flipTile(cell, nextChar, reduced, env = root) {
     if (cell.current === nextChar) return;
     const prev = cell.current;
     cell.current = nextChar;
+    const clear = env.clearTimeout || clearTimeout;
+    const schedule = env.setTimeout || setTimeout;
     if (reduced) {
+      if (cell.timer) { clear(cell.timer); cell.timer = null; }
       cell.top.textContent = cell.bottom.textContent = cell.leafTop.textContent = cell.leafBottom.textContent = nextChar;
       cell.tile.classList.remove('is-flipping');
       return;
     }
-    // Top shows the incoming character behind the falling upper leaf; bottom
-    // keeps the outgoing character until the lower leaf lands over it.
+    // Top shows incoming char behind the falling upper leaf; bottom holds
+    // outgoing char until the lower leaf lands cleanly over it (~120 ms).
     cell.top.textContent = nextChar;
     cell.bottom.textContent = prev;
     cell.leafTop.textContent = prev;
@@ -69,27 +96,29 @@
     cell.tile.classList.remove('is-flipping');
     void cell.tile.offsetWidth;
     cell.tile.classList.add('is-flipping');
-    if (cell.timer) clearTimeout(cell.timer);
-    cell.timer = setTimeout(() => {
+    if (cell.timer) clear(cell.timer);
+    cell.timer = schedule(() => {
       cell.bottom.textContent = cell.current;
       cell.leafTop.textContent = cell.current;
       cell.tile.classList.remove('is-flipping');
       cell.timer = null;
-    }, 95);
+    }, 122);
   }
 
   function create(container, { env = root } = {}) {
     const doc = container?.ownerDocument || env.document;
     let cells = [];
     let timers = [];
-    let lastSignature = '';
+    let lastRouteKey = '';
+    let statusLabelEl = null;
     let releaseBoost = null;
 
     function clearTimers() {
-      for (const id of timers) (env.clearTimeout || clearTimeout)(id);
+      const clear = env.clearTimeout || clearTimeout;
+      for (const id of timers) clear(id);
       timers = [];
       for (const cell of cells) {
-        if (cell.timer) { (env.clearTimeout || clearTimeout)(cell.timer); cell.timer = null; }
+        if (cell.timer) { clear(cell.timer); cell.timer = null; }
       }
       releaseBoost?.();
       releaseBoost = null;
@@ -97,12 +126,14 @@
 
     function clear() {
       clearTimers();
-      lastSignature = '';
+      lastRouteKey = '';
+      statusLabelEl = null;
       cells = [];
       if (container) {
         container.innerHTML = '';
         container.hidden = true;
         delete container.dataset.tickerActive;
+        delete container.dataset.tickerPhase;
       }
     }
 
@@ -111,7 +142,7 @@
       group.className = className;
       const chars = Array.from(text);
       const rowCells = chars.map(ch => {
-        const cell = createTile(doc, ch === ' ' ? ' ' : ' ', { accent: false });
+        const cell = createTile(doc, ' ', { accent: false });
         if (ch === ' ') cell.tile.classList.add('flap-tile-space');
         group.append(cell.tile);
         return { ...cell, target: ch };
@@ -122,9 +153,15 @@
     function show(text, { phase = 'arrival', mode = '', reducedMotion = false, force = false } = {}) {
       if (!container || !doc) return;
       const parsed = parseRoute(text);
-      const signature = `${parsed.from}|${parsed.to}|${phase}|${mode}`;
-      if (!force && signature === lastSignature && !container.hidden) return;
-      lastSignature = signature;
+      // Key by route + mode, NOT phase, so transitioning framing -> arrival on
+      // the same trip leg updates only the status rail instead of re-flashing.
+      const routeKey = `${parsed.from}|${parsed.to}|${mode}`;
+      if (!force && routeKey === lastRouteKey && !container.hidden) {
+        container.dataset.tickerPhase = phase;
+        if (statusLabelEl) statusLabelEl.textContent = statusCopy(phase, mode);
+        return;
+      }
+      lastRouteKey = routeKey;
       clearTimers();
       container.innerHTML = '';
       container.hidden = false;
@@ -137,11 +174,8 @@
       badge.className = 'flap-status-dot';
       const statusText = doc.createElement('span');
       statusText.className = 'flap-status-label';
-      statusText.textContent = phase === 'framing'
-        ? `BOARDING${mode ? ` · ${mode.toLocaleUpperCase()}` : ''}`
-        : phase === 'arrival'
-          ? `EN ROUTE${mode ? ` · ${mode.toLocaleUpperCase()}` : ''}`
-          : `ARRIVED${mode ? ` · ${mode.toLocaleUpperCase()}` : ''}`;
+      statusText.textContent = statusCopy(phase, mode);
+      statusLabelEl = statusText;
       header.append(badge, statusText);
 
       const track = doc.createElement('div');
@@ -153,7 +187,7 @@
       allCells.push(...fromRow.rowCells);
 
       if (parsed.kind === 'route') {
-        const arrow = createTile(doc, reducedMotion ? '→' : '·', { accent: true });
+        const arrow = createTile(doc, reducedMotion ? '→' : ' ', { accent: true });
         track.append(arrow.tile);
         allCells.push({ ...arrow, target: '→', isArrow: true });
         const toRow = buildRow(doc, parsed.to, 'flap-group flap-to');
@@ -166,7 +200,7 @@
 
       const schedule = env.setTimeout || setTimeout;
       if (reducedMotion) {
-        for (const cell of cells) flipTile(cell, cell.target, true);
+        for (const cell of cells) flipTile(cell, cell.target, true, env);
         return;
       }
 
@@ -175,35 +209,40 @@
 
       cells.forEach((cell, index) => {
         if (cell.target === ' ') {
-          flipTile(cell, ' ', true);
+          flipTile(cell, ' ', true, env);
           return;
         }
-        const steps = cell.isArrow ? 2 : 3 + (index % 3);
-        const startDelay = Math.min(420, index * 24);
-        const stepMs = 74;
-        for (let step = 0; step < steps; step++) {
-          const isFinal = step === steps - 1;
-          const char = isFinal
-            ? cell.target
-            : cell.isArrow
-              ? (step % 2 ? '▸' : '·')
-              : randomDrumChar(index * 7 + step * 5 + (cell.target.codePointAt(0) || 1));
-          const when = startDelay + step * stepMs;
-          maxEnd = Math.max(maxEnd, when + 120);
-          timers.push(schedule(() => flipTile(cell, char, false), when));
+        // Authentic mechanical solenoid drum cadence: sequential forward steps
+        // along the alphabet drum (~125-145 ms per flip) with gentle left-to-right
+        // cascade and slight deceleration as the final card latches home.
+        const sequence = cell.isArrow
+          ? ['·', '-', '▸', '→']
+          : drumSequence(cell.target, 6 + ((index * 3 + (cell.target.codePointAt(0) || 0)) % 5));
+        const startDelay = Math.min(480, index * 34);
+        let cursor = startDelay;
+        for (let step = 0; step < sequence.length; step++) {
+          const char = sequence[step];
+          const remaining = sequence.length - 1 - step;
+          const when = cursor;
+          maxEnd = Math.max(maxEnd, when + 140);
+          timers.push(schedule(() => flipTile(cell, char, false, env), when));
+          // Slight mechanical jitter + natural gravity settle on final 2 flaps.
+          const jitter = ((index * 17 + step * 11) % 16) - 8;
+          const latchEase = remaining === 1 ? 38 : remaining === 2 ? 18 : 0;
+          cursor += 126 + jitter + latchEase;
         }
       });
 
       timers.push(schedule(() => {
         releaseBoost?.();
         releaseBoost = null;
-      }, maxEnd + 40));
+      }, maxEnd + 60));
     }
 
     return { show, clear };
   }
 
-  const exported = { create, parseRoute, normalizeSegment, DRUM };
+  const exported = { create, parseRoute, normalizeSegment, drumSequence, DRUM };
   if (typeof module !== 'undefined' && module.exports) module.exports = exported;
   else root.JOURNEY_ATLAS_SPLIT_FLAP = exported;
 })(typeof window !== 'undefined' ? window : globalThis);

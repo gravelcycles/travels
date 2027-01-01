@@ -295,9 +295,12 @@ Contract for [O23](OWNER_DECISIONS.md#120-hz-ios-safari-motion-full-liquid-glass
   3-canvas `bitmaprenderer` fallback.
 - **Split-flap ticker:** `split-flap.js` mounts inside `#arrival-ticker`
   (sibling of `#arrival-title` in `journey.html`) during `framing` and
-  `arrival`; `#arrival-title` retains the accessible plain route string and
-  `renderArrivalChapter` remains self-contained by storing the controller on
-  `panel._arrivalTicker`.
+  `arrival`, keyed by route + mode (never `phase`, preventing double-flashes
+  between `framing` and `arrival`). Tiles step sequentially forward along the
+  Solari drum (~125 ms gravity-weighted drops, condensed lettering, hinge pins
+  and latch deceleration); `#arrival-title` retains the accessible plain route
+  string and `renderArrivalChapter` remains self-contained by storing the
+  controller on `panel._arrivalTicker`.
 - **Full Liquid Glass & live toggle:** `page-entry.js` resolves `?glass=on|off`
   or `localStorage['atlas-liquid-glass-v1']` synchronously in `<head>`
   (defaulting to `'off'`) and sets `html[data-liquid-glass]`. `liquid-glass.css`
@@ -306,8 +309,10 @@ Contract for [O23](OWNER_DECISIONS.md#120-hz-ios-safari-motion-full-liquid-glass
   keeping `feel.css` last and all transitions token-based. When on, desktop and
   phone maps run full-bleed underneath detached floating Liquid Glass headers,
   stop cards and bottom pill navigation (`app.js` calls `mainMap.resize()` on
-  `atlas-liquid-glass-change`), fullscreen photo controls float as crystal-smoked
-  glass pills over full-bleed photos, `@supports (animation-timeline: scroll())`
+  `atlas-liquid-glass-change`), map stop signposts, photo orbs, curated place
+  pins, rail endpoints and map popups render in translucent Liquid Crystal,
+  fullscreen photo controls float as crystal-smoked glass pills on the left/right
+  edges over full-bleed photos, `@supports (animation-timeline: scroll())`
   adds the transparent scroll-driven animation that opts iOS Safari out of its
   10 Hz URL-bar scroll throttle, and sheet drags (`bindDismissGesture`) update
   `--sheet-drag-progress` for gesture-synced backdrop dimming with bleeding

@@ -47,9 +47,16 @@ mode-switch bugs, `arrival-chapter.js` capped 120 Hz forward extrapolation,
 `liquid-glass.js` resting pill + double-click + listener leak fixes, mobile
 split-flap vertical stacking, iOS Safari 10 Hz scroll-throttle opt-out
 (`animation-timeline: scroll(root)`), and Silk/React Aria gesture-synced sheet
-backdrop fade + bleeding overscroll skirt. Live Chrome DevTools inspection could
-not connect (`DevToolsActivePort` absent on host); physical ProMotion iPhone
-Safari verification remains the real test after publication.
+backdrop fade + bleeding overscroll skirt. Follow-up polish fixed desktop
+fullscreen `.photo-prev`/`.photo-next` edge alignment, eliminated the split-flap
+double-flash on `framing -> arrival` by keying on route+mode instead of phase,
+rebuilt the Solari drum with sequential forward alphabet steps (~125 ms
+gravity-weighted flaps, DIN Condensed type, side hinge pins and latch
+deceleration), and added Liquid Crystal styling for map stop pins, photo orbs,
+place pins, rail endpoints, popups and mobile photo cards when toggled on. Live
+Chrome DevTools inspection could not connect (`DevToolsActivePort` absent on
+host); physical ProMotion iPhone Safari verification remains the real test after
+publication.
 
 ## Heading East final photo batch — 31 December 2026
 
