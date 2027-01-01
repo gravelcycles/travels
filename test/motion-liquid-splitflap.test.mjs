@@ -227,7 +227,7 @@ test('photo-swipe-raster uses single 120 Hz OffscreenCanvas compositor stage whe
   workers[0].onmessage({ data: { type: 'ready', slot: prep.slot, id: prep.id } });
   assert.equal(canvases[0].hidden, false);
   assert.equal(img.dataset.photoRasterVisible, 'true');
-  api.pose({ dx: -90, dy: 0, dismissScale: 1, dismissAlpha: 1, gap: 16 });
+  api.pose({ dx: -90, gap: 16 });
   assert.equal(workers[0].messages.at(-1).type, 'pose');
   assert.equal(workers[0].messages.at(-1).pose.dx, -90);
   api.settle({ fromDx: -90, toDx: 0, duration: 220 });
@@ -236,6 +236,14 @@ test('photo-swipe-raster uses single 120 Hz OffscreenCanvas compositor stage whe
   assert.equal(canvases[0].hidden, true);
   assert.ok(workers[0].messages.some(m => m.type === 'clear'));
   assert.equal(workers[0].messages.at(-1).type, 'discard');
+});
+
+test('liquid-glass CSS opts out of iOS 10 Hz scroll throttle and enables full-bleed floating glass when toggled on', () => {
+  const css = read('dist/assets/liquid-glass.css');
+  assert.match(css, /@supports \(animation-timeline: scroll\(\)\)[\s\S]*animation-timeline: scroll\(root\)/, 'iOS Safari 10 Hz scroll-throttle opt-out is present');
+  assert.match(css, /:root\[data-liquid-glass="on"\] \.map-panel #map \{[\s\S]*position: absolute;/, 'Desktop and phone maps run full-bleed behind floating Liquid Glass');
+  assert.match(css, /:root\[data-liquid-glass="on"\] \.mobile-nav \{[\s\S]*position: fixed;[\s\S]*border-radius: 999px;/, 'Phone nav floats as a detached Liquid Glass pill over the full-bleed map');
+  assert.match(css, /--sheet-drag-progress/, 'Sheet drag synchronizes backdrop dimming');
 });
 
 test('liquid-glass defaults off, toggles cleanly on/off with persistence, and mounts/tears down lens bars', () => {

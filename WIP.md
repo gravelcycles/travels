@@ -38,11 +38,18 @@ Implemented on `main`:
   120 Hz `OffscreenCanvas` WebGL SDF rounded-pill refraction lens on
   `.mobile-nav` and `#day-navigator`.
 
-Verified: all **981 tests** (`npm test`) including new unit/contract coverage in
+Verified: all **982 tests** (`npm test`) including new unit/contract coverage in
 `test/motion-liquid-splitflap.test.mjs`, production build (`npm run build`),
-and CSS layout/specificity audit pass. Live Chrome DevTools inspection could not
-connect (`DevToolsActivePort` absent on host); physical ProMotion iPhone Safari
-verification remains the real test after publication.
+and CSS layout/specificity audit pass. Cleanup pass fixed: full-bleed map
+underneath detached floating Liquid Glass headers/cards/pills (with `mainMap.resize()`
+on live toggle), `photo-swipe-raster.js` double-scaling / double-dismiss / live
+mode-switch bugs, `arrival-chapter.js` capped 120 Hz forward extrapolation,
+`liquid-glass.js` resting pill + double-click + listener leak fixes, mobile
+split-flap vertical stacking, iOS Safari 10 Hz scroll-throttle opt-out
+(`animation-timeline: scroll(root)`), and Silk/React Aria gesture-synced sheet
+backdrop fade + bleeding overscroll skirt. Live Chrome DevTools inspection could
+not connect (`DevToolsActivePort` absent on host); physical ProMotion iPhone
+Safari verification remains the real test after publication.
 
 ## Heading East final photo batch — 31 December 2026
 

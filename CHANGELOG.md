@@ -25,9 +25,19 @@
   (`split-flap.js`, `arrival-chapter.css`, `#arrival-ticker`) during framing
   and arrival animations with European diacritic support and instant
   reduced-motion settlement.
+- Cleanup & full-glass pass: made desktop and phone maps run full-bleed
+  underneath detached floating Liquid Glass headers, stop cards, bottom nav
+  pills and full-bleed smoked glass fullscreen photo controls (with live
+  `mainMap.resize()` on toggle); fixed `photo-swipe-raster.js` double-scaling,
+  double-dismiss and live toggle mode-switching; capped `arrival-chapter.js`
+  worker extrapolation so stalls never snap backward; fixed `liquid-glass.js`
+  double-click and listener leaks and added a resting center lens pill; stacked
+  the mobile split-flap board full-width above `Skip to city`; added the iOS
+  Safari 10 Hz scroll-throttle opt-out (`animation-timeline: scroll(root)`) and
+  gesture-synced sheet backdrop dimming + bleeding overscroll skirt.
 - Updated `docs/OWNER_DECISIONS.md`, `docs/FRAMEWORK.md`, `docs/FEATURES.md`,
   `docs/ARRIVAL_CITY_DEMO.md`, `WIP.md` and added
-  `test/motion-liquid-splitflap.test.mjs` (all 981 tests and production build
+  `test/motion-liquid-splitflap.test.mjs` (all 982 tests and production build
   pass).
 
 ## 1 January 2027 — Approved 40 GB R2 video budget

@@ -39,6 +39,7 @@
       suppressClick ||= Boolean(previous?.moved);
       delete surface.dataset.dragging;
       surface.style.removeProperty(property);
+      surface.style.removeProperty('--sheet-drag-progress');
       releaseBoost?.(); releaseBoost = null;
       if (previous?.capture.hasPointerCapture?.(previous.id)) previous.capture.releasePointerCapture(previous.id);
     }
@@ -72,6 +73,8 @@
       event.preventDefault();
       drag.distance = Math.max(0, y);
       surface.style.setProperty(property, `${drag.distance}px`);
+      const span = Math.max(160, surface.getBoundingClientRect().height * .6);
+      surface.style.setProperty('--sheet-drag-progress', String(Math.min(1, drag.distance / span)));
     });
     heading.addEventListener('pointerup', event => {
       if (!drag || event.pointerId !== drag.id) return;

@@ -212,7 +212,7 @@
       neighbors.forEach(({node,delta,photo}) => { const fit=mediaFit(photo,node);node.style.transform = `translate3d(${dx + delta * (width + 16)}px,${fit.y ? `${fit.y}px` : '0'},0)${fit.fit===1?'':` scale(${fit.fit})`}`; });
       swipeRaster?.setRoles?.(img, neighbors.find(n => n.delta === -1)?.node, neighbors.find(n => n.delta === 1)?.node);
       swipeRaster?.active(scale === 1 && !grid);
-      swipeRaster?.pose?.({ dx, dy: 0, dismissScale: 1, dismissAlpha: 1, gap: 16 });
+      swipeRaster?.pose?.({ dx, gap: 16 });
     }
     function queueSwipe(dx, width) {
       dragOffset = dx; dragWidth = width;
@@ -490,7 +490,6 @@
     function dragDismiss(dx, dy, leaving = false) {
       const distance = Math.max(0, dy), progress = clamp(distance / Math.max(1, stage.clientHeight * .65), 0, 1);
       const dismissScale = reduced.matches ? 1 : 1 - progress * .18;
-      const dismissAlpha = leaving ? 0 : 1;
       dialog.classList.add('is-photo-dismissing');
       dialog.style.setProperty('--dismiss-x', `${dx}px`);
       dialog.style.setProperty('--dismiss-y', `${distance}px`);
@@ -498,7 +497,6 @@
       dialog.style.setProperty('--dismiss-backdrop', String(leaving ? 0 : 1 - progress * .9));
       dialog.style.setProperty('--dismiss-chrome', String(leaving ? 0 : 1 - clamp(progress * 2, 0, 1)));
       dialog.style.setProperty('--dismiss-image', leaving ? '0' : '1');
-      swipeRaster?.pose?.({ dx, dy: distance, dismissScale, dismissAlpha, gap: 16 });
     }
     function settleDismiss(action, cancelled) {
       const distance = Math.max(0, action.dy), elapsed = Math.max(1, performance.now() - action.time);
@@ -829,7 +827,7 @@
         const edge = gesture.dx > 0 ? current.index === 0 : current.index === current.photos.length-1;
         const offset = gesture.swipeOffset + gesture.dx * (edge ? .2 : 1);
         // Push immediately to the 120 Hz OffscreenCanvas worker without waiting on 60 Hz rAF.
-        swipeRaster?.pose?.({ dx: offset, dy: 0, dismissScale: 1, dismissAlpha: 1, gap: 16 });
+        swipeRaster?.pose?.({ dx: offset, gap: 16 });
         queueSwipe(offset, gesture.width);
       } else if (gesture.axis === 'y' && current.photos.length) {
         setMotionBoost(true);

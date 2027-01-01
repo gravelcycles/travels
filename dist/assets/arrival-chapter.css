@@ -194,7 +194,16 @@
   to { transform: rotateX(0deg); filter: brightness(1.06); }
 }
 @media (max-width: 900px) {
-  .split-flap-board { padding: 7px 9px 8px; gap: 5px; }
-  .flap-tile { --flap-w: clamp(13px, 4.1vw, 17px); --flap-h: clamp(20px, 6vw, 25px); }
-  .flap-tile-arrow { --flap-w: clamp(18px, 5vw, 22px); }
+  .mobile-day-summary .arrival-chapter[data-ticker-visible="true"] {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding-block: 4px 2px;
+  }
+  .mobile-day-summary .arrival-chapter[data-ticker-visible="true"] .arrival-actions {
+    justify-content: flex-end;
+  }
+  .split-flap-board { padding: 8px 10px 9px; gap: 6px; }
+  .flap-tile { --flap-w: clamp(14px, 4.3vw, 18px); --flap-h: clamp(22px, 6.4vw, 27px); }
+  .flap-tile-arrow { --flap-w: clamp(20px, 5.2vw, 24px); }
 }

@@ -344,11 +344,22 @@
       return best;
     }
 
-    let dragging = false, startX = 0, lastX = 0, moved = false;
+    let dragging = false, startX = 0, lastX = 0, moved = false, startButton = null;
     function setBoost(on) {
       if (on && !releaseBoost) releaseBoost = env.JOURNEY_ATLAS_120HZ?.acquireBoost?.() || null;
       else if (!on && releaseBoost) { releaseBoost(); releaseBoost = null; }
     }
+
+    function restTarget() {
+      const list = buttons();
+      const center = list.length >= 3 ? list[1] : list[0];
+      return metricsForButton(center);
+    }
+
+    // Rest a subtle luminous pill around the primary center control so the
+    // Liquid Glass lens is visible at rest and lifts smoothly on touch/hover.
+    const initial = restTarget();
+    send({ x: initial.x, w: initial.w, lift: 0, visible: 0.68, stretch: 0, snap: true });
 
     const onPointerDown = event => {
       if (reduced() || event.button > 0 || event.isPrimary === false) return;
@@ -356,9 +367,9 @@
       if (!barRect.width) return;
       dragging = true; moved = false;
       startX = lastX = event.clientX;
+      startButton = event.target.closest?.('button') || buttonAtClientX(event.clientX);
       setBoost(true);
-      const target = event.target.closest?.('button') || buttonAtClientX(event.clientX);
-      const m = metricsForButton(target);
+      const m = metricsForButton(startButton);
       bar.classList.add('is-lens-active');
       send({ x: m.x, w: m.w, lift: 1, visible: 1, stretch: 0 });
     };
@@ -372,7 +383,6 @@
         lastX = event.clientX;
         if (Math.abs(event.clientX - startX) > 10) moved = true;
         const normX = (event.clientX - barRect.left) / barRect.width;
-        // Elastic overscroll stretch past the bar edges
         const over = normX < 0 ? normX : normX > 1 ? normX - 1 : 0;
         const clampedX = Math.max(0.06, Math.min(0.94, normX));
         const nearest = buttonAtClientX(event.clientX);
@@ -384,7 +394,7 @@
         const btn = event.target.closest?.('button');
         if (!btn) return;
         const m = metricsForButton(btn);
-        send({ x: m.x, w: m.w, lift: 0.35, visible: 0.78, stretch: 0 });
+        send({ x: m.x, w: m.w, lift: 0.45, visible: 0.92, stretch: 0 });
       }
     };
 
@@ -394,23 +404,29 @@
       bar.classList.remove('is-lens-active');
       bar.style.removeProperty('--glass-pull-x');
       const target = !cancelled && moved ? buttonAtClientX(lastX) : null;
-      const m = metricsForButton(target || buttonAtClientX(lastX));
-      send({ x: m.x, w: m.w, lift: 0, visible: 0, stretch: 0 });
+      const rest = restTarget();
+      send({ x: rest.x, w: rest.w, lift: 0, visible: 0.68, stretch: 0 });
       env.setTimeout?.(() => setBoost(false), 320);
-      if (target && moved && !target.disabled) target.click();
+      // Only fire a synthetic click when the finger slid to a DIFFERENT button
+      // than the one pressed down, preventing native double-click toggling.
+      if (target && target !== startButton && moved && !target.disabled) target.click();
+      startButton = null;
       moved = false;
     };
 
     const onPointerLeave = event => {
       if (dragging || event.pointerType !== 'mouse') return;
-      send({ lift: 0, visible: 0, stretch: 0 });
+      const rest = restTarget();
+      send({ x: rest.x, w: rest.w, lift: 0, visible: 0.68, stretch: 0 });
     };
 
+    const onWindowPointerUp = event => finishDrag(event, false);
+    const onWindowPointerCancel = event => finishDrag(event, true);
     bar.addEventListener('pointerdown', onPointerDown);
     bar.addEventListener('pointermove', onPointerMove);
     bar.addEventListener('pointerleave', onPointerLeave);
-    env.addEventListener?.('pointerup', finishDrag);
-    env.addEventListener?.('pointercancel', e => finishDrag(e, true));
+    env.addEventListener?.('pointerup', onWindowPointerUp);
+    env.addEventListener?.('pointercancel', onWindowPointerCancel);
 
     let ro = null;
     if (typeof env.ResizeObserver === 'function' && worker) {
@@ -433,8 +449,13 @@
         bar.removeEventListener('pointerdown', onPointerDown);
         bar.removeEventListener('pointermove', onPointerMove);
         bar.removeEventListener('pointerleave', onPointerLeave);
+        env.removeEventListener?.('pointerup', onWindowPointerUp);
+        env.removeEventListener?.('pointercancel', onWindowPointerCancel);
+        bar.classList.remove('liquid-lens-host', 'is-lens-active');
+        bar.style.removeProperty('--glass-pull-x');
         canvas.remove();
         delete bar.dataset.liquidLensBound;
+        delete bar.dataset.liquidLensRenderer;
       }
     };
   }

@@ -2598,7 +2598,10 @@
     else if (photosForDay(activeDayId).length) openDayPhotos(); else showJournal(true);
   });
   document.addEventListener('visibilitychange', () => { if (document.hidden && ['framing','arrival'].includes(arrivalChapter?.phase)) settleAtCity(); });
-  window.addEventListener('atlas-liquid-glass-change', () => { if (arrivalChapter && arrivalChapter.phase !== 'idle') renderArrivalChapter(); });
+  window.addEventListener('atlas-liquid-glass-change', () => {
+    if (mainMapReady) requestAnimationFrame(() => mainMap.resize());
+    if (arrivalChapter && arrivalChapter.phase !== 'idle') renderArrivalChapter();
+  });
   $("#previous-day").addEventListener("click", () => moveActiveDay(-1));
   $("#next-day").addEventListener("click", () => moveActiveDay(1));
   $("#story-view-photos").addEventListener("click", () => openDayPhotos());

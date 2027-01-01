@@ -303,12 +303,20 @@ Contract for [O23](OWNER_DECISIONS.md#120-hz-ios-safari-motion-full-liquid-glass
   (defaulting to `'off'`) and sets `html[data-liquid-glass]`. `liquid-glass.css`
   loads immediately before `feel.css` on both `journey.html` and `catalog.html`,
   scoping all glass surfaces under `:root[data-liquid-glass="on"]` while
-  keeping `feel.css` last and all transitions token-based. `liquid-glass.js`
-  binds `[data-glass-toggle]` in desktop, mobile and catalog headers, dispatches
-  `atlas-liquid-glass-change`, and mounts/tears down the `OffscreenCanvas` WebGL
-  SDF pill lens on `.mobile-nav` and `#day-navigator` (degrading cleanly to
-  2D/CSS and disabling motion under reduced motion). When toggled off,
-  `motion-120hz.js`, `arrival-chapter.js`, `photo-swipe-raster.js` and
+  keeping `feel.css` last and all transitions token-based. When on, desktop and
+  phone maps run full-bleed underneath detached floating Liquid Glass headers,
+  stop cards and bottom pill navigation (`app.js` calls `mainMap.resize()` on
+  `atlas-liquid-glass-change`), fullscreen photo controls float as crystal-smoked
+  glass pills over full-bleed photos, `@supports (animation-timeline: scroll())`
+  adds the transparent scroll-driven animation that opts iOS Safari out of its
+  10 Hz URL-bar scroll throttle, and sheet drags (`bindDismissGesture`) update
+  `--sheet-drag-progress` for gesture-synced backdrop dimming with bleeding
+  overscroll skirts. `liquid-glass.js` binds `[data-glass-toggle]` in desktop,
+  mobile and catalog headers, dispatches `atlas-liquid-glass-change`, and
+  mounts/tears down the `OffscreenCanvas` WebGL SDF pill lens on `.mobile-nav`
+  and `#day-navigator` without double-click bugs or listener leaks (degrading
+  cleanly to 2D/CSS and disabling motion under reduced motion). When toggled
+  off, `motion-120hz.js`, `arrival-chapter.js`, `photo-swipe-raster.js` and
   `split-flap.js` stay completely inactive so the classic O22 experience is
   unchanged.
 

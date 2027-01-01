@@ -184,9 +184,12 @@
     function tick() {
       if (!running) return;
       const now = self.performance ? self.performance.now() : Date.now();
-      const predicted = duration > 0 ? Math.min(1, progress + Math.max(0, now - syncTime) / duration) : progress;
+      // Cap forward extrapolation to ~1 main-thread frame (18 ms) and never
+      // move backward so main-thread stalls never cause snap-back jumps.
+      const leadMs = Math.min(18, Math.max(0, now - syncTime));
+      const predicted = duration > 0 ? Math.min(1, Math.max(lastDrawn < 0 ? 0 : lastDrawn, progress + leadMs / duration)) : progress;
       render(predicted);
-      if (predicted < 1) timer = self.setTimeout(tick, 8);
+      if (predicted < 1 && progress < 1) timer = self.setTimeout(tick, 8);
       else { running = false; timer = null; }
     }
 
