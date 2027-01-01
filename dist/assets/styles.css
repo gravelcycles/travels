@@ -189,7 +189,7 @@ button { color: inherit; }
 .story-media img { width: 100%; height: 100%; object-fit: contain; display: block; background: #203f45; transition: transform var(--motion-base) var(--ease-out); }
 .progressive-image { filter: blur(16px); opacity: 0.86; transition: filter 650ms ease, opacity 650ms ease, transform 220ms ease; }
 .progressive-image.is-loaded { filter: blur(0); opacity: 1; }
-#modal-photo { filter:none; opacity:1; transition:none; }
+#modal-photo { filter:none; opacity:1; transition:none; will-change:transform; }
 #modal-photo[data-photo-state]:not([data-photo-state="ready"]) { visibility:hidden; }
 @keyframes photo-resolve {
   from { opacity: 0; filter: blur(16px); }

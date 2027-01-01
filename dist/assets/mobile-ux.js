@@ -54,7 +54,7 @@
       if(ratio>0)mediaRatios.set(node,ratio);
       if(enabled() && dialog.open && !grid)transform(swipeOffset,locationWidth || stage.clientWidth);
     });
-    let swipeRaster = null, rasterInitialized = false, releaseMotionBoost = null;
+    let swipeRaster = null, rasterInitialized = false, releaseMotionBoost = null, zoomActive = false, cachedStageRect = null;
     function setMotionBoost(on) {
       if (on && !releaseMotionBoost) releaseMotionBoost = root.JOURNEY_ATLAS_120HZ?.acquireBoost?.() || null;
       else if (!on && releaseMotionBoost) { releaseMotionBoost(); releaseMotionBoost = null; }
@@ -205,14 +205,23 @@
       if (viewer.dataset.zoomed !== zoomed) viewer.dataset.zoomed = zoomed;
       const fit = mediaFit();
       img.style.transform = `translate3d(${dx + panX}px,${panY + fit.y}px,0) scale(${scale * fit.fit})`;
-      stage.style.setProperty('--photo-fit-scale', `${fit.fit}`);
-      stage.style.setProperty('--photo-fit-y', `${fit.y}px`);
-      stage.style.setProperty('--photo-swipe-x', `${dx}px`);
-      if (current.photos[current.index]?.mediaType === 'video') videoShell.style.transform = `translate3d(${dx}px,0,0)`;
-      neighbors.forEach(({node,delta,photo}) => { const fit=mediaFit(photo,node);node.style.transform = `translate3d(${dx + delta * (width + 16)}px,${fit.y ? `${fit.y}px` : '0'},0)${fit.fit===1?'':` scale(${fit.fit})`}`; });
+      // Avoid thrashing stage custom properties and off-screen neighbor styles
+      // on every zoom/pan frame while zoomed in.
+      if (scale === 1 || dx !== 0) {
+        const fitScaleStr = `${fit.fit}`, fitYStr = `${fit.y}px`, dxStr = `${dx}px`;
+        if (stage.style.getPropertyValue?.('--photo-fit-scale') !== fitScaleStr) stage.style.setProperty('--photo-fit-scale', fitScaleStr);
+        if (stage.style.getPropertyValue?.('--photo-fit-y') !== fitYStr) stage.style.setProperty('--photo-fit-y', fitYStr);
+        if (stage.style.getPropertyValue?.('--photo-swipe-x') !== dxStr) stage.style.setProperty('--photo-swipe-x', dxStr);
+        if (current.photos[current.index]?.mediaType === 'video') videoShell.style.transform = `translate3d(${dx}px,0,0)`;
+        neighbors.forEach(({node,delta,photo}) => { const fit=mediaFit(photo,node);node.style.transform = `translate3d(${dx + delta * (width + 16)}px,${fit.y ? `${fit.y}px` : '0'},0)${fit.fit===1?'':` scale(${fit.fit})`}`; });
+      }
       swipeRaster?.setRoles?.(img, neighbors.find(n => n.delta === -1)?.node, neighbors.find(n => n.delta === 1)?.node);
-      swipeRaster?.active(scale === 1 && !grid);
-      swipeRaster?.pose?.({ dx, gap: 16 });
+      // In 120 Hz OffscreenCanvas mode, keep the GPU-ready bitmap live through
+      // active pinch / double-tap zoom so first zoom never stalls on a cold
+      // native 12 MP paint; hand back to full native <img> once zoom settles.
+      const rasterForZoom = Boolean(zoomActive && swipeRaster?.isOffscreen?.());
+      swipeRaster?.active((scale === 1 || rasterForZoom) && !grid);
+      swipeRaster?.pose?.({ dx, panX, panY, zoomScale: scale, gap: 16 });
     }
     function queueSwipe(dx, width) {
       dragOffset = dx; dragWidth = width;
@@ -280,7 +289,8 @@
       // photo's natural dimensions are not ready. Avoid measuring those bounds
       // twice during each selection update.
       if (next <= 1) { scale = 1; panX = panY = 0; transform(); return; }
-      const viewportWidth = stage.clientWidth, viewportHeight = stage.clientHeight;
+      const viewportWidth = cachedStageRect?.width || stage.clientWidth;
+      const viewportHeight = cachedStageRect?.height || stage.clientHeight;
       const {width,height,y} = mediaFit(undefined,img,true);
       const cover = Math.max(viewportWidth / Math.max(1, width), viewportHeight / Math.max(1, height));
       scale = clamp(next, 1, Math.max(4, cover)); if (scale === 1) panX = panY = 0;
@@ -295,7 +305,8 @@
         const next = pinch.scale * Math.hypot(a.x-b.x,a.y-b.y) / Math.max(1,pinch.distance);
         // zoom() owns the same bounds used by buttons and double-tap. Clamp the
         // target before focal calculation so a scale limit cannot move focus.
-        const width = stage.clientWidth, height = stage.clientHeight;
+        const width = cachedStageRect?.width || stage.clientWidth;
+        const height = cachedStageRect?.height || stage.clientHeight;
         const {width:fittedWidth,height:fittedHeight} = mediaFit(undefined,img,true);
         const targetScale = clamp(next, 1, Math.max(4, width / Math.max(1,fittedWidth), height / Math.max(1,fittedHeight)));
         const target = root.JourneyPhotoZoom.focalZoom(pinch, targetScale, pinch.center, photoPoint((a.x+b.x)/2,(a.y+b.y)/2));
@@ -316,6 +327,8 @@
     function stopZoom() {
       cancelAnimationFrame(zoomFrame); zoomFrame = null;
       cancelAnimationFrame(zoomInputFrame); zoomInputFrame = null;
+      cachedStageRect = null;
+      if (zoomActive) { zoomActive = false; setMotionBoost(false); }
     }
     function toggleZoom(event) {
       stopZoom();
@@ -328,13 +341,19 @@
       zoom(next);
       if (reduced.matches) return;
       const target = {scale, x:panX, y:panY}, start = performance.now();
+      zoomActive = true; setMotionBoost(true);
       scale = from.scale; panX = from.x; panY = from.y; transform();
       const frame = now => {
-        const progress = clamp((now - start) / 300, 0, 1), eased = 1 - (1 - progress) ** 3;
+        const progress = clamp((now - start) / 280, 0, 1), eased = 1 - (1 - progress) ** 3;
         panX = from.x + (target.x - from.x) * eased;
         panY = from.y + (target.y - from.y) * eased;
-        zoom(from.scale + (target.scale - from.scale) * eased);
-        zoomFrame = progress < 1 ? requestAnimationFrame(frame) : null;
+        if (progress < 1) {
+          zoom(from.scale + (target.scale - from.scale) * eased);
+          zoomFrame = requestAnimationFrame(frame);
+        } else {
+          zoomActive = false; setMotionBoost(false); zoomFrame = null;
+          zoom(target.scale);
+        }
       };
       zoomFrame = requestAnimationFrame(frame);
     }
@@ -785,6 +804,8 @@
         // old endpoint. Subsequent focal zoom keeps that image point anchored.
         if (offset) { panX += offset; transform(); }
         const [a,b] = [...pointers.values()];
+        cachedStageRect = stage.getBoundingClientRect();
+        zoomActive = true; setMotionBoost(true);
         pinch = {distance:Math.hypot(a.x-b.x,a.y-b.y),scale,x:panX,y:panY,center:photoPoint((a.x+b.x)/2,(a.y+b.y)/2)};
         gesture = null; cancelTap(); suppressClick = true; return;
       }
@@ -846,7 +867,8 @@
         suppressClick = true;
         if (cancelled) pointers.clear();
         if (pointers.size < 2) {
-          pinch = null; zoom(scale < 1.1 ? 1 : scale);
+          pinch = null; cachedStageRect = null; zoomActive = false; setMotionBoost(false);
+          zoom(scale < 1.1 ? 1 : scale);
           const remaining = [...pointers.values()][0];
           gesture = remaining && scale > 1 ? {x:remaining.x,y:remaining.y,time:performance.now(),axis:null,dx:0,dy:0,startReveal:reveal,panX,panY,handle:false} : null;
         }
@@ -923,7 +945,7 @@
       }
     });
     function photoPoint(x, y) {
-      const rect = stage.getBoundingClientRect();
+      const rect = cachedStageRect || stage.getBoundingClientRect();
       return {x:x-rect.left-rect.width/2,y:y-rect.top-rect.height/2-mediaFit().y};
     }
     $('.photo-close').addEventListener('click', event => {

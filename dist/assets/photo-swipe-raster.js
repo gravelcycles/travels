@@ -54,7 +54,7 @@
     let canvas = null, ctx = null, stageW = 0, stageH = 0, dpr = 1;
     let pending = [], working = false;
     const bitmaps = new Map();
-    let pose = { dx: 0, gap: 16, items: [] };
+    let pose = { dx: 0, panX: 0, panY: 0, zoomScale: 1, gap: 16, items: [] };
     let settle = null, settleTimer = null;
 
     function drawStage() {
@@ -65,16 +65,19 @@
       ctx.scale(dpr, dpr);
       const cx = stageW / 2, cy = stageH / 2;
       const items = pose.items || [];
+      const zoomScale = pose.zoomScale || 1;
+      const panX = pose.panX || 0, panY = pose.panY || 0;
       for (const item of items) {
+        if (zoomScale > 1 && item.delta !== 0) continue;
         const entry = bitmaps.get(item.slot);
         if (!entry || entry.id !== item.id || !entry.bitmap) continue;
         // entry.cssW / cssH are fitted to the full stage; apply the exact
-        // per-slot mediaFit (y offset + inset scale) without double-scaling
-        // or duplicating CSS dismiss transforms on .viewer-photo-frame.
+        // per-slot mediaFit (y offset + inset scale) and live zoom transform
+        // during pinch/double-tap without stalling on a cold native decode.
         const w = entry.cssW, h = entry.cssH;
-        const tx = item.delta === 0 ? pose.dx : pose.dx + item.delta * (stageW + (pose.gap || 16));
-        const ty = item.fitY || 0;
-        const s = item.fitScale || 1;
+        const tx = item.delta === 0 ? pose.dx + panX : pose.dx + item.delta * (stageW + (pose.gap || 16));
+        const ty = (item.fitY || 0) + (item.delta === 0 ? panY : 0);
+        const s = (item.fitScale || 1) * (item.delta === 0 ? zoomScale : 1);
         ctx.save();
         ctx.translate(cx + tx, cy + ty);
         if (s !== 1) ctx.scale(s, s);
@@ -517,7 +520,7 @@
     }
 
     function pose(next) {
-      lastPose = { dx: 0, gap: 16, ...next };
+      lastPose = { dx: 0, panX: 0, panY: 0, zoomScale: 1, gap: 16, ...next };
       if (!stageOffscreenMode || !worker || !active || !enabled() || !stageCanvas || stageCanvas.hidden) return;
       worker.postMessage({ type: 'pose', pose: { ...lastPose, items: buildPoseItems() } });
     }
@@ -548,7 +551,7 @@
         prepareAll();
       }
     });
-    return {register, setRoles, prepareAll, resize, sync, pose, settle, clear, active(value) { active = value; sync(); }};
+    return {register, setRoles, prepareAll, resize, sync, pose, settle, clear, isOffscreen: () => stageOffscreenMode, active(value) { active = value; sync(); }};
   }
   root.JourneyPhotoSwipeRaster = {create};
 })(typeof window === 'undefined' ? globalThis : window);

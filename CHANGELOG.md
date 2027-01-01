@@ -42,6 +42,13 @@
   `DIN Condensed` lettering and side hinge pins); added Liquid Crystal styling
   for map stop signposts, photo bubbles, curated place orbs, rail endpoints and
   map popups when Liquid Glass is toggled on.
+- Zoom smoothness fixes: promoted desktop `#modal-photo` to its own compositor
+  layer, cached frame dimensions and stopped per-frame `desktopZoomed` /
+  `desktopPanning` dataset writes (preventing Liquid Glass backdrop re-blurs on
+  every wheel/pinch frame), cached mobile stage bounds during pinch, skipped
+  off-screen neighbor and stage CSS-variable churn while zoomed, and kept the
+  120 Hz `OffscreenCanvas` stage active through mobile pinch/double-tap before
+  handing off to full native resolution at settle.
 - Updated `docs/OWNER_DECISIONS.md`, `docs/FRAMEWORK.md`, `docs/FEATURES.md`,
   `docs/ARRIVAL_CITY_DEMO.md`, `WIP.md` and added
   `test/motion-liquid-splitflap.test.mjs` (all 982 tests and production build

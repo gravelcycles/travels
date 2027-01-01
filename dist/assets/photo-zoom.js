@@ -19,15 +19,26 @@
     const desktop = root.matchMedia('(min-width: 901px)'), reduced = root.matchMedia('(prefers-reduced-motion: reduce)');
     let state = {scale: 1, x: 0, y: 0}, photoId = null, ownedTransform = null;
     let pointers = new Map(), drag = null, pinch = null, nativeGesture = null, animation = null;
-    let lastPoint = {x: 0, y: 0};
+    let lastPoint = {x: 0, y: 0}, cachedDims = null, releaseBoost = null;
     const active = () => desktop.matches && dialog.open && !image.hidden && viewer.dataset.mediaType !== 'video';
     const eligible = event => active() && !event.target.closest('button, a, input, select, textarea, video, #viewer-video, #viewer-photo-feedback');
-    function dimensions() {
+    function setBoost(on) {
+      if (on && !releaseBoost) releaseBoost = root.JOURNEY_ATLAS_120HZ?.acquireBoost?.() || null;
+      else if (!on && releaseBoost) { releaseBoost(); releaseBoost = null; }
+    }
+    function clearDims() { cachedDims = null; }
+    function dimensions(fresh = false) {
+      const width = Number(image.getAttribute('width')) || image.naturalWidth;
+      const height = Number(image.getAttribute('height')) || image.naturalHeight;
+      if (!fresh && cachedDims && cachedDims.natW === width && cachedDims.natH === height &&
+          cachedDims.rect.width === frame.clientWidth && cachedDims.rect.height === frame.clientHeight) {
+        return cachedDims;
+      }
       const rect = frame.getBoundingClientRect();
-      const width = Number(image.getAttribute('width')) || image.naturalWidth || rect.width;
-      const height = Number(image.getAttribute('height')) || image.naturalHeight || rect.height;
-      const fit = Math.min(rect.width / Math.max(1, width), rect.height / Math.max(1, height));
-      return {rect, width: width * fit, height: height * fit};
+      const w = width || rect.width, h = height || rect.height;
+      const fit = Math.min(rect.width / Math.max(1, w), rect.height / Math.max(1, h));
+      cachedDims = {rect, width: w * fit, height: h * fit, natW: width, natH: height};
+      return cachedDims;
     }
     function point(event) {
       const {rect} = dimensions();
@@ -41,19 +52,21 @@
       image.style.transform = `translate3d(${state.x}px, ${state.y}px, 0) scale(${state.scale})`;
       // CSSOM may normalize units; compare against the value the browser stores.
       ownedTransform = image.style.transform;
-      viewer.dataset.desktopZoomed = String(state.scale > 1);
+      const zoomed = String(state.scale > 1);
+      if (viewer.dataset.desktopZoomed !== zoomed) viewer.dataset.desktopZoomed = zoomed;
     }
     function stopAnimation() {
       if (animation !== null) root.cancelAnimationFrame(animation);
       animation = null;
+      setBoost(false);
     }
-    function clearGesture() { pointers.clear(); drag = pinch = nativeGesture = null; delete viewer.dataset.desktopPanning; }
+    function clearGesture() { pointers.clear(); drag = pinch = nativeGesture = null; setBoost(false); if (viewer.dataset.desktopPanning) delete viewer.dataset.desktopPanning; }
     function reset() {
-      stopAnimation(); clearGesture(); state = {scale: 1, x: 0, y: 0};
+      stopAnimation(); clearGesture(); clearDims(); state = {scale: 1, x: 0, y: 0};
       // The mobile breakpoint listener may already have painted its transform.
       // Release only our own value regardless of matchMedia callback ordering.
       if (ownedTransform !== null && image.style.transform === ownedTransform) image.style.transform = '';
-      ownedTransform = null; delete viewer.dataset.desktopZoomed;
+      ownedTransform = null; if (viewer.dataset.desktopZoomed !== undefined) delete viewer.dataset.desktopZoomed;
     }
     function zoom(nextScale, fromPoint, toPoint = fromPoint) {
       const {rect, width, height} = dimensions();
@@ -62,12 +75,14 @@
     function zoomAnimated(nextScale, focus) {
       stopAnimation();
       if (reduced.matches) { zoom(nextScale, focus); return; }
+      setBoost(true);
       const start = {...state}, began = root.performance.now();
       const tick = now => {
         if (!active()) { reset(); return; }
         const progress = Math.min(1, (now - began) / 180), eased = 1 - (1 - progress) ** 3;
         render(focalZoom(start, start.scale + (nextScale - start.scale) * eased, focus));
-        animation = progress < 1 ? root.requestAnimationFrame(tick) : null;
+        if (progress < 1) animation = root.requestAnimationFrame(tick);
+        else { animation = null; setBoost(false); }
       };
       animation = root.requestAnimationFrame(tick);
     }
@@ -93,7 +108,8 @@
       } else if (drag) {
         if (state.scale > 1) {
           render({...state, x: state.x + current.x - drag.last.x, y: state.y + current.y - drag.last.y});
-          viewer.dataset.desktopPanning = 'true'; event.preventDefault();
+          if (viewer.dataset.desktopPanning !== 'true') viewer.dataset.desktopPanning = 'true';
+          event.preventDefault();
         }
         drag.last = current;
       }

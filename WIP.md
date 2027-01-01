@@ -53,7 +53,14 @@ double-flash on `framing -> arrival` by keying on route+mode instead of phase,
 rebuilt the Solari drum with sequential forward alphabet steps (~125 ms
 gravity-weighted flaps, DIN Condensed type, side hinge pins and latch
 deceleration), and added Liquid Crystal styling for map stop pins, photo orbs,
-place pins, rail endpoints, popups and mobile photo cards when toggled on. Live
+place pins, rail endpoints, popups and mobile photo cards when toggled on.
+Zoom smoothness pass promoted desktop `#modal-photo` (`will-change: transform`),
+cached frame dimensions and stopped per-frame `desktopZoomed`/`desktopPanning`
+attribute thrashing (preventing Liquid Glass `backdrop-filter` re-compositing
+mid-zoom), cached mobile stage geometry during pinch, skipped off-screen
+neighbor/CSS-var writes while zoomed, and kept the 120 Hz `OffscreenCanvas`
+bitmap live during active mobile pinch/double-tap before handing off to the
+full native `<img>` on settle. Live
 Chrome DevTools inspection could not connect (`DevToolsActivePort` absent on
 host); physical ProMotion iPhone Safari verification remains the real test after
 publication.
