@@ -1085,6 +1085,8 @@
   function cancelArrival() {
     cancelOpeningRoute();
     $('#arrival-chapter')?._arrivalTicker?.clear();
+    $('.mobile-day-summary')?._placeTicker?.clear();
+    if ($('.mobile-day-summary')?.dataset) delete $('.mobile-day-summary').dataset.placeTicker;
     restoreArrivalLine(); arrivalChapter?.cancel(); arrivalPlan = null;
   }
 
@@ -1092,27 +1094,58 @@
     const panel = $('#arrival-chapter'), day = activeDay();
     const phone = window.matchMedia('(max-width: 900px)').matches;
     const summary = $('.mobile-day-summary');
+    const glassOn = typeof document !== 'undefined' && document.documentElement?.dataset?.liquidGlass === 'on';
+    const traveling = ['framing','arrival'].includes(phase);
+    const placeTickerEl = $('#mobile-day-ticker');
+    // Capture destination tiles' live screen coordinates before toggling the
+    // phone card from traveling -> settled so the place name can glide home.
+    const capturedPhoneDest = phone && glassOn && !traveling && summary.dataset.arrivalTraveling === 'true'
+      ? panel._arrivalTicker?.captureDestination?.() || null
+      : null;
     // Arrival is a state of the selected stop, not a second stop card.
     if (phone && panel.parentElement !== summary) summary.append(panel);
     else if (!phone && panel.parentElement !== $('.map-panel')) $('#route-inspector').before(panel);
     panel.hidden = mapScope !== 'day' || phase === 'idle';
     panel.dataset.phase = phase;
-    summary.dataset.arrivalTraveling = String(!panel.hidden && ['framing','arrival'].includes(phase));
-    if (panel.hidden) { delete panel.dataset.tickerVisible; panel._arrivalTicker?.clear(); return; }
+    summary.dataset.arrivalTraveling = String(!panel.hidden && traveling);
+    if (panel.hidden) {
+      delete panel.dataset.tickerVisible;
+      panel._arrivalTicker?.clear();
+      delete summary.dataset.placeTicker;
+      summary._placeTicker?.clear();
+      return;
+    }
     const name = destinationForDay(day)?.name || day.title;
-    const traveling = ['framing','arrival'].includes(phase);
+    const subtitle = `${day.date || 'City chapter'}${day.planningStatus === 'tbd' ? ' · TBD' : ''}`;
     if (phase === 'framing') $('#arrival-progress').style.transform = 'scaleX(0)';
-    $('#arrival-eyebrow').textContent = traveling ? `Getting here · ${modeLabel(day)}` : `${day.date || 'City chapter'}${day.planningStatus === 'tbd' ? ' · TBD' : ''}`;
+    $('#arrival-eyebrow').textContent = traveling ? `Getting here · ${modeLabel(day)}` : subtitle;
     $('#arrival-title').textContent = traveling ? routeLabel(day) : phase === 'explore' ? `Explore ${name}` : `In ${name}`;
     const tickerEl = $('#arrival-ticker');
     if (tickerEl && window.JOURNEY_ATLAS_SPLIT_FLAP) {
       if (!panel._arrivalTicker) panel._arrivalTicker = window.JOURNEY_ATLAS_SPLIT_FLAP.create(tickerEl);
-      if (traveling && document.documentElement.dataset.liquidGlass === 'on') {
-        panel.dataset.tickerVisible = 'true';
-        panel._arrivalTicker.show(routeLabel(day), { phase, mode: modeLabel(day), reducedMotion: prefersReducedMotion() });
+      if (placeTickerEl && !summary._placeTicker) summary._placeTicker = window.JOURNEY_ATLAS_SPLIT_FLAP.create(placeTickerEl);
+      if (glassOn) {
+        if (traveling) {
+          panel.dataset.tickerVisible = 'true';
+          panel._arrivalTicker.show(routeLabel(day), { phase, mode: modeLabel(day), reducedMotion: prefersReducedMotion() });
+          delete summary.dataset.placeTicker;
+          summary._placeTicker?.clear();
+        } else if (phone && summary._placeTicker) {
+          delete panel.dataset.tickerVisible;
+          panel._arrivalTicker.clear();
+          summary.dataset.placeTicker = 'true';
+          summary._placeTicker.settle(name, { phase, showStatus: false, reducedMotion: prefersReducedMotion(), glideFrom: capturedPhoneDest });
+        } else {
+          panel.dataset.tickerVisible = 'true';
+          panel._arrivalTicker.settle(name, { phase, subtitle, reducedMotion: prefersReducedMotion() });
+          delete summary.dataset.placeTicker;
+          summary._placeTicker?.clear();
+        }
       } else {
         delete panel.dataset.tickerVisible;
         panel._arrivalTicker.clear();
+        delete summary.dataset.placeTicker;
+        summary._placeTicker?.clear();
       }
     }
     $('#arrival-replay').hidden = traveling || !segmentsForDay(day).length;

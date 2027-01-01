@@ -218,7 +218,6 @@
 :root[data-liquid-glass="on"] .arrival-chapter,
 :root[data-liquid-glass="on"] .route-inspector,
 :root[data-liquid-glass="on"] .map-place-card,
-:root[data-liquid-glass="on"] .arrival-place-label,
 :root[data-liquid-glass="on"] .map-status {
   background:
     radial-gradient(circle at var(--glass-x, 30%) var(--glass-y, 15%), rgba(255, 255, 255, .54) 0%, transparent 56%),
@@ -240,9 +239,6 @@
 :root[data-liquid-glass="on"] .arrival-chapter,
 :root[data-liquid-glass="on"] .route-inspector {
   border-radius: 22px;
-}
-:root[data-liquid-glass="on"] .arrival-place-label {
-  border-radius: 14px;
 }
 :root[data-liquid-glass="on"] .maplibregl-ctrl-group {
   background: var(--glass-surface-strong);

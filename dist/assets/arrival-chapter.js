@@ -201,8 +201,12 @@
         width = data.width; height = data.height; ratio = data.ratio;
         trails = data.trails; duration = data.duration || 1500;
         if (canvas && ctx) {
-          canvas.width = Math.round(width * ratio);
-          canvas.height = Math.round(height * ratio);
+          const nextW = Math.max(1, Math.round(width * ratio));
+          const nextH = Math.max(1, Math.round(height * ratio));
+          if (canvas.width !== nextW || canvas.height !== nextH) {
+            canvas.width = nextW;
+            canvas.height = nextH;
+          }
           ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
           lastDrawn = -1;
           if (syncTime > 0) render(progress);

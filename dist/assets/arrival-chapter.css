@@ -39,30 +39,47 @@
   .mobile-day-summary .arrival-actions button { color:var(--muted); font-size:12px; padding:0 10px; background:none; border:0; min-height:36px; }
   .mobile-day-summary .arrival-actions #arrival-city { color:var(--ink); }
   .mobile-day-summary .arrival-chapter[data-phase="arrival"],.mobile-day-summary .arrival-chapter[data-phase="framing"] { padding-block:12px; }
-  .mobile-day-summary[data-arrival-traveling="true"] > span,.mobile-day-summary[data-arrival-traveling="true"] > h2,.mobile-day-summary[data-arrival-traveling="true"] > p,.mobile-day-summary[data-arrival-traveling="true"] > div { display:none!important; }
+  .mobile-day-summary[data-arrival-traveling="true"] > span,.mobile-day-summary[data-arrival-traveling="true"] > h2,.mobile-day-summary[data-arrival-traveling="true"] > p,.mobile-day-summary[data-arrival-traveling="true"] > div,.mobile-day-summary[data-arrival-traveling="true"] > figure { display:none!important; }
   .mobile-day-summary[data-arrival-traveling="true"] .arrival-actions button { min-height:44px; }
 }
 
 /* Arrival has named endpoints; stationary signposts must not cover its circle. */
 .map-panel:has(.arrival-chapter:not([hidden]):is([data-phase="framing"],[data-phase="arrival"])) .location-label-anchor { visibility: hidden; }
 
-/* ---- Solari-style mechanical split-flap train departure board ------------ */
+/* ---- Authentic Solari di Udine mechanical split-flap departure board ---- */
 .arrival-chapter[data-ticker-visible="true"] #arrival-eyebrow,
-.arrival-chapter[data-ticker-visible="true"] #arrival-title {
+.arrival-chapter[data-ticker-visible="true"] #arrival-title,
+.mobile-day-summary[data-place-ticker="true"] > #mobile-day-title {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
 }
 .split-flap-board {
   display: grid;
-  gap: 7px;
-  padding: 9px 11px 10px;
+  gap: 8px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0;
+  padding: 9px 11px 11px;
   border-radius: 12px;
-  background: linear-gradient(180deg, #1a1f22 0%, #111517 100%);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .07) 0%, transparent 18%),
+    linear-gradient(180deg, #1d2226 0%, #101417 100%);
   border: 1px solid rgba(255, 255, 255, .14);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), inset 0 -2px 6px rgba(0, 0, 0, .55), 0 8px 22px rgba(10, 18, 22, .28);
-  color: #f6f1e4;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .14),
+    inset 0 -3px 6px rgba(0, 0, 0, .68),
+    0 10px 26px rgba(8, 16, 20, .34);
+  color: #f4efe1;
 }
 .split-flap-board[hidden] { display: none !important; }
+.split-flap-board.split-flap-place {
+  margin: 6px 0 4px;
+  padding: 7px 9px 8px;
+  border-radius: 10px;
+}
+.mobile-day-summary:has(.arrival-chapter[data-phase="stay"]:not([hidden]) #arrival-replay:not([hidden])) > .split-flap-place {
+  max-width: calc(100% - 52px);
+}
 .flap-status-rail {
   display: inline-flex;
   align-items: center;
@@ -81,132 +98,261 @@
   background: #e87743;
   box-shadow: 0 0 8px rgba(232, 119, 67, .85);
 }
+.split-flap-board[data-ticker-phase="stay"] .flap-status-dot,
+.split-flap-board[data-ticker-phase="explore"] .flap-status-dot {
+  background: #77c79a;
+  box-shadow: 0 0 8px rgba(119, 199, 154, .75);
+  animation: none;
+}
 @media (prefers-reduced-motion: no-preference) {
-  .flap-status-dot { animation: flap-pulse 1.1s ease-in-out infinite; }
+  .flap-status-dot { animation: flap-pulse 1.15s ease-in-out infinite; }
 }
 @keyframes flap-pulse {
   0%, 100% { opacity: 1; transform: scale(1); }
   50% { opacity: .45; transform: scale(.86); }
 }
+/* Deep recessed mechanical module channel holding the flap drums */
 .flap-track {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 6px 8px;
+  padding: 5px 6px;
+  border-radius: 7px;
+  background: #07090b;
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, .92),
+    inset 0 -1px 0 rgba(255, 255, 255, .07);
 }
 .flap-group {
   display: inline-flex;
   flex-wrap: nowrap;
-  gap: 2px;
+  gap: 2.5px;
   max-width: 100%;
+  will-change: transform;
 }
+.flap-group.is-gliding {
+  position: relative;
+  z-index: 12;
+}
+/* Individual Solari module well — NO overflow:hidden so 3D rotateX flare reads realistically */
 .flap-tile {
-  --flap-w: clamp(18px, 2.2vw, 23px);
-  --flap-h: clamp(29px, 3.4vw, 36px);
+  --flap-w: clamp(19px, 2.25vw, 25px);
+  --flap-h: clamp(31px, 3.55vw, 40px);
+  --flap-dur: 108ms;
   position: relative;
   display: inline-block;
   width: var(--flap-w);
   height: var(--flap-h);
   border-radius: 4px;
-  background: #101416;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), inset 0 -1px 0 rgba(0, 0, 0, .72), 0 2px 4px rgba(0, 0, 0, .62);
-  perspective: 320px;
-  font-family: "DIN Condensed", "Avenir Next Condensed", "Arial Narrow", "Helvetica Neue", ui-sans-serif, sans-serif;
-  font-size: calc(var(--flap-h) * .72);
+  background: #0a0d0f;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, .06),
+    0 2px 4px rgba(0, 0, 0, .72);
+  perspective: 260px;
+  perspective-origin: 50% 50%;
+  font-family: "DIN Condensed", "Avenir Next Condensed", "Helvetica Neue Condensed", "Arial Narrow", ui-sans-serif, sans-serif;
+  font-size: calc(var(--flap-h) * .74);
   font-weight: 700;
   letter-spacing: .01em;
-  line-height: var(--flap-h);
   text-align: center;
-  color: #f8f2e3;
-  overflow: hidden;
+  color: #f6f0e2;
   flex: none;
+  user-select: none;
 }
-/* Side hinge pins + crisp horizontal split groove like a real Solari card */
+/* Steel drum axle side notches + crisp mechanical center split groove */
 .flap-tile::before {
   content: "";
   position: absolute;
-  left: 0; right: 0; top: calc(50% - 2px);
-  height: 4px;
+  left: -0.5px; right: -0.5px; top: calc(50% - 2.5px);
+  height: 5px;
   background:
-    linear-gradient(90deg, #0b0e10 0 2px, transparent 2px calc(100% - 2px), #0b0e10 calc(100% - 2px) 100%);
-  z-index: 7;
+    linear-gradient(90deg, #06080a 0 2.5px, rgba(160, 174, 180, .38) 2.5px 3.5px, transparent 3.5px calc(100% - 3.5px), rgba(160, 174, 180, .38) calc(100% - 3.5px) calc(100% - 2.5px), #06080a calc(100% - 2.5px) 100%);
+  z-index: 8;
   pointer-events: none;
 }
 .flap-tile::after {
   content: "";
   position: absolute;
-  left: 0; right: 0; top: 50%;
+  left: 0; right: 0; top: calc(50% - 0.75px);
   height: 1.5px;
-  background: rgba(0, 0, 0, .86);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, .09);
-  z-index: 6;
+  background: #040607;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .08);
+  z-index: 7;
   pointer-events: none;
 }
+/* Real blank dark plastic flap in the module grid (subtle narrower slot) */
 .flap-tile-space {
-  width: calc(var(--flap-w) * .45);
-  background: transparent;
-  box-shadow: none;
+  --flap-w: clamp(11px, 1.3vw, 15px);
+  opacity: .82;
 }
-.flap-tile-space::before,
-.flap-tile-space::after { display: none; }
 .flap-tile-arrow {
-  --flap-w: clamp(23px, 2.7vw, 29px);
-  background: #241610;
-  color: #f58c52;
-  box-shadow: inset 0 1px 0 rgba(255, 198, 165, .26), 0 2px 4px rgba(0, 0, 0, .62);
+  --flap-w: clamp(24px, 2.75vw, 31px);
+  color: #f7965c;
 }
-.flap-half, .flap-leaf {
+.flap-half, .flap-face {
   position: absolute;
   left: 0; right: 0;
-  height: 50%;
   overflow: hidden;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }
-.flap-top, .flap-leaf-top {
+.flap-half { height: 50%; }
+.flap-face { inset: 0; }
+.flap-top, .flap-face-front {
   top: 0;
-  background: linear-gradient(180deg, #2d3439 0%, #1f2529 100%);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .06) 0%, transparent 28%),
+    linear-gradient(180deg, #2b3137 0%, #1f2429 84%, #15191d 100%);
   border-radius: 4px 4px 0 0;
-  line-height: var(--flap-h);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .13);
 }
-.flap-bottom, .flap-leaf-bottom {
+.flap-bottom, .flap-face-back {
   bottom: 0;
-  background: linear-gradient(180deg, #171c1f 0%, #232a2e 100%);
+  background:
+    linear-gradient(180deg, #12161a 0%, #1c2126 22%, #242a30 100%);
   border-radius: 0 0 4px 4px;
-  line-height: 0;
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, .65);
 }
-.flap-tile-arrow .flap-top, .flap-tile-arrow .flap-leaf-top {
-  background: linear-gradient(180deg, #3e2318 0%, #2a170f 100%);
+.flap-tile-arrow .flap-top, .flap-tile-arrow .flap-face-front {
+  background: linear-gradient(180deg, #47271a 0%, #311a11 84%, #22120c 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 198, 165, .28);
 }
-.flap-tile-arrow .flap-bottom, .flap-tile-arrow .flap-leaf-bottom {
-  background: linear-gradient(180deg, #22130d 0%, #321d13 100%);
+.flap-tile-arrow .flap-bottom, .flap-tile-arrow .flap-face-back {
+  background: linear-gradient(180deg, #20110b 0%, #2f1a12 24%, #3c2217 100%);
 }
-.flap-leaf-top {
-  z-index: 4;
+/* Sub-pixel aligned full-height glyph clipped cleanly at the equator */
+.flap-glyph {
+  position: absolute;
+  left: 0; right: 0;
+  height: 200%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  transform: translateY(2%);
+}
+.flap-top .flap-glyph,
+.flap-face-front .flap-glyph { top: 0; }
+.flap-bottom .flap-glyph,
+.flap-face-back .flap-glyph { top: -100%; }
+
+/* Dynamic overhead shading & cast-shadow layer during 180° card fall */
+.flap-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+.flap-top .flap-shade {
+  background: linear-gradient(180deg, rgba(0, 0, 0, .58) 0%, rgba(0, 0, 0, .78) 100%);
+}
+.flap-bottom .flap-shade {
+  background: linear-gradient(180deg, rgba(0, 0, 0, .86) 0%, rgba(0, 0, 0, .34) 100%);
+}
+.flap-face-front .flap-shade {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .14) 0%, rgba(0, 0, 0, .82) 100%);
+}
+.flap-face-back .flap-shade {
+  background: linear-gradient(180deg, rgba(0, 0, 0, .76) 0%, rgba(255, 255, 255, .08) 100%);
+}
+
+/* Single double-sided 3D hinged flap card rotating 0deg -> -180deg */
+.flap-card {
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 50%;
+  z-index: 5;
   transform-origin: center bottom;
+  transform-style: preserve-3d;
+  pointer-events: none;
+  opacity: 0;
 }
-.flap-leaf-bottom {
-  z-index: 3;
-  transform-origin: center top;
-  transform: rotateX(90deg);
+.flap-face-back {
+  transform: rotateX(180deg);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .flap-tile.is-flipping .flap-leaf-top {
-    animation: flap-drop-top 58ms cubic-bezier(.55, .05, .85, .35) forwards;
+  .flap-tile.is-flipping .flap-card {
+    opacity: 1;
+    animation: flap-swing var(--flap-dur) cubic-bezier(.42, 0, .28, 1) forwards;
+    animation-timing-function: linear(0, .06 12%, .22 28%, .52 50%, .86 72%, 1.04 86%, .985 93%, 1);
   }
-  .flap-tile.is-flipping .flap-leaf-bottom {
-    animation: flap-drop-bottom 62ms 56ms cubic-bezier(.15, .75, .35, 1) forwards;
+  .flap-tile.is-flipping .flap-top .flap-shade {
+    animation: flap-shade-top var(--flap-dur) linear forwards;
+  }
+  .flap-tile.is-flipping .flap-bottom .flap-shade {
+    animation: flap-shade-bottom var(--flap-dur) linear forwards;
+  }
+  .flap-tile.is-flipping .flap-face-front .flap-shade {
+    animation: flap-shade-front var(--flap-dur) linear forwards;
+  }
+  .flap-tile.is-flipping .flap-face-back .flap-shade {
+    animation: flap-shade-back var(--flap-dur) linear forwards;
   }
 }
-@keyframes flap-drop-top {
-  from { transform: rotateX(0deg); filter: brightness(1); }
-  to { transform: rotateX(-90deg); filter: brightness(.32); }
+@keyframes flap-swing {
+  from { transform: rotateX(0deg); }
+  to { transform: rotateX(-180deg); }
 }
-@keyframes flap-drop-bottom {
-  0% { transform: rotateX(90deg); filter: brightness(.45); }
-  85% { transform: rotateX(-4deg); filter: brightness(1.08); }
-  100% { transform: rotateX(0deg); filter: brightness(1); }
+@keyframes flap-shade-top {
+  0% { opacity: .72; }
+  48% { opacity: .12; }
+  100% { opacity: 0; }
 }
+@keyframes flap-shade-bottom {
+  0% { opacity: 0; }
+  45% { opacity: .06; }
+  88% { opacity: .88; }
+  100% { opacity: 0; }
+}
+@keyframes flap-shade-front {
+  0% { opacity: 0; }
+  18% { opacity: .18; }
+  50% { opacity: .94; }
+  100% { opacity: .94; }
+}
+@keyframes flap-shade-back {
+  0% { opacity: .92; }
+  50% { opacity: .86; }
+  86% { opacity: .14; }
+  100% { opacity: 0; }
+}
+
+/* Departing "FROM →" ghost while destination tiles glide into place */
+.split-flap-depart-ghost {
+  position: fixed;
+  z-index: 950;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* Matching dark Solari plaque aesthetic on arrival map endpoint labels when Glass is on */
+:root[data-liquid-glass="on"] .arrival-place-label {
+  padding: 5px 9px 6px;
+  border-radius: 9px;
+  background: linear-gradient(180deg, rgba(28, 34, 38, .92) 0%, rgba(15, 20, 23, .90) 100%);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  backdrop-filter: blur(14px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, .24);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 6px 18px rgba(8, 16, 20, .36);
+  color: #f6f0e2;
+}
+:root[data-liquid-glass="on"] .arrival-place-label small {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  color: #d6c5a3;
+  letter-spacing: .12em;
+}
+:root[data-liquid-glass="on"] .arrival-place-label strong {
+  font-family: "DIN Condensed", "Avenir Next Condensed", "Arial Narrow", ui-sans-serif, sans-serif;
+  font-size: 15px;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: #f6f0e2;
+}
+
 @media (max-width: 900px) {
   .mobile-day-summary .arrival-chapter[data-ticker-visible="true"] {
     flex-direction: column;
@@ -217,7 +363,10 @@
   .mobile-day-summary .arrival-chapter[data-ticker-visible="true"] .arrival-actions {
     justify-content: flex-end;
   }
-  .split-flap-board { padding: 8px 10px 9px; gap: 6px; }
-  .flap-tile { --flap-w: clamp(14px, 4.3vw, 19px); --flap-h: clamp(23px, 6.8vw, 29px); }
-  .flap-tile-arrow { --flap-w: clamp(20px, 5.2vw, 24px); }
+  .split-flap-board { padding: 8px 9px 9px; gap: 6px; }
+  .flap-track { padding: 4px 5px; gap: 5px 6px; }
+  .flap-tile { --flap-w: clamp(14px, 4.2vw, 19px); --flap-h: clamp(24px, 6.8vw, 31px); }
+  .flap-tile-space { --flap-w: clamp(8px, 2.4vw, 11px); }
+  .flap-tile-arrow { --flap-w: clamp(19px, 5vw, 24px); }
+  .split-flap-place .flap-tile { --flap-w: clamp(15px, 4.4vw, 20px); --flap-h: clamp(25px, 7vw, 32px); }
 }

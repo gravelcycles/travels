@@ -65,13 +65,19 @@ Supersessions (when toggled on) and preserved boundaries:
   lenses (`liquid-glass.js`) use worker `OffscreenCanvas` presentation where
   supported, with automatic 2D/CSS/native fallback and unchanged privacy,
   48 MB raster bounds and `prefers-reduced-motion: reduce` support.
-- **Split-flap arrival ticker (`split-flap.js`):** during framing and arrival
-  in `#arrival-chapter`, sighted visitors see a Solari-style mechanical
-  `FROM → TO` departure board with European diacritic support (`Ș`, `Ț`, `Ó`,
-  `Ü`, etc.) and 3D hinged tile flips, while `#arrival-title` retains the
-  accessible text and reduced motion settles immediately without flipping.
-  Resting city states return to normal copy; Replay arrival plays the ticker
-  again.
+- **Split-flap arrival ticker & settled place plaque (`split-flap.js`):** during
+  framing and arrival in `#arrival-chapter`, sighted visitors see a realistic
+  Solari di Udine mechanical `FROM → TO` departure board (recessed module wells,
+  single-card 180° 3D hinged flaps with dynamic overhead/cast shadows, `linear()`
+  gravity-rebound easing, unidirectional drum stepping scaled to alphabet
+  distance, and European diacritic support `Ș`, `Ț`, `Ó`, `Ü`, etc.), while
+  `#arrival-title` retains the accessible text and reduced motion settles
+  immediately without flipping. Once arrival settles (`stay` / `explore`), the
+  destination place name keeps that same final Solari split-flap look and
+  physically FLIP-glides from the right side of `FROM → TO` into the settled
+  place slot (in `#arrival-chapter` on desktop and `#mobile-day-ticker` inside
+  `.mobile-day-summary` on phone, while `#mobile-day-title` stays accessible);
+  Replay arrival plays the departure board again (owner follow-up, 1 January 2027).
 
 Acceptance: check desktop and 390 × 844 phone across Switzerland–Italy, Heading
 East, a demo, the catalog and a fresh draft — Liquid Glass surfaces and

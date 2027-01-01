@@ -67,7 +67,21 @@ double-click, drag-to-pan and swipe intact), passed explicit unzoomed `fitY` /
 double-scales, scaled desktop Liquid Glass `.photo-nav` arrows to prominent
 edge capsules (`72px × clamp(112px, 22vh, 184px)` with `44px` icons, `52px` /
 `30px` on phone), and added dynamic `--glass-header-bottom` clearance so the
-floating desktop `.map-header` never overlaps the map zoom buttons. Live
+floating desktop `.map-header` never overlaps the map zoom buttons. Authentic
+Solari & settled-place glide pass rebuilt `split-flap.js` / `arrival-chapter.css`
+around true single-card 180° 3D hinged flaps (removing `overflow: hidden` from
+`.flap-tile` so perspective flare renders cleanly), deep recessed metal module
+channels, four dynamic overhead/cast-shadow passes, `linear()` gravity-rebound
+easing (with `cubic-bezier` fallback), unidirectional alphabet-distance drum
+stepping, dark Solari map endpoint labels, and a GPU FLIP glide moving the
+destination tiles from `FROM → TO` into the settled place plaque (keeping the
+exact same Solari look in `#arrival-ticker` on desktop and `#mobile-day-ticker`
+on phone). Flash-elimination pass waited for `photo-swipe-raster.js`'s worker
+`painted` ack before hiding native `<img>`, avoided unnecessary OffscreenCanvas
+resizes on `arrival-chapter.js` `project()`, synced `split-flap.js` flap
+completion to `animationend` with non-overlapping intervals, moved the hidden
+ProMotion scroller off-viewport (`-4px`), and added an inert-by-default
+`?debug=1` copyable timeline log pill in `motion-120hz.js`. Live
 Chrome DevTools inspection could not connect (`DevToolsActivePort` absent on
 host); physical ProMotion iPhone Safari verification remains the real test after
 publication.

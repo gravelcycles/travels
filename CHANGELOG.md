@@ -58,6 +58,24 @@
   (and `52px` / `30px` on phone); and added dynamic `--glass-header-bottom`
   clearance in `liquid-glass.js`/`.css` so the floating desktop `.map-header`
   never covers the map `+`/`-` zoom controls.
+- Authentic Solari split-flap & settled place glide: rebuilt `split-flap.js` and
+  `arrival-chapter.css` with true single-card 180° 3D hinged flaps (unclipped
+  perspective flare), recessed dark metal module channels, steel axle notches,
+  sub-pixel centered split glyphs, four dynamic overhead/cast-shadow passes,
+  `linear()` gravity-rebound easing (with `cubic-bezier` fallback), and real
+  unidirectional drum-distance stepping; kept the exact same final Solari look
+  once arrival completes and added a GPU FLIP glide moving the destination
+  tiles from `FROM → TO` into the settled place slot (`#arrival-ticker` on
+  desktop and `#mobile-day-ticker` in `.mobile-day-summary` on phone, with
+  matching dark Solari arrival endpoint labels on the map).
+- Flash-elimination pass: `photo-swipe-raster.js` now keeps the native `<img>`
+  visible underneath until the 120 Hz OffscreenCanvas worker confirms it has
+  painted the main bitmap (`painted` message), preventing 1–2 frame black
+  flashes; `arrival-chapter.js` avoids resizing/wiping the OffscreenCanvas on
+  unchanged `project()` calls; `split-flap.js` syncs flap landing to
+  `animationend` with non-overlapping step cadence; `motion-120hz.js` moves the
+  hidden ProMotion scroller off-viewport (`-4px`) and exposes an opt-in
+  `?debug=1` copyable event log pill for field diagnostics.
 - Updated `docs/OWNER_DECISIONS.md`, `docs/FRAMEWORK.md`, `docs/FEATURES.md`,
   `docs/ARRIVAL_CITY_DEMO.md`, `WIP.md` and added
   `test/motion-liquid-splitflap.test.mjs` (all 983 tests and production build

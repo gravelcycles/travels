@@ -123,9 +123,11 @@ test('split-flap board parses routes, preserves European diacritics and settles 
   const rail = host.children[0], track = host.children[1];
   assert.match(rail.children[1].textContent, /EN ROUTE · TRAIN/);
   assert.equal(track.children.length, 3, 'Origin group, arrow tile and destination group');
-  assert.equal(track.children[1].children[0].textContent, '→');
-  const destLetters = track.children[2].children.map(tile => tile.children[0].textContent).join('');
+  const glyphText = tile => tile.children[0].children[0].textContent;
+  assert.equal(glyphText(track.children[1]), '→');
+  const destLetters = track.children[2].children.map(glyphText).join('');
   assert.equal(destLetters, 'TIMIȘOARA');
+  assert.equal(track.children[2].children[0].children[2].className, 'flap-card', 'Single double-sided 3D hinged card present');
 
   board.show('Milan → Bellagio', { phase: 'framing', mode: 'Train + Ferry', reducedMotion: false, force: true });
   const initialTimers = timers.size;
@@ -138,6 +140,35 @@ test('split-flap board parses routes, preserves European diacritics and settles 
   assert.equal(timers.size, initialTimers, 'Same-route phase change does not re-flash tiles');
   assert.match(host.children[0].children[1].textContent, /EN ROUTE · TRAIN \+ FERRY/);
   assert.deepEqual([...api.drumSequence('M', 5)], ['I', 'J', 'K', 'L', 'M'], 'Drum steps sequentially forward through the alphabet');
+  assert.ok(api.drumStepsFor('Z', 0) > api.drumStepsFor('A', 0), 'Later alphabet letters travel farther along the mechanical drum');
+
+  // Settling onto the destination keeps the same final Solari look and glides
+  // the destination tiles from their live position in "FROM → TO" into place.
+  const destGroup = trackBefore.children[2];
+  destGroup.getBoundingClientRect = () => ({ left: 260, top: 420, width: 140, height: 38 });
+  host.querySelector = sel => sel === '.flap-to' ? destGroup : sel === '.flap-from' ? trackBefore.children[0] : sel === '.flap-tile-arrow' ? trackBefore.children[1] : null;
+  const glideAnimations = [];
+  const origCreate = doc.createElement.bind(doc);
+  doc.createElement = tag => {
+    const node = origCreate(tag);
+    node.getBoundingClientRect = () => ({ left: 40, top: 420, width: 140, height: 38 });
+    node.animate = (keyframes, opts) => {
+      glideAnimations.push({ keyframes, opts, className: node.className });
+      return { finished: Promise.resolve() };
+    };
+    return node;
+  };
+  board.settle('Bellagio', { phase: 'stay', subtitle: 'Jun 12', reducedMotion: false });
+  assert.equal(host.hidden, false);
+  assert.equal(host.dataset.tickerMode, 'place');
+  assert.match(host.children[0].children[1].textContent, /ARRIVED · JUN 12/);
+  const settledLetters = host.children[1].children[0].children.map(glyphText).join('');
+  assert.equal(settledLetters, 'BELLAGIO');
+  const glideAnim = glideAnimations.find(a => a.className.includes('flap-place-group'));
+  const ghostAnim = glideAnimations.find(a => a.className.includes('split-flap-depart-ghost'));
+  assert.ok(glideAnim, 'Settling from route triggers FLIP glide animation of destination tiles');
+  assert.match(glideAnim.keyframes[0].transform, /translate3d\(220px, 0px, 0\)/);
+  assert.ok(ghostAnim, 'Departing origin + arrow fades cleanly out via ghost');
   board.clear();
   assert.equal(timers.size, 0, 'Clearing cancels all pending flip timers');
   assert.equal(host.hidden, true);
@@ -235,6 +266,8 @@ test('photo-swipe-raster uses single 120 Hz OffscreenCanvas compositor stage whe
   assert.ok(prep);
   workers[0].onmessage({ data: { type: 'ready', slot: prep.slot, id: prep.id } });
   assert.equal(canvases[0].hidden, false);
+  assert.equal(img.dataset.photoRasterVisible, undefined, 'Native photo stays visible until worker confirms painted frame (no black flash)');
+  workers[0].onmessage({ data: { type: 'painted', mainId: prep.id } });
   assert.equal(img.dataset.photoRasterVisible, 'true');
   api.pose({ dx: -90, gap: 16 });
   assert.equal(workers[0].messages.at(-1).type, 'pose');
@@ -311,6 +344,7 @@ test('120 Hz runtime, Liquid Glass toggle and split-flap ticker inherit across r
   for (const journey of targets) {
     const html = renderJourneyPage(root, journey, { preview: true });
     assert.match(html, /id="arrival-ticker"/, `${journey.id}: split-flap ticker markup present`);
+    assert.match(html, /id="mobile-day-ticker"/, `${journey.id}: settled mobile Solari place plaque markup present`);
     assert.equal(html.split('data-glass-toggle').length - 1, 2, `${journey.id}: desktop and mobile headers include the on/off toggle`);
     for (const asset of ['motion-120hz.js', 'split-flap.js', 'liquid-glass.js', 'liquid-glass.css']) {
       assert.ok(html.includes(asset), `${journey.id}: loads ${asset}`);

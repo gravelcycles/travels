@@ -181,9 +181,12 @@ where supported (with automatic 2D/native fallback), bottom sheet drags acquire
 the ref-counted ProMotion boost and velocity-aware dismiss, full Liquid Glass
 frosted surfaces and an interactive 120 Hz WebGL pill lens wrap headers,
 floating map chrome, fullscreen photo controls, sheets, dialogs and catalog
-cards, and the day/stop arrival card displays a Solari-style mechanical
-split-flap `FROM → TO` departure board while traveling (settling immediately
-under reduced motion).
+cards, and the day/stop arrival card displays an authentic Solari di Udine
+mechanical split-flap `FROM → TO` departure board while traveling (single-card
+180° 3D hinged flaps with dynamic shadows, gravity rebound and real drum
+stepping), then FLIP-glides the destination tiles into the settled place-name
+plaque (`#arrival-ticker` on desktop, `#mobile-day-ticker` on phone) keeping the
+same final Solari look (settling immediately under reduced motion).
 
 The **11 November feel and finish pass** ([O22](OWNER_DECISIONS.md#feel-and-finish--11-november-2026))
 applies to every atlas, demo and draft through shared `feel.css` and tokens:

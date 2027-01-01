@@ -31,7 +31,7 @@
       const host = doc.createElement('div');
       host.setAttribute('aria-hidden', 'true');
       host.dataset.promotionBooster = 'true';
-      host.style.cssText = 'position:fixed;top:0;left:0;width:2px;height:2px;overflow:scroll;pointer-events:none;opacity:0.001;z-index:-1;contain:strict;scrollbar-width:none;';
+      host.style.cssText = 'position:fixed;top:-4px;left:-4px;width:2px;height:2px;overflow:scroll;pointer-events:none;opacity:0.001;z-index:-1;contain:strict;scrollbar-width:none;';
       const spacer = doc.createElement('div');
       spacer.style.cssText = 'width:2px;height:600px;';
       host.append(spacer);
@@ -277,13 +277,65 @@
       };
     }
 
+    const debugEnabled = (() => {
+      try {
+        return Boolean(env.location?.search && new URLSearchParams(env.location.search).get('debug') === '1');
+      } catch {
+        return false;
+      }
+    })();
+    const debugEntries = [];
+    let debugPill = null;
+
+    function mountDebugPill() {
+      if (!debugEnabled || !hasDOM || debugPill) return;
+      const btn = doc.createElement('button');
+      btn.type = 'button';
+      btn.dataset.atlasDebugLog = 'true';
+      btn.textContent = 'Copy log (0)';
+      btn.style.cssText = 'position:fixed;top:max(58px,env(safe-area-inset-top));right:10px;z-index:2147483640;padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(12,24,28,.86);color:#f6f0e2;font:600 12px/1 ui-monospace,monospace;cursor:pointer;';
+      btn.addEventListener?.('click', () => {
+        const text = JSON.stringify({
+          ua: env.navigator?.userAgent || '',
+          vw: env.innerWidth || 0,
+          vh: env.innerHeight || 0,
+          dpr: env.devicePixelRatio || 1,
+          glass: doc.documentElement?.dataset?.liquidGlass || 'off',
+          hz: Math.round(measuredHz),
+          events: debugEntries
+        }, null, 2);
+        const done = ok => { btn.textContent = ok ? `Copied (${debugEntries.length})` : `Log ready (${debugEntries.length})`; };
+        if (env.navigator?.clipboard?.writeText) env.navigator.clipboard.writeText(text).then(() => done(true), () => { env.prompt?.('Copy debug log:', text); done(false); });
+        else { env.prompt?.('Copy debug log:', text); done(false); }
+      });
+      doc.body.append(btn);
+      debugPill = btn;
+    }
+
+    function log(event, detail = null) {
+      if (!debugEnabled) return;
+      const t = Math.round(env.performance?.now ? env.performance.now() : Date.now());
+      debugEntries.push(detail ? { t, event, ...detail } : { t, event });
+      if (debugEntries.length > 140) debugEntries.shift();
+      mountDebugPill();
+      if (debugPill) debugPill.textContent = `Copy log (${debugEntries.length})`;
+    }
+
+    if (debugEnabled && env.addEventListener) {
+      env.addEventListener('error', e => log('error', { msg: e?.message || 'error' }));
+      env.addEventListener('unhandledrejection', e => log('rejection', { msg: String(e?.reason || '') }));
+      env.addEventListener('atlas-liquid-glass-change', e => log('glass', { enabled: Boolean(e?.detail?.enabled) }));
+    }
+
     return {
       acquireBoost,
       createSampler,
       createScrollController,
       supportsOffscreenCanvas,
       activeBoosts: () => boostCount,
-      estimatedHz: () => Math.round(measuredHz)
+      estimatedHz: () => Math.round(measuredHz),
+      log,
+      getLogs: () => [...debugEntries]
     };
   }
 
