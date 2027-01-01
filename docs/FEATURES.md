@@ -172,15 +172,18 @@ uses the existing album-order overrides, with no shared renderer change.
 
 The **1 January 2027 120 Hz, Liquid Glass and split-flap pass**
 ([O23](OWNER_DECISIONS.md#120-hz-ios-safari-motion-full-liquid-glass-and-split-flap-arrival-ticker--1-january-2027))
-applies across every atlas, demo, catalog and fresh draft: route traces
-(opening 3 s and arrival 1.5 s) and the mobile fullscreen photo stage upgrade
-to 120 Hz `OffscreenCanvas` workers where supported (with automatic 2D/native
-fallback), bottom sheet drags acquire the ref-counted ProMotion boost and
-velocity-aware dismiss, full Liquid Glass frosted surfaces and an interactive
-120 Hz WebGL pill lens wrap headers, floating map chrome, fullscreen photo
-controls, sheets, dialogs and catalog cards, and the day/stop arrival card
-displays a Solari-style mechanical split-flap `FROM → TO` departure board
-while traveling (settling immediately under reduced motion).
+is **toggleable on/off** from the desktop, phone and catalog headers (and
+`?glass=on|off`, persisted in `localStorage`, **off by default** so fresh
+visitors see the classic O22 experience). When toggled on across any atlas,
+demo, catalog or fresh draft: route traces (opening 3 s and arrival 1.5 s) and
+the mobile fullscreen photo stage upgrade to 120 Hz `OffscreenCanvas` workers
+where supported (with automatic 2D/native fallback), bottom sheet drags acquire
+the ref-counted ProMotion boost and velocity-aware dismiss, full Liquid Glass
+frosted surfaces and an interactive 120 Hz WebGL pill lens wrap headers,
+floating map chrome, fullscreen photo controls, sheets, dialogs and catalog
+cards, and the day/stop arrival card displays a Solari-style mechanical
+split-flap `FROM → TO` departure board while traveling (settling immediately
+under reduced motion).
 
 The **11 November feel and finish pass** ([O22](OWNER_DECISIONS.md#feel-and-finish--11-november-2026))
 applies to every atlas, demo and draft through shared `feel.css` and tokens:

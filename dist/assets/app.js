@@ -1107,7 +1107,7 @@
     const tickerEl = $('#arrival-ticker');
     if (tickerEl && window.JOURNEY_ATLAS_SPLIT_FLAP) {
       if (!panel._arrivalTicker) panel._arrivalTicker = window.JOURNEY_ATLAS_SPLIT_FLAP.create(tickerEl);
-      if (traveling) {
+      if (traveling && document.documentElement.dataset.liquidGlass === 'on') {
         panel.dataset.tickerVisible = 'true';
         panel._arrivalTicker.show(routeLabel(day), { phase, mode: modeLabel(day), reducedMotion: prefersReducedMotion() });
       } else {
@@ -2598,6 +2598,7 @@
     else if (photosForDay(activeDayId).length) openDayPhotos(); else showJournal(true);
   });
   document.addEventListener('visibilitychange', () => { if (document.hidden && ['framing','arrival'].includes(arrivalChapter?.phase)) settleAtCity(); });
+  window.addEventListener('atlas-liquid-glass-change', () => { if (arrivalChapter && arrivalChapter.phase !== 'idle') renderArrivalChapter(); });
   $("#previous-day").addEventListener("click", () => moveActiveDay(-1));
   $("#next-day").addEventListener("click", () => moveActiveDay(1));
   $("#story-view-photos").addEventListener("click", () => openDayPhotos());

@@ -7,6 +7,7 @@
   function createEngine(env = root) {
     const doc = env.document;
     const reduced = () => Boolean(env.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches);
+    const modeActive = () => !doc?.documentElement || doc.documentElement.dataset.liquidGlass !== 'off';
     const hasDOM = Boolean(doc && doc.body && doc.createElement);
     let boostCount = 0;
     let rafId = null;
@@ -79,7 +80,7 @@
     }
 
     function acquireBoost() {
-      if (reduced()) return () => {};
+      if (reduced() || !modeActive()) return () => {};
       let released = false;
       boostCount++;
       if (boostCount === 1 && hasDOM) {

@@ -223,6 +223,7 @@
   }
 
   function createOffscreenDrawing({ canvas, map, plan, styleForSegment, pixelRatio, env = root }) {
+    if (env.document?.documentElement?.dataset?.liquidGlass === 'off') return null;
     if (typeof canvas.transferControlToOffscreen !== 'function' || typeof env.Worker !== 'function' || typeof env.Blob !== 'function' || typeof env.URL?.createObjectURL !== 'function') return null;
     let worker = null, workerURL = '', offscreen = null, destroyed = false, lastProgress = -1;
     let releaseBoost = null;

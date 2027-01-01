@@ -1,6 +1,13 @@
 # Changelog
 
-## 1 January 2027 — 120 Hz iOS Safari motion, full Liquid Glass and split-flap arrival ticker
+## 1 January 2027 — Toggleable 120 Hz iOS Safari motion, full Liquid Glass and split-flap arrival ticker
+
+- Made the entire 120 Hz ProMotion, full Liquid Glass and split-flap departure
+  board experience **toggleable on/off** from the desktop, phone and catalog
+  headers (`[data-glass-toggle]`, persisted in `localStorage` as
+  `atlas-liquid-glass-v1` and `?glass=on|off`, **off by default**, resolved
+  synchronously in `page-entry.js` with zero first-paint flash). Classic O22
+  warm-paper/solid-controls rendering stays untouched when off.
 
 - Added shared `motion-120hz.js` (ref-counted ProMotion 120 Hz booster,
   phase-locked sampler and scroll/touch controller), upgraded opening/arrival

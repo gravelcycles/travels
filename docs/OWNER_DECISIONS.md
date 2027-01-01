@@ -33,11 +33,25 @@ choice supersedes which; ask only if a consequential ambiguity remains.
 After reviewing the iOS Safari 120 Hz `OffscreenCanvas` / scroll-controller /
 Liquid Glass techniques, the owner explicitly directed: “hmm let's try it all.
 let's try full liquid glass as well. even if it conflicts against ‘OWNER
-DECIOSNS’” and “in the day animation thingy, let's include a train ticker style
-a -> b animation a swell (the old style letterboard thingy).” This applies to
-shared code across every atlas, demo, catalog and fresh draft.
+DECIOSNS’”, “in the day animation thingy, let's include a train ticker style
+a -> b animation a swell (the old style letterboard thingy)”, and followed up:
+“before full deploy pls have this be toggleable on-off.” This applies to shared
+code across every atlas, demo, catalog and fresh draft.
 
-Supersessions and preserved boundaries:
+Toggle boundary (off by default):
+
+- **Default off:** every fresh visitor continues to see the reviewed O22 warm
+  paper palette, solid fullscreen controls, standard 60 Hz canvas/DOM path and
+  normal arrival title.
+- **Header toggle & persistence:** desktop, phone and catalog headers include a
+  `Glass` toggle (`[data-glass-toggle]`) backed by `localStorage`
+  (`atlas-liquid-glass-v1`) and `?glass=on|off`, applied synchronously in
+  `page-entry.js` before first paint so switching never flashes (O04). Toggling
+  on/off works live without a reload, cleanly mounting or tearing down the
+  Liquid Glass surfaces, WebGL lens bars, 120 Hz `OffscreenCanvas` paths and
+  split-flap arrival board.
+
+Supersessions (when toggled on) and preserved boundaries:
 
 - **Full Liquid Glass supersedes** O22's solid full-screen photo controls and
   the 16 October “never translucent” / no-glass-button constraint across

@@ -4,9 +4,12 @@
 
 Authorized: try the full iOS Safari 120 Hz ProMotion / `OffscreenCanvas`
 pipeline, full Liquid Glass UI (including fullscreen controls, explicitly
-superseding O22's solid-controls constraint for this live trial), and a vintage
+superseding O22's solid-controls constraint when enabled), and a vintage
 Solari-style mechanical split-flap `FROM → TO` departure board during the
-day/stop arrival animation across every atlas, demo, catalog and fresh draft.
+day/stop arrival animation across every atlas, demo, catalog and fresh draft —
+**gated behind an on/off toggle** (owner follow-up: “before full deploy pls
+have this be toggleable on-off”, defaulting to off for fresh visitors and
+persisted in `localStorage` / `?glass=on|off`).
 [O23](docs/OWNER_DECISIONS.md#120-hz-ios-safari-motion-full-liquid-glass-and-split-flap-arrival-ticker--1-january-2027)
 and [FRAMEWORK.md](docs/FRAMEWORK.md#120-hz-motion-liquid-glass-and-split-flap-ticker--1-january-2027)
 own the contract and supersession.

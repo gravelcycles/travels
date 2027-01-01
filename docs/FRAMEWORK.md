@@ -298,12 +298,19 @@ Contract for [O23](OWNER_DECISIONS.md#120-hz-ios-safari-motion-full-liquid-glass
   `arrival`; `#arrival-title` retains the accessible plain route string and
   `renderArrivalChapter` remains self-contained by storing the controller on
   `panel._arrivalTicker`.
-- **Full Liquid Glass:** `liquid-glass.css` loads immediately before `feel.css`
-  on both `journey.html` and `catalog.html`, keeping `feel.css` last and all
-  transitions token-based. `liquid-glass.js` runs an `OffscreenCanvas` WebGL
-  SDF pill lens with Fresnel specular rim, subtle chromatic bevel and spring
-  physics on `.mobile-nav` and `#day-navigator` (degrading cleanly to 2D/CSS
-  and disabling motion under reduced motion).
+- **Full Liquid Glass & live toggle:** `page-entry.js` resolves `?glass=on|off`
+  or `localStorage['atlas-liquid-glass-v1']` synchronously in `<head>`
+  (defaulting to `'off'`) and sets `html[data-liquid-glass]`. `liquid-glass.css`
+  loads immediately before `feel.css` on both `journey.html` and `catalog.html`,
+  scoping all glass surfaces under `:root[data-liquid-glass="on"]` while
+  keeping `feel.css` last and all transitions token-based. `liquid-glass.js`
+  binds `[data-glass-toggle]` in desktop, mobile and catalog headers, dispatches
+  `atlas-liquid-glass-change`, and mounts/tears down the `OffscreenCanvas` WebGL
+  SDF pill lens on `.mobile-nav` and `#day-navigator` (degrading cleanly to
+  2D/CSS and disabling motion under reduced motion). When toggled off,
+  `motion-120hz.js`, `arrival-chapter.js`, `photo-swipe-raster.js` and
+  `split-flap.js` stay completely inactive so the classic O22 experience is
+  unchanged.
 
 ## Feel and finish — 11 November 2026
 

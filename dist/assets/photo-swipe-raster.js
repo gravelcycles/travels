@@ -207,6 +207,7 @@
     // for fallback environments and existing unit tests.
     function tryInitOffscreenStage() {
       if (stageCanvas) return stageOffscreenMode;
+      if (env.document?.documentElement?.dataset?.liquidGlass === 'off') return false;
       if (typeof env.HTMLCanvasElement?.prototype?.transferControlToOffscreen !== 'function') return false;
       const probe = env.document.createElement('canvas');
       if (typeof probe.transferControlToOffscreen !== 'function') { probe.remove?.(); return false; }

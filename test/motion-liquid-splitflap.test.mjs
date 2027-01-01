@@ -238,19 +238,40 @@ test('photo-swipe-raster uses single 120 Hz OffscreenCanvas compositor stage whe
   assert.equal(workers[0].messages.at(-1).type, 'discard');
 });
 
-test('liquid-glass initializes optical lens bars with WebGL worker or CSS fallback', () => {
+test('liquid-glass defaults off, toggles cleanly on/off with persistence, and mounts/tears down lens bars', () => {
   const { env, doc, makeNode } = mockDom(false);
+  const stored = new Map();
+  env.localStorage = { getItem: k => stored.get(k) ?? null, setItem: (k, v) => stored.set(k, String(v)) };
+  const toggleBtn = makeNode('button');
   const bar = makeNode('nav');
   bar.querySelectorAll = () => [];
   doc.querySelector = sel => sel === '.mobile-nav' ? bar : null;
-  vm.runInNewContext(read('dist/assets/liquid-glass.js'), { window: env });
+  doc.querySelectorAll = sel => sel === '[data-glass-toggle]' ? [toggleBtn] : [];
+  vm.runInNewContext(read('dist/assets/liquid-glass.js'), { window: env, URLSearchParams });
+  const api = env.JOURNEY_ATLAS_LIQUID_GLASS;
+  assert.equal(api.isEnabled(), false, 'Off by default so classic warm-paper UI stays untouched');
+  assert.equal(doc.documentElement.dataset.liquidGlass, 'off');
+  assert.equal(bar.dataset.liquidLensBound, undefined);
+  assert.equal(toggleBtn.getAttribute('aria-pressed'), 'false');
+
+  api.setEnabled(true);
+  assert.equal(api.isEnabled(), true);
   assert.equal(doc.documentElement.dataset.liquidGlass, 'on');
+  assert.equal(stored.get('atlas-liquid-glass-v1'), 'on');
   assert.ok(doc.getElementById('liquid-glass-svg-defs'));
   assert.equal(bar.dataset.liquidLensBound, 'true');
   assert.equal(bar.dataset.liquidLensRenderer, 'css-fallback');
+  assert.equal(toggleBtn.getAttribute('aria-pressed'), 'true');
+
+  api.toggle();
+  assert.equal(api.isEnabled(), false);
+  assert.equal(doc.documentElement.dataset.liquidGlass, 'off');
+  assert.equal(stored.get('atlas-liquid-glass-v1'), 'off');
+  assert.equal(bar.dataset.liquidLensBound, undefined, 'Tearing down removes lens bindings');
+  assert.equal(toggleBtn.getAttribute('aria-pressed'), 'false');
 });
 
-test('120 Hz runtime, Liquid Glass and split-flap ticker inherit across reference, city, demo, catalog and fresh drafts', t => {
+test('120 Hz runtime, Liquid Glass toggle and split-flap ticker inherit across reference, city, demo, catalog and fresh drafts', t => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'atlas-liquid-contract-'));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   fs.cpSync(path.join(repo, 'content'), path.join(root, 'content'), { recursive: true });
@@ -265,12 +286,14 @@ test('120 Hz runtime, Liquid Glass and split-flap ticker inherit across referenc
   for (const journey of targets) {
     const html = renderJourneyPage(root, journey, { preview: true });
     assert.match(html, /id="arrival-ticker"/, `${journey.id}: split-flap ticker markup present`);
+    assert.equal(html.split('data-glass-toggle').length - 1, 2, `${journey.id}: desktop and mobile headers include the on/off toggle`);
     for (const asset of ['motion-120hz.js', 'split-flap.js', 'liquid-glass.js', 'liquid-glass.css']) {
       assert.ok(html.includes(asset), `${journey.id}: loads ${asset}`);
     }
     assert.ok(html.indexOf('liquid-glass.css') < html.indexOf('feel.css'), `${journey.id}: feel.css remains last`);
   }
   const catalog = read('dist/index.html');
+  assert.match(catalog, /data-glass-toggle/);
   assert.match(catalog, /liquid-glass\.css\?v=/);
   assert.match(catalog, /liquid-glass\.js\?v=/);
   assert.match(catalog, /motion-120hz\.js\?v=/);

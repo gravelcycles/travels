@@ -444,13 +444,13 @@
     let frame = 0, lastEvent = null;
     const selector = '.journey-card, .arrival-chapter, .day-navigator, .map-legend, .route-inspector, .mobile-day-summary, .pp-panel, .comments-dialog, .notes-dialog';
     doc.addEventListener('pointermove', event => {
-      if (event.pointerType !== 'mouse') return;
+      if (doc.documentElement?.dataset?.liquidGlass !== 'on' || event.pointerType !== 'mouse') return;
       lastEvent = event;
       if (frame) return;
       frame = (env.requestAnimationFrame || (fn => setTimeout(fn, 16)))(() => {
         frame = 0;
         const e = lastEvent; lastEvent = null;
-        if (!e?.target?.closest) return;
+        if (doc.documentElement?.dataset?.liquidGlass !== 'on' || !e?.target?.closest) return;
         const surface = e.target.closest(selector);
         if (!surface) return;
         const r = surface.getBoundingClientRect();
@@ -461,28 +461,105 @@
     }, { passive: true });
   }
 
+  const STORAGE_KEY = 'atlas-liquid-glass-v1';
+
+  function readSavedPreference(env = root) {
+    const doc = env.document;
+    try {
+      const param = env.location?.search ? new URLSearchParams(env.location.search).get('glass') : null;
+      if (param === 'on' || param === 'off') {
+        env.localStorage?.setItem(STORAGE_KEY, param);
+        return param === 'on';
+      }
+      if (env.localStorage) {
+        const stored = env.localStorage.getItem(STORAGE_KEY);
+        if (stored === 'on' || stored === 'off') return stored === 'on';
+      }
+    } catch { /* Private browsing or restricted storage falls back to DOM state. */ }
+    return doc?.documentElement?.dataset?.liquidGlass === 'on';
+  }
+
   function init(env = root) {
     const doc = env.document;
     if (!doc?.documentElement) return null;
-    doc.documentElement.dataset.liquidGlass = 'on';
-    injectOpticalFilter(doc);
-    bindPointerSheen(doc, env);
-    const bars = [];
-    for (const [selector, dark] of [['.mobile-nav', false], ['#day-navigator', false]]) {
-      const node = doc.querySelector(selector);
-      if (node) {
-        const instance = attachLensBar(node, { dark, env });
-        if (instance) bars.push(instance);
+    let enabled = readSavedPreference(env);
+    let bars = [];
+
+    function syncButtons() {
+      const buttons = doc.querySelectorAll ? [...doc.querySelectorAll('[data-glass-toggle]')] : [];
+      for (const button of buttons) {
+        button.setAttribute('aria-pressed', String(enabled));
+        button.setAttribute('aria-label', enabled ? 'Turn off Liquid Glass mode' : 'Turn on Liquid Glass mode');
+        button.title = enabled
+          ? 'Liquid Glass, 120 Hz & split-flap ticker: On (click to turn off)'
+          : 'Liquid Glass, 120 Hz & split-flap ticker: Off (click to try)';
       }
     }
-    return { bars };
+
+    function teardownBars() {
+      for (const bar of bars) bar.destroy();
+      bars = [];
+    }
+
+    function mountBars() {
+      teardownBars();
+      if (!enabled) return;
+      injectOpticalFilter(doc);
+      for (const [selector, dark] of [['.mobile-nav', false], ['#day-navigator', false]]) {
+        const node = doc.querySelector?.(selector);
+        if (node) {
+          const instance = attachLensBar(node, { dark, env });
+          if (instance) bars.push(instance);
+        }
+      }
+    }
+
+    function setEnabled(next, { persist = true } = {}) {
+      enabled = Boolean(next);
+      doc.documentElement.dataset.liquidGlass = enabled ? 'on' : 'off';
+      if (persist) {
+        try { env.localStorage?.setItem(STORAGE_KEY, enabled ? 'on' : 'off'); } catch { /* Ignore storage quota/privacy blocks. */ }
+      }
+      if (enabled) mountBars(); else teardownBars();
+      syncButtons();
+      if (typeof env.dispatchEvent === 'function' && typeof env.CustomEvent === 'function') {
+        env.dispatchEvent(new env.CustomEvent('atlas-liquid-glass-change', { detail: { enabled } }));
+      } else if (typeof env.dispatchEvent === 'function' && typeof env.Event === 'function') {
+        env.dispatchEvent(new env.Event('atlas-liquid-glass-change'));
+      }
+      return enabled;
+    }
+
+    bindPointerSheen(doc, env);
+    doc.addEventListener('click', event => {
+      const toggle = event.target?.closest?.('[data-glass-toggle]');
+      if (!toggle) return;
+      setEnabled(!enabled);
+    });
+    setEnabled(enabled, { persist: false });
+
+    return {
+      isEnabled: () => enabled,
+      setEnabled,
+      toggle: () => setEnabled(!enabled),
+      bars: () => bars
+    };
   }
 
-  const exported = { init, attachLensBar, lensWorkerMain };
+  let controller = null;
+  const exported = {
+    init,
+    attachLensBar,
+    lensWorkerMain,
+    isEnabled: () => Boolean(controller?.isEnabled()),
+    setEnabled: (value, options) => controller ? controller.setEnabled(value, options) : false,
+    toggle: () => controller ? controller.toggle() : false
+  };
   if (typeof module !== 'undefined' && module.exports) module.exports = exported;
   else {
     root.JOURNEY_ATLAS_LIQUID_GLASS = exported;
-    if (root.document?.readyState === 'loading') root.document.addEventListener('DOMContentLoaded', () => init(root), { once: true });
-    else if (root.document) init(root);
+    const boot = () => { controller = init(root); };
+    if (root.document?.readyState === 'loading') root.document.addEventListener('DOMContentLoaded', boot, { once: true });
+    else if (root.document) boot();
   }
 })(typeof window !== 'undefined' ? window : globalThis);

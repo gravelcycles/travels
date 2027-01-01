@@ -126,9 +126,18 @@ a.journey-card { border-radius: var(--radius-m); border-color: var(--line); box-
 /* Album tiles: the photograph leads, its number sits quietly in the corner. */
 .viewer-filmstrip span { top: 5px; left: 5px; padding: 2px 6px; border-radius: 6px; background: rgba(9, 17, 19, .58); font-weight: 650; font-variant-numeric: tabular-nums; }
 
-/* Full-screen photo controls on phones: Liquid Glass optical capsules
-   (owner direction, 1 January 2027, superseding solid charcoal controls). */
+/* Full-screen photo controls on phones: solid charcoal in classic mode;
+   Liquid Glass optical capsules when toggled on (O23, 1 January 2027). */
 @media (max-width: 900px) {
+  :root:not([data-liquid-glass="on"]) .photo-viewer { --viewer-control: #1b282c; --viewer-control-line: #34474b; }
+  :root:not([data-liquid-glass="on"]) .mobile-photo-header button,
+  :root:not([data-liquid-glass="on"]) .mobile-photo-event-nav button,
+  :root:not([data-liquid-glass="on"]) #mobile-photo-location,
+  :root:not([data-liquid-glass="on"]) .photo-viewer .photo-close,
+  :root:not([data-liquid-glass="on"]) .photo-viewer #mobile-share-photo,
+  :root:not([data-liquid-glass="on"]) .photo-viewer .open-photo-comments {
+    background: var(--viewer-control); border: 1px solid var(--viewer-control-line); color: #fff;
+  }
   .mobile-photo-event-nav button, #mobile-photo-back { border-radius: var(--radius-pill); }
   #mobile-photo-back { padding: 6px 14px 6px 8px; }
   .mobile-photo-event-nav button { padding-inline: 10px; }
@@ -156,8 +165,10 @@ a.journey-card { border-radius: var(--radius-m); border-color: var(--line); box-
 .day-row.active, .day-row.route-preview, .leg-card:focus-visible, .leg-card.route-preview { background: var(--tint); }
 @media (hover: hover) { .day-row:hover, .leg-card:hover, .bubble-card button:hover:not(:disabled) { background: var(--tint); } .bubble-card .bubble-photo-open:hover:not(:disabled) { background: transparent; } }
 .day-row { border-top-color: var(--line); }
-.map-header { background: var(--glass-surface-strong, var(--panel)); }
-.site-header { border-bottom-color: rgba(255, 255, 255, .18); }
+.map-header { background: var(--panel); }
+.site-header { border-bottom-color: transparent; }
+:root[data-liquid-glass="on"] .map-header { background: var(--glass-surface-strong, var(--panel)); }
+:root[data-liquid-glass="on"] .site-header { border-bottom-color: rgba(255, 255, 255, .18); }
 
 /* ---- Photographs lead ---------------------------------------------------- */
 @media (min-width: 901px) {
