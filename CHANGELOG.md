@@ -11,7 +11,11 @@
   coverage accepts the observed 34.1 GB account usage and still refuses an
   upload above 40 GB or into a public bucket. All ten clips/posters are now
   privately uploaded and checksum/MIME verified. All 975 tests, build and Worker
-  runtime checks pass; Pages release and live playback verification are next.
+  runtime checks pass. Release `e6a0ee5` deployed through successful
+  [Pages run 53134911117](https://github.com/gravelcycles/travels/actions/runs/53134911117).
+  Five fresh public files match the release (292 stills/13 clips); all ten new
+  clips start playing on desktop/phone with no media or captured console errors.
+  Anonymous new clip/poster requests remain 401/no-store.
 
 ## 1 January 2027 — Heading East photos published; clips held
 

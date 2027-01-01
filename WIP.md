@@ -22,8 +22,7 @@ now use the established native-resolution Quick Look renderer, verified at
 (343 objects, 258,594,190 bytes). Original
 hashes, prior records/edits, 60 Trash choices and old relative orders are
 preserved. The source preview has **305 visible items**; the live public
-release remains at **292 stills/three clips (295 items)** until the clip deployment;
-the prepared release has **292 stills/13 clips (305 items)**.
+release now has **292 stills/13 clips (305 items)** after the approved clip deployment.
 The Budapest addition retains its actual 3 December capture time; the trip's
 24 stays and 2 December end date are unchanged.
 
@@ -60,8 +59,16 @@ and upload preservation checks pass. The ten clips' 20 objects are remotely
 checksum/MIME verified, and all ten exact descriptors are `published`.
 The generated Worker indexes are unchanged by this video-only release; existing
 deployed gateway version `528b8fe8-1847-49ec-ba27-efff365c3d7b` is compatible.
-Next: commit/push the reviewed budget, source/generated output and guidance,
-wait for Pages and verify live playback. The 17 later
+Clip/budget release `e6a0ee5` is published through successful
+[Pages run 53134911117](https://github.com/gravelcycles/travels/actions/runs/53134911117).
+All five changed public HTML/data files match the tested release bytes.
+A fresh remembered-access public browser started all ten new clips successfully
+(readyState 4, playing, elapsed time above zero, no media error), with five checked
+on desktop and five at 390 × 844. No console errors captured. Phone Back returns
+to the Sighișoara map with its four photos/one video; the viewport override is reset.
+Anonymous new clip/poster requests remain 401/no-store. This is responsive-browser
+smoke coverage, not physical-device certification or an entire watch-through.
+The 17 later
 stills/five clips remain excluded.
 Matching photo eligibility/share indexes are deployed as Worker version
 `528b8fe8-1847-49ec-ba27-efff365c3d7b`; rollback reference is
@@ -73,8 +80,8 @@ photo in its original November album at 4032 × 3024, the new Bratislava RAW at
 3024 × 4032 on a 390 × 844 phone viewport, 295 visible items and zero captured
 console errors. Anonymous new WebP/AVIF/thumbnail and existing video requests
 remain 401/no-store. Viewport overrides are reset; the public trip is left open.
-No still-photo implementation/publication work remains. The ten clip assets
-are verified privately and awaiting their Pages release under the approved 40 GB preflight.
+All authorized photo, clip and budget implementation/publication work is complete.
+The ten clip assets are verified privately and live under the approved 40 GB preflight.
 No media deletion or other paid-service change is authorized.
 Do not republish the two pre-existing local/trashed stills or restore any old
 Trash choices. No outbound announcement is authorized.

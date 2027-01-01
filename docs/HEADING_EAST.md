@@ -28,8 +28,8 @@ now privately uploaded and verified too (20 objects, 128,397,447 bytes).
 Existing 271 still records, 388 photo overrides, 60 Trash
 choices, old relative album orders, cover, stories, routes and four prior video
 records are unchanged. The source preview has 305 visible media items; the
-live public release currently exposes 292 stills/three clips (295 items).
-The prepared clip release exposes 292 stills/13 clips (305 items).
+live public release now exposes 292 stills/13 clips (305 items), including the
+ten clips authorized after the budget review.
 
 | City album | Added stills |
 | --- | ---: |
@@ -113,8 +113,16 @@ after the account-wide usage and storage cost explanation. The shared
 supersedes the 9 GB guard. All ten clips/posters are now uploaded and remotely
 checksum/MIME verified, with all 975 tests, build and actual Worker runtime
 checks passing. The generated Worker indexes remain identical; the deployed
-gateway already supports these clips. Pages release and live playback checks
-are next.
+gateway supports these clips. Clip/budget release `e6a0ee5` is published through
+successful [Pages run 53134911117](https://github.com/gravelcycles/travels/actions/runs/53134911117).
+All five changed public HTML/data files match the tested release bytes. Fresh
+remembered-access browser checks started all ten new clips successfully (five
+desktop, five at 390 × 844): readyState 4, playing, elapsed time above zero and
+no media error. No console errors captured; phone Back returns to the Sighișoara
+map with four photos/one video and the temporary viewport is reset. Anonymous new
+clip/poster requests remain 401/no-store. This is responsive-browser smoke coverage,
+not an entire watch-through or physical-device certification. All authorized
+media publication is complete.
 This does not change the separate hold on 17 later stills/five clips.
 Exact file outcomes, metadata, source/preservation checks and resumable prepared
 records stay ignored under `build/last-heading-east-intake/`. See
