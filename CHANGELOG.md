@@ -1,5 +1,19 @@
 # Changelog
 
+## 1 January 2027 — Refresh Heading East saved Places and photographs
+
+- Reviewed the same 76-entry list and matched 19 additions to existing city stays:
+  46 Places, with the 30 out-of-itinerary entries excluded. Updated Bassotto’s
+  same-branch name and three dated closure facts, preserving saved status and
+  all traveler-authored content.
+- Selected 78 credited venue photographs for new Places and seven older empty
+  galleries; retained the existing 56 selections exactly. Used the verified
+  Cloudflare venue-image pipeline and recorded source provenance/attribution.
+- Recorded the successful chronology release and fresh public mixed-media checks.
+  [Trip intake](docs/HEADING_EAST.md#clip-chronology-and-places-refresh--1-january-2027)
+  owns the list/photo details; [WIP](WIP.md#heading-east-clip-chronology-and-places-refresh--1-january-2027)
+  tracks final publication checks.
+
 ## 1 January 2027 — Restore clip chronology at native intake
 
 - Recovered the ten last-batch Heading East `takenAt` fields from hash-verified

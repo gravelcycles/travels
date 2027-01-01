@@ -1563,7 +1563,7 @@
       "dayIds": [
         "backpacking-europe-heading-east-freiburg-stay"
       ],
-      "summary": "Arepas restaurant on Moltkestraße in Freiburg. Saved from the shared Google Maps list.",
+      "summary": "Arepas restaurant on Moltkestraße in Freiburg. Saved from the shared Google Maps list. Google Maps lists it as temporarily closed (checked 1 January 2027).",
       "address": "Moltkestraße 17, 79098 Freiburg im Breisgau, Germany",
       "mapsUrl": "https://www.google.com/maps?cid=1844216897905265411",
       "sources": [
@@ -2219,7 +2219,7 @@
     },
     {
       "id": "eastbound-bassotto-prague",
-      "name": "Bassotto - Kavárna - Vinárna",
+      "name": "Bistrot Bassotto",
       "category": "food",
       "coordinates": [
         14.4163963,
@@ -2609,7 +2609,35 @@
           "url": "https://www.google.com/maps?cid=10684650002655778185"
         }
       ],
-      "images": [],
+      "images": [
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/cbd95b0f1f0c1f91d69da09d80f2d8139a492ac4a1f5067d8d0cd6b21b765058.webp",
+          "alt": "Pizzas served at Casa Napoli in Salzburg.",
+          "credit": "Nazanin Adavoodi · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=10684650002655778185",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4P5Tz5LNgkFoEhtYvAcO_NgrutKDAA4LQlyGnHsjPOtErTGyzEdkhdo76P9vH4UR4VYYMWlT8C5NWvu_AG6xCxmHl5XIHlUmC8ocFOdYI5NUlBkONWAZ48oa1HHj85q6y9NEO428lwUKfs=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        },
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/0d30c2a11198ad28625ba6a50d14939b426005643d3ede0d4d65570525fcfcb7.webp",
+          "alt": "Dining tables beside Casa Napoli’s open kitchen.",
+          "credit": "h Yu · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=10684650002655778185",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6vhoXsrUF4VtDIx4slZsuvEpYi4SP-WZHk9bQN0oH8UaHsgESeqgODe0ME5oAjXnDoxgKBtNyFFYxUqDKXe7lgLDlcdBKB9-C5t8qaZmaQWK_9_x2vdJH3cxPFcW_dvHkOcrTOeWNBv4qp=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        },
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/6f07bf4b6fc7f88c9b78c32aab515d223c5883b7526f06378dc8960a05505837.webp",
+          "alt": "Open kitchen, shelves and seating inside Casa Napoli.",
+          "credit": "Vladimir Martínez · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=10684650002655778185",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6tBu6NTdStALh1JIZpaNGq1Ob3_Z5iAW_2nS40J1x44bfpsYnAjUSrbHxSZdwQmkzwSploGUHtZ9sEi11op0Ftv3eTUmuNUrLo2NsJCt8G8Lni2xGCZAHN4joE8gslBtuVvDQPZjREzL3c=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        }
+      ],
       "reviews": []
     },
     {
@@ -2642,7 +2670,35 @@
           "url": "https://www.dieweisse-wirtshaus.at/"
         }
       ],
-      "images": [],
+      "images": [
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/66f4417b5868ed093ae8519a78fa0df013ef870e66b73c5ae3e5e5ae90b9ebdc.webp",
+          "alt": "Roast meat, dumpling and cabbage served at Die Weisse.",
+          "credit": "Женя Я · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=18382828587446838763",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4aRgcPrWLCjVVZPajlbjsFT1z7o30FNVOVZtj8XcW1CsbsjDI4-A01hQEGTZGXZBuX1NvIwJImCIX6IimydPfoVccnv0OPfXg6OX9YSSy7hHPv5oQL0w18mODjqIPhdsc-EJ1XKWyEnyWV=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        },
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/d9cad77c9c4d6385a817228779ccf27e0f8583406e51c80fd4449fc90bdc5c9a.webp",
+          "alt": "Die Weisse’s yellow façade, sign and greenery.",
+          "credit": "Die Weisse · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=18382828587446838763",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb71xr5ojwxvTiSVvLz1OTCfJMrE5MGSbErCWcHc6JKhppG0hzADXbOy381tYto_jeFNYtQLLvUukdr48X4x6yEEEAa9VQQvs1cU5XMIRIy2uee9giOMZeMiREdEogRF_wdOUeI4pNrACLEw=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        },
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/8cce7492123ca59614180aeca35a2241337e2ac383f74ef42add53e908fb3d3d.webp",
+          "alt": "Wooden tables and bright windows inside Die Weisse.",
+          "credit": "Die Weisse · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=18382828587446838763",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5iGC9nbCFgaYzchvhlpJ6jQJqrccAwg8cLhIk7g392tmbcLn5csNTcRExfqGZSO25cFt6ktOUAohZ-dABy42EYMVV9vGgZz2CYLjITfVajt-IHmrFl2mZ0-W1WbLvkchqKnuHXl-6-ij7k=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        }
+      ],
       "reviews": []
     },
     {
@@ -2658,7 +2714,7 @@
       "dayIds": [
         "backpacking-europe-heading-east-venice-stay"
       ],
-      "summary": "Bar on Calle del Tentor in Venice’s Santa Croce district.",
+      "summary": "Bar on Calle del Tentor in Venice’s Santa Croce district. Google Maps lists it as permanently closed (checked 1 January 2027).",
       "address": "Calle del Tentor 1464, 30135 Venezia VE, Italy",
       "mapsUrl": "https://www.google.com/maps?cid=15964142619790005513",
       "sources": [
@@ -2671,7 +2727,35 @@
           "url": "https://www.google.com/maps?cid=15964142619790005513"
         }
       ],
-      "images": [],
+      "images": [
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/5aabee21934342931bdc22d3e9bdef1a3d1d5c3c8cd4ecd2f07fa1b81267a964.webp",
+          "alt": "Small filled rolls displayed at El Fradeo Quebrado.",
+          "credit": "El Fradeo Quebrado · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=15964142619790005513",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6mffXwfSpKgg53OqAG2zASnClcz0M3WweATplEyb8zjNdjCML5V1UeQXikiczGJpymeIG9bJytMTQFSsC_NSWuT0Foe-qlSJl-hfnqxvOz2zjzCE52FGa-QlkCN7G6MBJ0gHRy4g=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        },
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/38f02713406ab5b6ccde40035dd89840fd22a2ff1246dc7e3c5e7a31e207a57f.webp",
+          "alt": "Carved sign and brickwork above El Fradeo Quebrado’s serving window.",
+          "credit": "El Fradeo Quebrado · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=15964142619790005513",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5c4INO1ShnYh2v_QuXEZQdv_0KU4RsdQIlwq5FxDEvo04_Xn-UClrF5QG7jqahgOQs2UXlk7wXR3eJxxdN95ippqkkGw9LqzFO9n88V9vYSwY5fLQywCei2XGD6V8yubTS44UZ=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        },
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/98ac18eb697156d2fc7b3cc5d695cb5a4d3e2a14e978b666dc7326bc2aab807f.webp",
+          "alt": "Spritz glasses on the outside window ledge at El Fradeo Quebrado.",
+          "credit": "Kuhilila Bottacin · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=15964142619790005513",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6uqBLVaGo-vwJa2hcZNawpPsTP4kNCGqc5dUaySKtt64lxIiHGbrsuGmng8mwOYHY9db6b65sd86PSa2LMd0baTZNlCyXzBficcu2B-a6h3fIOIZsjqNWp3s270FvKKCLp3wAjPmpX8nQ=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        }
+      ],
       "reviews": []
     },
     {
@@ -2704,7 +2788,35 @@
           "url": "https://hostariaallabandieradal2015.it/"
         }
       ],
-      "images": [],
+      "images": [
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/b57c8a2d3aedbfe7ab5fcd0577150be5b52df5c9e8f2fecf299b7765a494f7d3.webp",
+          "alt": "Seafood pasta served at Hostaria alla Bandiera.",
+          "credit": "Hostaria alla Bandiera dal 2015 · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=14027789478237612263",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb75tvj0qUjFjh6hQeLzzBDjUc3uqc4NnWbipGeHLPklKnq0b8iedn44VwhPosqWFjWR-9nGCAHBc1DAdB8vTJFdhge1Se8ATRxUvxRVP9OAkP-1xE3R045uXNHYd1rv3nC6YuRsLwJ4MZUz=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        },
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/7480f5e7cc0b67273e6d917bb9cba4cce8d2c0a12b9dc085047a31ce7474bc49.webp",
+          "alt": "Outdoor tables and red awning at Hostaria alla Bandiera.",
+          "credit": "Hostaria alla Bandiera dal 2015 · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=14027789478237612263",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7xQo1nLnTQ2yqf_Zd3oAFOS7wq-tVMhDQ3P6SERMgIECm_q-B1YVqQeiZrIjfb6jmKLxE9r_9E4xEGSx5vC2hfX0UxA9FPkjRP2ZFwpXdB2n8y_RsOA3UMG9sF-SwoX17Ra_FD4IBMC_C4=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        },
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/2349617b417466a11b23aef140e497ffdfc68de7c6f6b235960690cd5f902df3.webp",
+          "alt": "Beamed dining room and tables at Hostaria alla Bandiera.",
+          "credit": "Юлия Калиниченко · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=14027789478237612263",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6n08-G2MDKp9gvCeAJL7_uFkTR-w1UYraHHUPP9aF2CN8btP2gxG3lPPQj8Y9VMZ1VhwpwqOpgi-S2nazVhkWUJbCuw4_2Mfa1DVP2Mq7VW9ITJRlWV2y1FAoZwybICuwysrgNWiyTy0GP=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        }
+      ],
       "reviews": []
     },
     {
@@ -2737,7 +2849,35 @@
           "url": "https://misterpizza.it/"
         }
       ],
-      "images": [],
+      "images": [
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/f95679cff1c7dfd4bfe6fafb2fe38c182adb303cc658cc2b68a4bec22520c1b1.webp",
+          "alt": "Pizza topped with tomato and fresh cheese at Mister Pizza Venezia Mestre.",
+          "credit": "Laurent Carta · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=15726564710899135611",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5Li_UXm2AVldv08zUYU30iLxya5Bo2bfvObT47BIthN5JL3B6gTdiaOyFUyouR-Rk8RN_2ldiJfZOVM5elAKKiVHP9TQQqW1TkSuOUTSEwEstk2KBvBqjh56rOdjfUacyjiilrqym8sVHN=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        },
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/f1173d842574d8f7a4fb676afcc24fe38b8526cc2b562de3081ebc664dcd6310.webp",
+          "alt": "Window view into Mister Pizza Venezia Mestre’s dining room and kitchen.",
+          "credit": "Mister Pizza Venezia Mestre · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=15726564710899135611",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5tMGCtu18cvThORxqfo6n5wXEp-IiHVqeyeG58AMbuUNWbPUXXuQ_y9kiWDOVizR7W37e7_aBLE6wzmRoWfXd6X-22S3sJooojtfn6xg98IcvJipJB0LjPme_36H9MJRXwa-RRkw=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        },
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/95e6d173f2f7f59bb27528e4a1e2008864e2d1304c85555a9f58abef9e24de8f.webp",
+          "alt": "Colourful chairs, pendant lights and dining tables at Mister Pizza Venezia Mestre.",
+          "credit": "Mister Pizza · official Mestre branch page",
+          "sourceUrl": "https://www.misterpizza.it/pizzeria-mestre-venezia/",
+          "originalSrc": "https://www.misterpizza.it/wp-content/uploads/2026/12/mpz-copertina-mestre-sala.webp",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        }
+      ],
       "reviews": []
     },
     {
@@ -2770,7 +2910,35 @@
           "url": "https://caffecannaregio.com/"
         }
       ],
-      "images": [],
+      "images": [
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/c61d42a159104b94da2438e5704406009848bcbe2d4e0d32c7754158a996c844.webp",
+          "alt": "Espresso cup on a wooden table at Caffè Cannaregio.",
+          "credit": "Caffè Cannaregio · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=9921990925613895748",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7jCS2T1eWYNRhvkTYqZNs6DHHEoyLIK_lWs8oNN8q188Deiu4iqaM2rwhcvyIKsBAewmQXvbwEqZK1GJyOZRVTc87SqJUiHKoZHJevUE4aMFKGGkhkzKN6KH2VS_ZGZMDvwX2zb72b9VR9=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        },
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/531407eca4030da381bb89f59c79cf6dceda418bae51fc660db346b3eeeecbbc.webp",
+          "alt": "Espresso machines and service counter inside Caffè Cannaregio.",
+          "credit": "Caffè Cannaregio · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=9921990925613895748",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5hkgGtz3dZJDP0kDL9eN0s30FvaR_Zj-CQdANT4OZx9LsESsEOMoBFbw1qNi2mxlybPGqO-TIJjqZeOL9M8eqHhEpid7oA0iqPTATE4tqqOhS3RCBJ0crZSkA7Toi35a0HLEOEg2JV6f-m=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        },
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/ede2760cc6e530326c615849c529fe59ebb5804fb75599797ce8e5bf7a011df1.webp",
+          "alt": "Coffee and pastry at Caffè Cannaregio’s canal-facing window.",
+          "credit": "Prakhar Sinha · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=9921990925613895748",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6HrsELyZDoksyuMjfPmklXWuBdDRdaebLPtCTtSJgszGcT6bFZxSH2oeEHpavzxmzP_fGMlKia_x7DBSD9LN6E0Caou0bFEWAOWurJSsIr0OKmx3xjfzGF1hkKa5t9YI0beUuySQ-1yyY=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        }
+      ],
       "reviews": []
     },
     {
@@ -2786,7 +2954,7 @@
       "dayIds": [
         "backpacking-europe-heading-east-venice-stay"
       ],
-      "summary": "Bar in Campo dei Tolentini, near Venice’s Santa Lucia station.",
+      "summary": "Bar in Campo dei Tolentini, near Venice’s Santa Lucia station. Google Maps lists it as temporarily closed (checked 1 January 2027).",
       "address": "Campo dei Tolentini 183/A, 30135 Venezia VE, Italy",
       "mapsUrl": "https://www.google.com/maps?cid=8868453876493755507",
       "sources": [
@@ -2799,7 +2967,1118 @@
           "url": "https://www.google.com/maps?cid=8868453876493755507"
         }
       ],
-      "images": [],
+      "images": [
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/da7da3804de97de503df534d79cf7f73fa364a3119c203861e9f2edbbdb3ab62.webp",
+          "alt": "Cicchetti and drinks at Arcicchetti Bakaro.",
+          "credit": "Viktoriia Rudiaha · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=8868453876493755507",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6EWanNJEZds11j5zvDkcktsFQgOvG6OuKg-ayrTd9gZrMdDZNhbMWK22YkoQNs2AymSb1U7NeyCSZjB1GPJjlqfUd2F2Z0WW9moraj8ZAkTIo_kJeIy8mMrzvVYjwXRJ6yDUKtQzTdZEia=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        },
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/ba94536207dd3b713cf1baf05f10aad5d6df61c11b0d6d378f9ea1690635d584.webp",
+          "alt": "Arcicchetti Bakaro’s serving window and outdoor tables.",
+          "credit": "Stéphane (Pax24) · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=8868453876493755507",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4ZBj-zqhbcjpMoqWt_atTQhponxXfBd6F_fav6nq8U08MU2lm_oVqqME2zI4ek7KnLc7E6JiIzQ_Bvaxlx_mNWAFdbGc7UkdWVkcYlNKQDmoIzLcr7ZS2KpsONIWrOs5Ip1MleTtG79YS2=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        },
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/f426f1ce717029022414d74746319689503689b180f8b303a6400f51fa83f431.webp",
+          "alt": "Glass food counter and taps inside Arcicchetti Bakaro.",
+          "credit": "jacob · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=8868453876493755507",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6Ya9bL-QmDLmy9FvyByd4HZRB6z9mYiLkgRWYEmcaA92a15mcPQ0DGw7h5WoQcLC0zU42LN67ClpXaRGB0EVVDk-CjEMabSmYlxZsCxSZ0-D_S4jnY3a2YUQQKAqooouKxmj3mvLUH5dU=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        }
+      ],
+      "reviews": []
+    },
+    {
+      "id": "eastbound-astrology-coffee-brasov",
+      "name": "Astrology Coffee",
+      "category": "food",
+      "coordinates": [
+        25.5905318,
+        45.6411493
+      ],
+      "locationAccuracy": "approximate",
+      "status": "saved",
+      "dayIds": [
+        "backpacking-europe-heading-east-brasov-stay"
+      ],
+      "summary": "Café on Strada Johann Gött in Brașov.",
+      "address": "Strada Johann Gött 6, 500025 Brașov, Romania",
+      "mapsUrl": "https://www.google.com/maps?cid=13400406188188680199",
+      "sources": [
+        {
+          "label": "The Best of Europe · shared Maps list",
+          "url": "https://maps.app.goo.gl/T9fLzATAEPPBb7k78"
+        },
+        {
+          "label": "Google Maps · saved location",
+          "url": "https://www.google.com/maps?cid=13400406188188680199"
+        }
+      ],
+      "images": [
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/b2053afe7cab5ca0dd6669f39fb5376abc1fdf87b5fdc6783454704fadc4d927.webp",
+          "alt": "Iced coffee in a sculpted glass at Astrology Coffee.",
+          "credit": "Astrology Coffee · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=13400406188188680199",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5SYord6rFJO-KJ-XDtYqYnqrL-xmTT-9g09nFcKtVGuVL3sY70UoUT9BcWpi8jEaqB2E0-lhdcpJEB0huAUCGjivPybvYkLM2Q8MYv6zAWG-Y1DOoOfiInkmKnKhyH9OMUOAMHeIsyznr7=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        },
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/e59e0ba90eae774a18a44fe0cc483836097e4b18380ccac8a7d317466f40a9a7.webp",
+          "alt": "Seating and hanging lamps inside Astrology Coffee.",
+          "credit": "Gabriella Brandiu · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=13400406188188680199",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6OByR1n4P_yrljQkXiNWOPfzbk9OzB4MgcVayqRLqGr-xr_M5kbJDrCXeTkiSogbZXvKT3XLe8WFYR4rKownoF26ZATEALZ_f-ODasEF4sWJOmU6dK4LYFtjKXYZWwA4akij0p8A6gkin9=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        },
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/b9c0efc5ce316efe44132edd933a3697a6bbdd64789be8647197950a2a3b2de1.webp",
+          "alt": "Astrology Coffee sign outside the café.",
+          "credit": "Astrology Coffee · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=13400406188188680199",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6Y_oWbHzUw_8riOYaznSsWLzwo4s4DjkEDnQbPXjVHC_jTjHooWpj7AET6dLi6XxTWsGkX6mGrGLK0WvCH-97ORDCxcvjA1qtw2I32wRvuunTavGshxImePI5ov3RQkBorB8JfHXe4S-jR=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        }
+      ],
+      "reviews": []
+    },
+    {
+      "id": "eastbound-acadeea-napoca-cluj",
+      "name": "Acadeea Napoca",
+      "category": "food",
+      "coordinates": [
+        23.5879011,
+        46.7677162
+      ],
+      "locationAccuracy": "approximate",
+      "status": "saved",
+      "dayIds": [
+        "backpacking-europe-heading-east-cluj-napoca-stay"
+      ],
+      "summary": "Patisserie on Strada Napoca in Cluj-Napoca.",
+      "address": "Str. Napoca 19, 400054 Cluj-Napoca, Romania",
+      "mapsUrl": "https://www.google.com/maps?cid=3556480273414169266",
+      "sources": [
+        {
+          "label": "The Best of Europe · shared Maps list",
+          "url": "https://maps.app.goo.gl/T9fLzATAEPPBb7k78"
+        },
+        {
+          "label": "Google Maps · saved location",
+          "url": "https://www.google.com/maps?cid=3556480273414169266"
+        }
+      ],
+      "images": [
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/afb3a94c57bec1c5ad2efe77c202c8eb3917eef428f8b12c8ae08ae7bcdb6c4f.webp",
+          "alt": "Pastries displayed in the glass counter at Acadeea Napoca.",
+          "credit": "Acadeea Napoca · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=3556480273414169266",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7AHtAyHUq59TsJuB9R8kmyV2ltzO72a6jF5dlDoi4EdhrHwCu6lTCitUYUjWMdZznEO1gyrCc4ribjflforKhthOMjqib4i_n6FIVmeZUbyY0iXvH1B5a-LN7pZpZlYm_MrwqSlw=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        },
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/a0efbd655872c25083fe03aca2a69ec29834b039d539152bc22ae1d40206576f.webp",
+          "alt": "Vaulted room, window and service counter inside Acadeea Napoca.",
+          "credit": "L B · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=3556480273414169266",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4ieIizWFFXPr4WBs6t3wJ2SAZl8AoTubqPpgMtmXn4zhTPgS8n6DyVdH7Xf0V9iG0H683RdWLhyAWwBO3QnbkQJLJPcFuBr9QTg31Hk13bYeuQLmvadwD5NSAMJiqsBWcMExbY86BEP6EO=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        },
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/a2e2c15b2b136cf097d2a687eeddc2ac474ef2625b56429fe1ee72556e5677a5.webp",
+          "alt": "Desserts and a drink on a table facing the Acadeea Napoca counter.",
+          "credit": "Oana M · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=3556480273414169266",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb79zXLg5mtHlRuTH-Eu8aedbpM76AYjlTpuiZ6FZxfhngk0lSH7JDcYUd1bYck25mv6q_-230lxpire9o6vF4j13y8q7sPyVvxKd7dVo1VCx0WPv5HEbBtakimF6uU6S6_bJjw2uh3QWMI=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        }
+      ],
+      "reviews": []
+    },
+    {
+      "id": "eastbound-zama-cluj",
+      "name": "Zama",
+      "category": "food",
+      "coordinates": [
+        23.587287,
+        46.7677518
+      ],
+      "locationAccuracy": "approximate",
+      "status": "saved",
+      "dayIds": [
+        "backpacking-europe-heading-east-cluj-napoca-stay"
+      ],
+      "summary": "Romanian restaurant on Strada Napoca in Cluj-Napoca.",
+      "address": "Str. Napoca 16, Cluj-Napoca, Romania",
+      "mapsUrl": "https://www.google.com/maps?cid=4514783835542918659",
+      "sources": [
+        {
+          "label": "The Best of Europe · shared Maps list",
+          "url": "https://maps.app.goo.gl/T9fLzATAEPPBb7k78"
+        },
+        {
+          "label": "Google Maps · saved location",
+          "url": "https://www.google.com/maps?cid=4514783835542918659"
+        }
+      ],
+      "images": [
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/48e2ae539dd85fd3d28912dae81f258c8b3657529847e79452ebdc7f01083f96.webp",
+          "alt": "Roast duck with salad and side dishes at Zama.",
+          "credit": "Stefan M · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=4514783835542918659",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5daEDHMVODJK7tKu_c0vBFERQqk9u1wStsUI4yflRB9BWh7KH1TPJPG4xc_BNpHfg2RwdMSSgeqejGEaPOY3LGEKAMBk-fQhp8iGHVZYEOuEC-UrSycZVrWOrNFtC9IocBr18CU3e-MHu9=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        },
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/70e1491a855aac0a6f730bf5268ca859f559511199f6b31b46eeb377fdc1204d.webp",
+          "alt": "Entrance and bar area at Zama.",
+          "credit": "Zama · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=4514783835542918659",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6a2P7PJ1HzoK9s5lvj2Zqgws79hfrqDVkoVwou8CkhQh4TBeBoIgSd2FF8v6c1tGcr_EmdLzRTqzZwZRN-jJ3wEC3MgPHD-AYRvfNTtEkI_EMFLc2t-dfGucZzFC28LW3kYR94=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        },
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/f25caf1d9326842847885b893d4a8b858473e7499d66d7b50bfc22987b93370a.webp",
+          "alt": "Wooden tables, chairs and hanging lights in Zama’s dining room.",
+          "credit": "erzsébet pozsár · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=4514783835542918659",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4ibs7YgO-hnmBYRF3lgUqpj0H2syW4CEGLlWF65J763YZuoxn_w2ovXiyFeqqKgqKDxlDfdeliYXhv-vPbpSBkmwYbt0hW6W_j-PBEs9KtxEZmuDD4b6ACuvMSvh8c0IxjqSUF-zLaaJb-=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        }
+      ],
+      "reviews": []
+    },
+    {
+      "id": "eastbound-ristretto-caffe-oradea",
+      "name": "Ristretto Caffé",
+      "category": "food",
+      "coordinates": [
+        21.9281219,
+        47.0543306
+      ],
+      "locationAccuracy": "approximate",
+      "status": "saved",
+      "dayIds": [
+        "backpacking-europe-heading-east-oradea-stay"
+      ],
+      "summary": "Café on Piața Unirii in Oradea.",
+      "address": "Piața Unirii 5, 410100 Oradea, Romania",
+      "mapsUrl": "https://www.google.com/maps?cid=17115799335321613745",
+      "sources": [
+        {
+          "label": "The Best of Europe · shared Maps list",
+          "url": "https://maps.app.goo.gl/T9fLzATAEPPBb7k78"
+        },
+        {
+          "label": "Google Maps · saved location",
+          "url": "https://www.google.com/maps?cid=17115799335321613745"
+        }
+      ],
+      "images": [
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/1de97f8f0cd45f0931e871fc75bd4c104ed2d398e0c1ae52e66c4aba147e4c38.webp",
+          "alt": "Pizza and a plated meal at Ristretto Caffé.",
+          "credit": "Radu Neaca · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=17115799335321613745",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb61C5tKs1tlT0e7yiEALbSqW6j61tNdbK2bzTZ0-gx-VdVxUV9I0lgWkM5LHshcLt7wXlpnv8jEmx1ezWmf9aYBJd8tjQUAz6xW9nZgL_3nqCL_wVFLTpvNW1JIw0n3f5LxnUAHQaWCvlhj=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        },
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/0296902d38ef76dc81a970a1381b8025f3805d1f2a84e81851a7d06fe1bf99f3.webp",
+          "alt": "Entrance, awnings and planter at Ristretto Caffé on Piața Unirii.",
+          "credit": "Ristretto Caffé · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=17115799335321613745",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5qYAlPqhP_GDk7Pwq_n3f0Hfw500q_P_L5prRVSoLj1NSztpCVt6PlUXs9ON3dYNj4OjF0cmCZhg_NtzOz5eO0xSdB8N8EQhF423PsdurUv1fsXcWEkQ52Tx0JShwlZHElbQVl=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        },
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/2e01138e85de674141785f19a0747159db12de175c1af822b187371a4aafaa60.webp",
+          "alt": "Vaulted dining room and tables at Ristretto Caffé.",
+          "credit": "Erik Wittner · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=17115799335321613745",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6_tbrMPqljc4589Ijo0Svm8NeYIdF9fiHAyx-N47z4zQF1PjL91IVdu_Qe7MfTKN5dJOCn2XErcDZzb_qcuh2pHSq6QitTiTVt-42-xZI3OVdpQguIoIlYpuF91ApjmOKnUKh3_zqQdP_V=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        }
+      ],
+      "reviews": []
+    },
+    {
+      "id": "eastbound-kakawco-bratislava",
+      "name": "Kakaotéria KakawCo+",
+      "category": "food",
+      "coordinates": [
+        17.1122404,
+        48.1431026
+      ],
+      "locationAccuracy": "approximate",
+      "status": "saved",
+      "dayIds": [
+        "backpacking-europe-heading-east-bratislava-stay"
+      ],
+      "summary": "Café on Jesenského in Bratislava.",
+      "address": "Jesenského 5, 811 01 Bratislava, Slovakia",
+      "mapsUrl": "https://www.google.com/maps?cid=1946103435345008683",
+      "sources": [
+        {
+          "label": "The Best of Europe · shared Maps list",
+          "url": "https://maps.app.goo.gl/T9fLzATAEPPBb7k78"
+        },
+        {
+          "label": "Google Maps · saved location",
+          "url": "https://www.google.com/maps?cid=1946103435345008683"
+        }
+      ],
+      "images": [
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/47b4af3b2e4d4c6a87dca61a50d20a8b35682cf110ff4cec7cb4a85d038756cf.webp",
+          "alt": "Cup of cocoa with toppings at Kakaotéria KakawCo+.",
+          "credit": "Kakaotéria KakawCo+ · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=1946103435345008683",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7DEFP2-qi7xFquMwZZ418VVdNQEE8HarVIAwtbMEf2FOehz2fBcK0DbA8kopoCPqkum4elP5iVM_LPQ845caAq5mlwj2m7Ikr6eFgLrvLWGIPxWkTDKtpUQiGOR3aW4s1zCHr8dA=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        },
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/aee7b66960ed8c95f258b1ce621d276ef507b89372b260cd1bd880c8a77e382d.webp",
+          "alt": "Yellow-lit Kakaotéria KakawCo+ shopfront on Jesenského.",
+          "credit": "Kakaotéria KakawCo+ · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=1946103435345008683",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5KJywL86843HHEzOLgM-1gADy8-juuLBssfPFYc-emYo93hX08PJC5Y6mSM40LpMJUWCkZoGA9tO7rtdJ8YoZI8NLnopoMCvEgfWuVbogQVAISRkjAZWnXbDQkGMqGj4ugXS56Wg=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        },
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/6245406ffb43f97363bfcc5275a295d3cddd72d4bed6f9b1d5eee9c0846876f7.webp",
+          "alt": "Wooden café tables and illustrated wall at Kakaotéria KakawCo+.",
+          "credit": "L B · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=1946103435345008683",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5QOhSIlrFlZWx3DOKBO1hxre7iqlJHBEtvAc5vikyIul29FfE_NAeUCuSKvpoR521-uuekbzHOEdbrAzMJwPcAnY4Yd-Iia1urmca4ilgo2Cxa7BL8BHzfP2QKruwIHaRC9rVU8c4o3DZ7=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        }
+      ],
+      "reviews": []
+    },
+    {
+      "id": "eastbound-rengeteg-budapest",
+      "name": "Rengeteg RomKafé - avagy Míves 3.0",
+      "category": "food",
+      "coordinates": [
+        19.0669686,
+        47.5121403
+      ],
+      "locationAccuracy": "approximate",
+      "status": "saved",
+      "dayIds": [
+        "backpacking-europe-heading-east-budapest-stay"
+      ],
+      "summary": "Café on Szinyei Merse utca in Budapest.",
+      "address": "Budapest, Szinyei Merse u 22, 1063 Hungary",
+      "mapsUrl": "https://www.google.com/maps?cid=10132541123208971623",
+      "sources": [
+        {
+          "label": "The Best of Europe · shared Maps list",
+          "url": "https://maps.app.goo.gl/T9fLzATAEPPBb7k78"
+        },
+        {
+          "label": "Google Maps · saved location",
+          "url": "https://www.google.com/maps?cid=10132541123208971623"
+        }
+      ],
+      "images": [
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/69c29649d9d4d50dc21201d6a7e2397fbb6bc52a51976d5f972868be0e9bbc11.webp",
+          "alt": "Decorated hot chocolate cups at Rengeteg RomKafé.",
+          "credit": "Reni Ren · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=10132541123208971623",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6wsMHF82nfljL8i0R_zobAMRjkPe-XmgavnDctGOXlJRbg2QDZK-PhmRLmiu633CafM7gZHb4LUFbTD_Zd3N7PCgY23j4JrX-FTokbQGk055xs70g7PNiDH-q86H5ypFETHsxuLTCYGBLY=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        },
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/0444e4640ec334584b248fb5fc3c8ceb0d5fd618c246f8935ddd9b8ff3a51600.webp",
+          "alt": "Tables, mezzanine and teddy-bear decorations inside Rengeteg RomKafé.",
+          "credit": "vofie · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=10132541123208971623",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb558bES9N_KWTVjgJiLlq1pLWLYAscxXg_D-39a0_h0sRaq-c9npvN2r3CqcnDfRev2eSni7hTYflB343UeEcJyOtIT0riQIowow4caq8KVs52fUTwbEF95CWuoyyTmAlWumgfZ0kLohSGM=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        },
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/b772d6a67bd498b3adf6fcb77c6c765f44b65515d6f9d7c5727414422ecdfe70.webp",
+          "alt": "Bar and seating beneath the mezzanine at Rengeteg RomKafé.",
+          "credit": "Klaudia Brunner · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=10132541123208971623",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4n6PGVLn9n9y1buy74ZdM-yRoprCN1zL4u9RwrvP_2Lmd_UYOjrYfl67a2WmMqrzwmpBp4iQC5leyEZ0H7WFOyUXQsNQ9dtYnadQaf7W7o-22gQ5buOGuDSEq5qrIRgEEowDWRLNwEP_8h=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        }
+      ],
+      "reviews": []
+    },
+    {
+      "id": "eastbound-goodbye-lenin-zakopane",
+      "name": "Good Bye Lenin",
+      "category": "sight",
+      "coordinates": [
+        19.998317,
+        49.2862395
+      ],
+      "locationAccuracy": "approximate",
+      "status": "saved",
+      "dayIds": [
+        "backpacking-europe-heading-east-zakopane-stay"
+      ],
+      "summary": "Hostel on Chłabówka in Zakopane.",
+      "address": "Chłabówka 44, 34-500 Zakopane, Poland",
+      "mapsUrl": "https://www.google.com/maps?cid=5044405274029124824",
+      "sources": [
+        {
+          "label": "The Best of Europe · shared Maps list",
+          "url": "https://maps.app.goo.gl/T9fLzATAEPPBb7k78"
+        },
+        {
+          "label": "Google Maps · saved location",
+          "url": "https://www.google.com/maps?cid=5044405274029124824"
+        }
+      ],
+      "images": [
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/aedc28e8b5fe8bc840db7e1b80014e5acc85f9364183ade26c90df73a844a21f.webp",
+          "alt": "Timber building and garden at Good Bye Lenin hostel.",
+          "credit": "Dariya Lebedeva · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=5044405274029124824",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7YDt2E40-1L16uqvLLsOPd4yHeK0W7OdAa402S7FszPUdVTF4HQ3fC-HUX6i8HbXwYAsa2o9i6yHvKGpSC51tAvQRsI3ghk2NyLyfN2FbOshB7QR5qIim8VflmwGNEaTDJKA=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        },
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/3a674ca762672db5bf26fb7b6c9def0e66bfc809a66477ab043dbf234c5e4992.webp",
+          "alt": "Wood-lined reception and common area at Good Bye Lenin hostel.",
+          "credit": "Tripadvisor · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=5044405274029124824",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-proxy/AKm6D5Z8Dbc9dCfkEuu9QjXNG2THooU5JX-FqcDua517Qwpr1nq_baieBtw23NHlx78bsbPs7tqaIwbDNnHFHETMB-wUeQmZTp06H5To5YbzadHcUJaC9z0Mwljuo6rwWyAnz8SZDlKD29sngRTDJU4GySN7K7Botrunm-bDUwOD65BDkXcpmd500KI=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        },
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/9f9ffce28c8cceff3217ae130852cc78f4b11c1dc022be7a8e317ceafc9f654f.webp",
+          "alt": "Good Bye Lenin hostel surrounded by snow.",
+          "credit": "dzdzownicolo · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=5044405274029124824",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb51lIa5oftnxyVMASXdw3Vs8Hak_NdaQx8eJLu8k5Aj2P-9L9p8V7efB6IFymxnrrWvcENau5eH6PHRL2SAa5ILlF9kC9ybAYWQr93eJam8LibzqmwhMjfncPxHB-whrNOzZgvS2A=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        }
+      ],
+      "reviews": []
+    },
+    {
+      "id": "eastbound-wolna-krakow",
+      "name": "WOLNA - piekarnia bezglutenowa Kraków",
+      "category": "food",
+      "coordinates": [
+        19.9342442,
+        50.0705601
+      ],
+      "locationAccuracy": "approximate",
+      "status": "saved",
+      "dayIds": [
+        "backpacking-europe-heading-east-krakow-stay"
+      ],
+      "summary": "Bakery on Szlak in Kraków.",
+      "address": "Szlak 11, 31-161 Kraków, Poland",
+      "mapsUrl": "https://www.google.com/maps?cid=2187515805263421922",
+      "sources": [
+        {
+          "label": "The Best of Europe · shared Maps list",
+          "url": "https://maps.app.goo.gl/T9fLzATAEPPBb7k78"
+        },
+        {
+          "label": "Google Maps · saved location",
+          "url": "https://www.google.com/maps?cid=2187515805263421922"
+        }
+      ],
+      "images": [
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/48922974cb8b73c4ef3c37fb1ba6f5482270719a6d8a22ded3d07f8f0c772996.webp",
+          "alt": "Baked open sandwich at WOLNA bakery.",
+          "credit": "Kuba · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=2187515805263421922",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5k93Gp2fDBRg_kENzl0jHOu_YEY38u-EbZjpb4fivLZeP797Lnv4WMKCV3Q37QiPAJWE4LyD4H43VTv0oRK5Btaj7OqDoxzilvzLd9DjG-JwesGc0lLednAAZy_qqczAczs7MrkKNMI1dd=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        },
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/38415dc61760b41fc560bf2db3885a75f93351fb4d704d25b4d76941d0ecd50c.webp",
+          "alt": "Customers and service counter inside WOLNA bakery.",
+          "credit": "Kamila Kwapień · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=2187515805263421922",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5xLjKP2rna_C_S6_gQPQimIE1BxVH2nsK-7zt7igpcHnTgg85-5vViohcwoQRQC-mUt2Yj4dW0lMg8qXzwe3T_ICERVejAkBder9gUDIhERgPGLxS7sk3NdnrZ-mSVpIR4t5_OXwE507aS=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        },
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/51e08ed1a50a06f5f0919b98d9b550982ed2c14b1af5d007e4c842340aea6031.webp",
+          "alt": "Cookies displayed in the WOLNA bakery counter.",
+          "credit": "Aga · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=2187515805263421922",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7Pqg19lNvZ-DjYoJ9axN263iMWBlZDrLYt_0ZNTKahU_ozqXEJlAMHQi27C9feH8uk5mZkrZDRLPXLlGqQGzS8xO0s0a0_U_ajBZJ-8InrbM42Wp5qfR0qZ49EMQPDR3SplKYs8SYhjpVt=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        }
+      ],
+      "reviews": []
+    },
+    {
+      "id": "eastbound-pod-baranem-krakow",
+      "name": "Pod Baranem",
+      "category": "food",
+      "coordinates": [
+        19.9401237,
+        50.0548212
+      ],
+      "locationAccuracy": "approximate",
+      "status": "saved",
+      "dayIds": [
+        "backpacking-europe-heading-east-krakow-stay"
+      ],
+      "summary": "Polish restaurant on Świętej Gertrudy in Kraków.",
+      "address": "Świętej Gertrudy 21, 31-048 Kraków, Poland",
+      "mapsUrl": "https://www.google.com/maps?cid=17502962743681180990",
+      "sources": [
+        {
+          "label": "The Best of Europe · shared Maps list",
+          "url": "https://maps.app.goo.gl/T9fLzATAEPPBb7k78"
+        },
+        {
+          "label": "Google Maps · saved location",
+          "url": "https://www.google.com/maps?cid=17502962743681180990"
+        }
+      ],
+      "images": [
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/6d681d43c1dddb52ae86fd48c2531dc4699992a43bddd2929883743fe3c01c4f.webp",
+          "alt": "Sliced roast meat with sauce and vegetables at Pod Baranem.",
+          "credit": "Mjesus Iglesias Ruiz · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=17502962743681180990",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7xVWDUG07GMCJB6H_xxkx3O4Fe4ChnkytEg3WYHTu2iwQTebYAWFuQgPXUE0Vi-mjGSDb0rIx7JwVLi0xvRkJyEnfR4rG3NkzFC5w4yuTZHALgsv8wBMqTCUcNyjbpF7y0Qpw=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        },
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/a549e9c0a2d642a160c22c7715c982fa8f29664e159e6d52fecbeb2e7246e108.webp",
+          "alt": "Pod Baranem’s illuminated street entrance in Kraków.",
+          "credit": "Qihua M · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=17502962743681180990",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7vnfQC4QhOjtN-mZmeU44hGDLhNPHUtM7zkFRZB3ugtjNkggARbkZSBNPTRv1pkmBja-yu9As3uUX0HTlyEfQ-qnPny75sMj0olnSZtUgbG-sCqk7ramyMAJG3uEYaaEpmXtbT8Kj9W9A=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        },
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/123f5d2bb012a5cdf8a448c940fad7a615a6d67d175d788080b2ef14d78da489.webp",
+          "alt": "Candlelit tables, paintings and timber beams in Pod Baranem’s dining room.",
+          "credit": "Pod Baranem · official gallery",
+          "sourceUrl": "https://podbaranem.com/galeria/",
+          "originalSrc": "https://podbaranem.com/wp-content/uploads/2017/05/IMG_2724.jpg",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        }
+      ],
+      "reviews": []
+    },
+    {
+      "id": "eastbound-rola-pao-warsaw",
+      "name": "ROLA PAO – Indian Soul Kitchen & Bar | Restauracja Indyjska",
+      "category": "food",
+      "coordinates": [
+        21.0139067,
+        52.230559
+      ],
+      "locationAccuracy": "approximate",
+      "status": "saved",
+      "dayIds": [
+        "backpacking-europe-heading-east-warsaw-stay"
+      ],
+      "summary": "Indian restaurant on Aleje Jerozolimskie in Warsaw.",
+      "address": "Al. Jerozolimskie 42, 00-024 Warszawa, Poland",
+      "mapsUrl": "https://www.google.com/maps?cid=14843037888695485492",
+      "sources": [
+        {
+          "label": "The Best of Europe · shared Maps list",
+          "url": "https://maps.app.goo.gl/T9fLzATAEPPBb7k78"
+        },
+        {
+          "label": "Google Maps · saved location",
+          "url": "https://www.google.com/maps?cid=14843037888695485492"
+        }
+      ],
+      "images": [
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/2096ea83c21fdb9841409795debb54619a1500c169bb19b71819a4c92357a0ee.webp",
+          "alt": "Curry served in a blue bowl at ROLA PAO.",
+          "credit": "ROLA PAO – Indian Soul Kitchen & Bar | Restauracja Indyjska · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=14843037888695485492",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb46epWsaBxMLzxlw5qHYoRNeUyrmKBVUa3Vl4NFocLSZ0RXuH8Ug_AWOZEgsZdbtt6KAfjIxyUqlp4CNLhmWKUGObUn3NbnhB4TA43qIPKUSeWnD8-n5PmiSE1Vimf5MDty4Jbjb13dSnNw=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        },
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/2d72dc511c6e1aed32aed27acc0e3e8e29265c8d90798149d0cfe80d1a462854.webp",
+          "alt": "Tables and pendant lights beside ROLA PAO’s open kitchen.",
+          "credit": "ROLA PAO – Indian Soul Kitchen & Bar | Restauracja Indyjska · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=14843037888695485492",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6Jns5BPcyCRF7yJae8iy7_EwhgKntXP8yoOx0Jl7DOEYOHZAQfkODq-P7kHRxLcBuiLxBzbzC11GkDkvWEYNe_BWv6EYNaqRZUAlkpn4JPsbiqux7eseu9Q0LZnc2Bfo5bFvGU8q794_2I=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        },
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/92a58a03d010397e25b7f48c3c569f2018b5e4cafea14ce25cf6b92390c47138.webp",
+          "alt": "Long counter and seating area inside ROLA PAO.",
+          "credit": "Jordanas Rimselis · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=14843037888695485492",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6iS3LxzTmT0q-dTad1X7uMjiVjlAm6mRdfLrEkzDk2ltsZKxw105nDQ63Wv5hHmvq9XJm379mouEAlPkW-dmb6VOk7punPkVkUTBUlHLmOwNxx4D7vM1-q8SBSyuXQ5WV-ZpqJWpytN8Y=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        }
+      ],
+      "reviews": []
+    },
+    {
+      "id": "eastbound-wedel-szpitalna-warsaw",
+      "name": "Pijalnia Czekolady E.Wedel",
+      "category": "food",
+      "coordinates": [
+        21.0149273,
+        52.2333197
+      ],
+      "locationAccuracy": "approximate",
+      "status": "saved",
+      "dayIds": [
+        "backpacking-europe-heading-east-warsaw-stay"
+      ],
+      "summary": "E.Wedel café at Szpitalna 8 in Warsaw.",
+      "address": "Szpitalna 8, 00-031 Warszawa, Poland",
+      "mapsUrl": "https://www.google.com/maps?cid=15997804522317613952",
+      "sources": [
+        {
+          "label": "The Best of Europe · shared Maps list",
+          "url": "https://maps.app.goo.gl/T9fLzATAEPPBb7k78"
+        },
+        {
+          "label": "Google Maps · saved location",
+          "url": "https://www.google.com/maps?cid=15997804522317613952"
+        }
+      ],
+      "images": [
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/1f84b218d72902a00129c2e89035131bdf25a4c281da8de18c8f148ff476e0ee.webp",
+          "alt": "Dessert and a cup served at E.Wedel on Szpitalna.",
+          "credit": "Pijalnia Czekolady E.Wedel · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=15997804522317613952",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6kVEpUEBVRnaYGQTG57ZNzxsz-JoKLjJsyUhanDBsnpDkQX_aXJtWetqx35CoqAaHM207ZwaWAZBtH3iy-U_fvZ5VVf-D17HJjfAnBIuyU4-MO2nw5tV3DiXf8USUBx3GhPTpc9Q=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        },
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/dec4475ec5a3268bc93a2293a69071156620dcb60ce8a74fcdd21051f484b7dc.webp",
+          "alt": "Awning-covered terrace outside E.Wedel at Szpitalna.",
+          "credit": "Pijalnia Czekolady E.Wedel · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=15997804522317613952",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6Kz4Jbx9c0uzfcFrpqhz3Abe49NkdTcA_3quLOFwRVwL_x4R4C4gkiI6yNwQNKxlgtZzUbP1MLVaNjklUsK0U73URiUpj2gr6_1v5oKreV-azefn_2VQjXehMJkz9VcvlCfbCH=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        },
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/ad4dd12a00420d06625206a40b21deefc1d6c6dfa6a227dd4db6e1069d604ae3.webp",
+          "alt": "Chandeliers, high ceilings and chocolate counters at E.Wedel on Szpitalna.",
+          "credit": "Ling · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=15997804522317613952",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4GjUAdwR-H-hNO10w2_PTdFOgQW5a6G5MZS25qX1gX_z36y3u_mHc158OIA4vygsAd7VXAp6rTxtp03AkLZ9zqfjwCmLG2Z-alrBfgJWMq7--_Vs1MJofVEZQN0nZ4eIVcYq1sz_EgcC-e=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        }
+      ],
+      "reviews": []
+    },
+    {
+      "id": "eastbound-highline-warsaw",
+      "name": "Highline Warsaw",
+      "category": "sight",
+      "coordinates": [
+        21.00028,
+        52.2286861
+      ],
+      "locationAccuracy": "approximate",
+      "status": "saved",
+      "dayIds": [
+        "backpacking-europe-heading-east-warsaw-stay"
+      ],
+      "summary": "Observation deck at Chmielna 69 in Warsaw.",
+      "address": "Chmielna 69, 00-801 Warszawa, Poland",
+      "mapsUrl": "https://www.google.com/maps?cid=640812826607627569",
+      "sources": [
+        {
+          "label": "The Best of Europe · shared Maps list",
+          "url": "https://maps.app.goo.gl/T9fLzATAEPPBb7k78"
+        },
+        {
+          "label": "Google Maps · saved location",
+          "url": "https://www.google.com/maps?cid=640812826607627569"
+        }
+      ],
+      "images": [
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/3023008d7abf68262a0aa97c9126666c071eccafac7f0d7892024d7c63978ac9.webp",
+          "alt": "Highline Warsaw’s rooftop terrace and mast above the city.",
+          "credit": "Highline Warsaw · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=640812826607627569",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5O7DRS_b-Ldl0Qbuu3-B6vBT6Bxxnlit2J5emVUqhNH7SIBg2BOn_3u99AJCrbVgEZQNL4HUANWBywjEgRUqKcZCo-PTJXUyUE4UhbOYLD2EYIawzWpOFqNUeOyM3Zg7t4ymUMU_buMOuP=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        },
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/2cd5db80885fee7532c74bc79751dc797901c5457b498cc29a8e6034a458a446.webp",
+          "alt": "Warsaw skyline at night viewed from Highline Warsaw.",
+          "credit": "Edge of Bricks · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=640812826607627569",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4ODQTQCE1XuZg0NQ65gCf5_7tKxMYXcS5l0p6gaitAwAb46G8zmZ277he2LldNSo_6N4P8DtfMnaFz08ied6EupuqNU6hLgAs2MLTkdCmN17e4HCUARZQuzyNqOtx77L7ZGHr3KGTVnfQH=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        },
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/64828ec75f931eba3d7e795c7a89f19538556eeebc230760afda14a62919584c.webp",
+          "alt": "Daytime view of the Palace of Culture and Science from Highline Warsaw.",
+          "credit": "Marcin Nowiński · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=640812826607627569",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5fAaX6BIowIvkuhonqVlhb5-LVJGlBKBYTQPVcxsOiSTq4W85ypGTiWCNk-iTRtMUofLLwLSqCfO9D-Fy7nEQsD3rPfZaT0CGzSY-m0PHeZdsDHZoyfhRBbRU9zxzvxublXsbL7n7cDcwI=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        }
+      ],
+      "reviews": []
+    },
+    {
+      "id": "eastbound-flagship-bratislava",
+      "name": "Bratislava Flagship Restaurant",
+      "category": "food",
+      "coordinates": [
+        17.1102477,
+        48.146106
+      ],
+      "locationAccuracy": "approximate",
+      "status": "saved",
+      "dayIds": [
+        "backpacking-europe-heading-east-bratislava-stay"
+      ],
+      "summary": "Restaurant on Námestie SNP in Bratislava.",
+      "address": "Námestie SNP 8, 811 02 Bratislava, Slovakia",
+      "mapsUrl": "https://www.google.com/maps?cid=70246520051582656",
+      "sources": [
+        {
+          "label": "The Best of Europe · shared Maps list",
+          "url": "https://maps.app.goo.gl/T9fLzATAEPPBb7k78"
+        },
+        {
+          "label": "Google Maps · saved location",
+          "url": "https://www.google.com/maps?cid=70246520051582656"
+        }
+      ],
+      "images": [
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/da5c76f45b5cb91d695a6c8c800ecf657e8b4eda0b1b56f19d98d9271fc55fa8.webp",
+          "alt": "Golden potato pancake served at Bratislava Flagship Restaurant.",
+          "credit": "Bratislava Flagship Restaurant · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=70246520051582656",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb55W3c1ddMFzI4NdIYqaPwo5DVl_Az8kvBYhVscyqWmYty0tPNstxhr5IpUolMuGCDCbweaeX1SbjqkEDlMjVk4fF7rwgeTlS84Rr5_GJBW0zKiU8Hf-6qINGl4nDyIURsoMB3c06ONH4e6=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        },
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/3080a54094898833bd41f0f1dca0a9cab2894d1050bfc1e6c1c35c2e154732d9.webp",
+          "alt": "Balcony overlooking the large hall at Bratislava Flagship Restaurant.",
+          "credit": "Atanas Atanasov · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=70246520051582656",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5IMW5AHBMFXtwmq04WABpKEi0zw7dx7BZgtxK-xsYugBUqQmJDqiLtiyCAabxXLiDpYG8TmOpivXumVx8UHJ4SXkU8B3DUgk-GQX3zogTJLZmJYs0K_kZjaGKDCTc2Rv3YB00GQ-K1QnO4=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        },
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/0a55c37c2b22449374b7f69a808e9b45991500d1364b9f2e7ee6367c7908f03e.webp",
+          "alt": "Bar, wooden galleries and a large display at Bratislava Flagship Restaurant.",
+          "credit": "Adriana Cutrufo · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=70246520051582656",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5bP1l-Lt4tV6ieXfNMjxr0n1UieyS-6dXS2VTF1VmyylcjEVRcwlfWheXz8oB0os6wWv3hO94USjtNjvYfH3Yak1p-9102wVwxoMjb-ePHZqu8COyPsTp1oBmGK5xqTINVODohMP4JUPZ_=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        }
+      ],
+      "reviews": []
+    },
+    {
+      "id": "eastbound-zapiecek-piwna-warsaw",
+      "name": "Restauracja Zapiecek",
+      "category": "food",
+      "coordinates": [
+        21.0118129,
+        52.2490394
+      ],
+      "locationAccuracy": "approximate",
+      "status": "saved",
+      "dayIds": [
+        "backpacking-europe-heading-east-warsaw-stay"
+      ],
+      "summary": "Restaurant at Piwna 34/36 in Warsaw.",
+      "address": "Piwna 34/36, 00-256 Warszawa, Poland",
+      "mapsUrl": "https://www.google.com/maps?cid=1479067420830852378",
+      "sources": [
+        {
+          "label": "The Best of Europe · shared Maps list",
+          "url": "https://maps.app.goo.gl/T9fLzATAEPPBb7k78"
+        },
+        {
+          "label": "Google Maps · saved location",
+          "url": "https://www.google.com/maps?cid=1479067420830852378"
+        }
+      ],
+      "images": [
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/36e769abb2fddfbbcb98243ed7e061cb6fc0e2e447cbe74fa5c90aed7e9289bf.webp",
+          "alt": "Fried pierogi served in a pan at Zapiecek on Piwna.",
+          "credit": "Vagelis Papavasiliou · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=1479067420830852378",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5sEum-nLNRgsC9wbek9BBNF21dtnJXhiT2LjOXY91HieIOaXYNh3miqvnvbf-ZzWdgz7PK9Y4l7ChiRGdg20eJMkIzqEBeunUlUxXA4uHpN4x5uVa5BETbLE297aad3ddBiiIWIEEdv6-Z=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        },
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/b1c2a59958199d6abd8f3ed6c462835f320e4137024f50de68f5569cadc5a289.webp",
+          "alt": "Laid table and lamps inside Zapiecek’s Piwna restaurant.",
+          "credit": "Restauracja Zapiecek · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=1479067420830852378",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb51cO1Jpv6tiaHi36vkYZpn2LFheX1a_vGOXIjOAeUnL7j1YaQ07ixmepb7Yf7wIqaEZq0nbXWszPdoZbTsRE-4R1tU75gZQ9PbZ28rcRUDfAvXaeROOLE7IOBoS2BzH-U0OHEy=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        },
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/a9dfad80812564a67ab645f0a5631c0b199a188b6fb6cbdac2aa0d2f3ab5c0f5.webp",
+          "alt": "Street façade of Zapiecek’s Piwna branch.",
+          "credit": "Eugene Belozersky · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=1479067420830852378",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb72V0rUc8nZL6JCqiq-HlRzNnnDCuregHXzCQG6xA_XklMaHspWtPmLR1JEDARruwdhCoWWMmpo1avzjhjvzEZxCuDImxblAMX98dA4d3jUkIYcIobnXwDvlgwRQHLBFK5sAn654Xr_7Xma=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        }
+      ],
+      "reviews": []
+    },
+    {
+      "id": "eastbound-los-mexikas-vienna",
+      "name": "Taqueria Los Mexikas",
+      "category": "food",
+      "coordinates": [
+        16.3528384,
+        48.2076514
+      ],
+      "locationAccuracy": "approximate",
+      "status": "saved",
+      "dayIds": [
+        "backpacking-europe-heading-east-vienna-stay"
+      ],
+      "summary": "Mexican restaurant on Lange Gasse in Vienna.",
+      "address": "Lange G. 12, 1080 Wien, Austria",
+      "mapsUrl": "https://www.google.com/maps?cid=10968836811900783609",
+      "sources": [
+        {
+          "label": "The Best of Europe · shared Maps list",
+          "url": "https://maps.app.goo.gl/T9fLzATAEPPBb7k78"
+        },
+        {
+          "label": "Google Maps · saved location",
+          "url": "https://www.google.com/maps?cid=10968836811900783609"
+        }
+      ],
+      "images": [
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/95a9be3cc86cd62467ceca244672119e0467db19afae44cadb73da7ec9aa14fa.webp",
+          "alt": "Plate of tacos with lime at Taqueria Los Mexikas.",
+          "credit": "David García · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=10968836811900783609",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7s3XFDYOgCAN-dMWp8C93DGpCFjBwVdM1tTc1Aq_1ASk4nNbL5aiil_bdBnVR_DwV5N1R4lDWOyHSXwIrlvbLVSrjiCg2fwRvEbS1zz5GOVHR3BBMZ_4ciLle4k2kUnKxERXIT5SQAd4t6=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        },
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/cc2a066b33566770bdce55f127780e2886284f61835626c8ca98e486ee133b57.webp",
+          "alt": "Los Mexikas window and street façade on Lange Gasse.",
+          "credit": "Alfonso Alvarez · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=10968836811900783609",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb40WNfsP6uiSoj5RtpK3QJg5bYfhb-ImphiSsUwwnF-Jp9OY_5vst2f41KwwsB3AbHfHlNOK5MEeZ2ykOSzsBemAxFMMar91lYFtoH7HUJQYK4V2z-2064LujPn_ymNSFmD7G510qA_4k11=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        },
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/fa051a50850601ca617b67be38e157f8a918562366ee65d6f009fa98f8c71e88.webp",
+          "alt": "Brightly decorated dining room inside Taqueria Los Mexikas.",
+          "credit": "Tom Achterkamp · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=10968836811900783609",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb57qAHMwM5s8YQmhDpK0PQX7ykebGFzCkieTUuFhmHpp4FCA06d8VcGC8C_5AGg-iCcDk597CeBw41sgjqUDQfeyRHOU9-MWLPUTRZ8JB9WwynwAtVTdEWOFwMTrTJFGHUfWhjSSmkxNpnO=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        }
+      ],
+      "reviews": []
+    },
+    {
+      "id": "eastbound-schokov-siebensterngasse-vienna",
+      "name": "Schokov",
+      "category": "food",
+      "coordinates": [
+        16.3541337,
+        48.2024451
+      ],
+      "locationAccuracy": "approximate",
+      "status": "saved",
+      "dayIds": [
+        "backpacking-europe-heading-east-vienna-stay"
+      ],
+      "summary": "Chocolate shop on Siebensterngasse in Vienna.",
+      "address": "Siebensterngasse 20, 1070 Wien, Austria",
+      "mapsUrl": "https://www.google.com/maps?cid=1721930483308031151",
+      "sources": [
+        {
+          "label": "The Best of Europe · shared Maps list",
+          "url": "https://maps.app.goo.gl/T9fLzATAEPPBb7k78"
+        },
+        {
+          "label": "Google Maps · saved location",
+          "url": "https://www.google.com/maps?cid=1721930483308031151"
+        }
+      ],
+      "images": [
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/cfba3e497c857352ece38d0201122f92d806e4ca4337df95a94aae59fd0cc3ca.webp",
+          "alt": "Chocolates displayed in Schokov’s counter.",
+          "credit": "Tom Kov · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=1721930483308031151",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb556oO-HzcQOL_Wo-p9DIrWdPJI_ujfbE7j1pW6gmm54OwdBA0OuNt2CRxyiqcbxMzOz4DQcA4ldepthAVLMpnElB7-rXoPUjFFCOyqRJD2jVUrboZ055dokwqf9XN8fXTz-g65=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        },
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/987d3c443cea7d643c3aa7f5596b02771f0a6c5fe753586ee6099e0b0776b7d5.webp",
+          "alt": "Schokov’s shopfront and pavement bench on Siebensterngasse.",
+          "credit": "PH Ong · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=1721930483308031151",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7mFCmqGvJJpicm3-EWYqoGFimLPQ9GKzqK50vX3qxaEH_GGuguSPclRwJvLbctedPrC3urRU4LJ-0PK3G1cJibmSW59eVRocEdMOBhHi9FYKtYhUBGqRk_7y7TvXgcaoZc0JWzpXfXtRuW=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        },
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/2d8b6f09f4371b10255e3088f3e18e20739ccbf225f03b947cd7f1e086811f70.webp",
+          "alt": "Shelves of chocolate bars inside Schokov.",
+          "credit": "Alfredo “Il Fiorentino” Bianco · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=1721930483308031151",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb53YQLfoUp0kW96y-4ARiGcZDreNHIdkyrjy4NCcb_m1FzgRvvH_MnAiPF7FwnPs75BJGHhfQfotN_6sIK4X_RPaEPI3b-lVnXxDJDlBIr8Xh3utaADhBpUuXSRWs_MedF5glK8=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        }
+      ],
+      "reviews": []
+    },
+    {
+      "id": "eastbound-akrap-vienna",
+      "name": "Akrap Espressobar",
+      "category": "food",
+      "coordinates": [
+        16.3600977,
+        48.2005217
+      ],
+      "locationAccuracy": "approximate",
+      "status": "saved",
+      "dayIds": [
+        "backpacking-europe-heading-east-vienna-stay"
+      ],
+      "summary": "Coffee roastery and espresso bar on Königsklostergasse in Vienna.",
+      "address": "Königsklostergasse 7, 1060 Wien, Austria",
+      "mapsUrl": "https://www.google.com/maps?cid=4945489612557123451",
+      "sources": [
+        {
+          "label": "The Best of Europe · shared Maps list",
+          "url": "https://maps.app.goo.gl/T9fLzATAEPPBb7k78"
+        },
+        {
+          "label": "Google Maps · saved location",
+          "url": "https://www.google.com/maps?cid=4945489612557123451"
+        }
+      ],
+      "images": [
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/d411eaee2ef4e32f56f892cb4af6f64ce8827386be6e773d8c594926a1cf2e0f.webp",
+          "alt": "Coffee and a small drink on a tray at Akrap Espressobar.",
+          "credit": "lf zhan · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=4945489612557123451",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4xee0Vm6MDRypuVcToRQ4DPe7YcgcM2nDeEFU8B9Nb0bFmyc9nhWbjajsFPfpUqLATrwvRSIBfi3ry6eyQ3p8g3gJIS4L1VOcnOZYXGQX-1HpJReTHCPij5v4oKyQiMKUaHINwpw=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        },
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/e1f0d7263b08ea66c231b0737bb88d4b4d261998dffa18406c8046364b5e1316.webp",
+          "alt": "Plant-filled seating area inside Akrap Espressobar.",
+          "credit": "Akrap Finest Coffee | Kaffeerösterei & Speciality Cafe · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=4945489612557123451",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4knv4xtUSSLtWtggstrxRKIl7BGrpP5OUf4FIi9q69holTf1Gm06ljFiZPBcYgU47Ptfdd7vaaaeYAv_WuD_7Ys_YdA6cj5zps8ct5WWOxoMPaMhsZHmyTziBRF7DfWw3Tv7tV=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        },
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/33df1aca53ee423c601945b9eaa743a01fc5198e23e57142e79c95ff82134147.webp",
+          "alt": "Akrap Espressobar’s corner entrance and outdoor tables.",
+          "credit": "Akrap Finest Coffee | Kaffeerösterei & Speciality Cafe · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=4945489612557123451",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7PZUwoZ2oMF7vQ5k_MSXicuuKo1qZwtpDARod7LqI1_Jo7YX-e8Oz4BOHCg4RFOFukUIBOk_r0Z5kwAlX1UkoXA26tXAYeKwHywGrHN18sfTPIYOtjdVjlON8pLHQBoGb702USsQ=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        }
+      ],
+      "reviews": []
+    },
+    {
+      "id": "eastbound-egg-smash-house-brasov",
+      "name": "Egg & Smash House",
+      "category": "food",
+      "coordinates": [
+        25.5904464,
+        45.6439104
+      ],
+      "locationAccuracy": "approximate",
+      "status": "saved",
+      "dayIds": [
+        "backpacking-europe-heading-east-brasov-stay"
+      ],
+      "summary": "Burger restaurant on Strada Michael Weiss in Brașov.",
+      "address": "Strada Michael Weiss 9, 500031 Brașov, Romania",
+      "mapsUrl": "https://www.google.com/maps?cid=13423369936478989473",
+      "sources": [
+        {
+          "label": "The Best of Europe · shared Maps list",
+          "url": "https://maps.app.goo.gl/T9fLzATAEPPBb7k78"
+        },
+        {
+          "label": "Google Maps · saved location",
+          "url": "https://www.google.com/maps?cid=13423369936478989473"
+        }
+      ],
+      "images": [
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/8eddce9bd7d051f4e94d4787391c82f4f8fdd6c0119cae35c802771159fc0cb8.webp",
+          "alt": "Breakfast plate with eggs, bacon, toast and vegetables at Egg & Smash House.",
+          "credit": "Bianca Toader · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=13423369936478989473",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7oFMhVv8xuC9tUKDtS8Eq8UKtL5LTsNXZEwZdMsBuFJi-IAfPjlYkXR2cEn4Pz_geKC-1ZLOicDSMpbPqI9csqIa9hP6qecbUBGsN-O_osbEIpPtWrCwab2jt0_rIYAD2KYpWewUZcmuR_=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        },
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/9bf8fb1d2aa18efbd81a9f399ef7a14425e443769cdbc1c5f036afc1effeba4c.webp",
+          "alt": "Egg & Smash House’s illuminated entrance and outdoor chairs.",
+          "credit": "Z · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=13423369936478989473",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5EAdXMoOh6ijXuAsVfIj6pzGO6ivzdO_8QXGTQZ0O1NkhkkqQ70RJ4RvgDJIMG2Z7kozOe3dyRFnfK2f1k7bnhozHK_t9WgxJAzxIsqVhgPM-xNXOirsBao1BWANeFP5wHNUJrII4VBpJR=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        },
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/522f12337b36fb4bf2368a7786246a09420c3dac4e928dcae99a76d725917a7b.webp",
+          "alt": "Tables, arched mirrors and hanging lights inside Egg & Smash House.",
+          "credit": "Anna Leszka · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=13423369936478989473",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb62KLAssmljFO4qWatD36duGrRUIhAcQeayoj67xq2LAYsn07cVWn0uDWvjIrnrN25jyaQtWNs0suG9UrUpuVIRBSWyMj5x5mp8Psape27lDoDAG-t530BeBtva__mddg_IkTQ34zS-gZ-s=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        }
+      ],
+      "reviews": []
+    },
+    {
+      "id": "eastbound-prato-brasov",
+      "name": "Prato Restaurant",
+      "category": "food",
+      "coordinates": [
+        25.5906669,
+        45.6437929
+      ],
+      "locationAccuracy": "approximate",
+      "status": "saved",
+      "dayIds": [
+        "backpacking-europe-heading-east-brasov-stay"
+      ],
+      "summary": "Italian restaurant on Strada Michael Weiss in Brașov.",
+      "address": "Strada Michael Weiss 11, 500031 Brașov, Romania",
+      "mapsUrl": "https://www.google.com/maps?cid=392656649167750960",
+      "sources": [
+        {
+          "label": "The Best of Europe · shared Maps list",
+          "url": "https://maps.app.goo.gl/T9fLzATAEPPBb7k78"
+        },
+        {
+          "label": "Google Maps · saved location",
+          "url": "https://www.google.com/maps?cid=392656649167750960"
+        }
+      ],
+      "images": [
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/4ba89639703b263ec60231aea6e2434942fc76ef49c893e3a3ce69117e37261a.webp",
+          "alt": "Plated starter and drinks at Prato Restaurant.",
+          "credit": "Prato Restaurant · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=392656649167750960",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4wJKZxLbmG68hunO4hkDI6YeL4kcpk-Zch8eojs3vPatfIdCoIHMxtSvXUa9oAt6e61_7v7PH3emPztkYTJYmixP-rS6L42W7SlMcSoLO6BFdRYn9HEU2-UPx7DLC8Q3GCGV8=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        },
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/850413fad370c29c22fcbf366ea755e03a72671f47311fd3909d235294dbf97d.webp",
+          "alt": "Dining tables and bar stools inside Prato Restaurant.",
+          "credit": "Prato Restaurant · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=392656649167750960",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5Ja9seBytNY8eV0M6j8KU3c-9yrW_7RaT7Vnkm0uAxLTgd4H21g-ScY05tTugmG8SCvS_OscfpiFU1vXHgBWjHdizFjGHDn6xEVIQ3qxNzOlPdK5qlXgnmqejLGalD7fENDDH_oA=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        },
+        {
+          "src": "https://travels-private-photos.travels-journey-atlas.workers.dev/place-images/assets/v1/6262966936a89946e4a3434b2539ee39bfb35dcfbc8b20da8d160a4491839b06.webp",
+          "alt": "Stone-fronted bar and pendant lights at Prato Restaurant.",
+          "credit": "לורן גלי · Google Maps",
+          "sourceUrl": "https://www.google.com/maps?cid=392656649167750960",
+          "originalSrc": "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6bxl0q999CBZa6p0BfHf3MX6cFxDVz8Q51oMhpuyi-QEJ_DSSwAy_UKb6UUM0Hmr3GGN_CiX-UUTQ9IF-Ioq76f092rT46g-0YdS8xdov_WrPVsxKQjqnql1bwRJlvvrJE2TUEQXQPff39=s1600",
+          "permission": "cached",
+          "cachedAt": "2027-01-01T16:22:28.713Z"
+        }
+      ],
       "reviews": []
     }
   ],

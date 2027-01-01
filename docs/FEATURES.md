@@ -262,6 +262,12 @@ are in WIP. The photo workflow now explicitly routes mixed batches through both
 importers rather than omitting clips at the still-only boundary.
 
 Heading East’s [23 October list extension](HEADING_EAST.md#saved-places-extension--23-october-2026) adds two Salzburg and five Venice/Mestre venues through the existing Places contract.
+The [1 January 2027 refresh](HEADING_EAST.md#clip-chronology-and-places-refresh--1-january-2027)
+matches 19 further entries to existing stays (46 Places) and fills new/older
+galleries through the same verified image pipeline (134 pictures; prior 56
+selections preserved). Dated closure facts stay separate from saved/visited
+status; no new shared Places behavior is introduced.
+
 
 Heading East’s [20 October route adjustment](HEADING_EAST.md#route-adjustment--20-october-2026)
 uses the existing city/TBD and multimodal contracts, with Bratislava after Poland

@@ -7,34 +7,40 @@ by timestamp as well”, plus refresh the saved Places list and photographs usin
 the established README/commit workflow. Work is isolated on
 `codex/heading-east-order-places-20270101` at
 `/private/tmp/travels-heading-east-order-places-20270101`, base `50dde5e`;
-the primary checkout's unrelated pending UI work is preserved.
+the primary checkout's separate UI work was preserved and its released commits
+were integrated.
 
-Reproduced: all ten last-batch clips lack `takenAt`; their camera times were
-only saved as display titles. Existing dated clips interleave correctly. Recover
-the ten fields from hash-matched original camera metadata, preserve all still
-orders/edits and existing media IDs/assets, then test the actual mixed albums.
-Title/filename inference remains forbidden. Extend the native import path and
-regression checks so explicit reviewed capture times survive import.
+**Chronology delivered** as `b1df453` through successful
+[Pages run 53162486376](https://github.com/gravelcycles/travels/actions/runs/53162486376),
+after integrating main through `f02a3b7`. Recovered ten camera times from
+hash-matched originals; native import/API now preserve explicit validated
+`takenAt`, and review plans report undated clips. All 79 targeted and 984
+full-suite tests plus the build passed. Fresh public desktop/390 × 844 phone
+checks confirm Kraków positions 4/6/7/10/11/13, video → next still navigation,
+Zakopane 5/6 and Sighișoara 1/5, with no console errors. Private delivery remains
+protected. Current contract/proof: [trip intake](docs/HEADING_EAST.md#clip-chronology-and-places-refresh--1-january-2027).
 
-Reopened the same Best of Europe list: **76 entries**, up from the last 49-entry
-snapshot. Exact-branch Maps review found **19 new matches** in existing city
-stays (46 places total), and eight new entries outside the current itinerary.
-The earlier 22 detours remain excluded. New intake must preserve the existing
-56 hosted pictures and owner selections (including Café August outdoors only),
-fill the seven existing empty galleries and source reviewed photos for new
-places through the verified Cloudflare venue-image publisher. Preserve saved
-status, traveler notes/ratings and explicit trip-photo links; no inferred visits.
-Maps also reports operating-status changes; record verified dated facts without
-turning saved/visited status into an opening-status flag. The timestamp recovery,
-native import/API preservation and publisher review-plan fields are implemented;
-all 79 targeted native/shared tests and all 984 full-suite tests pass; the
-production build passes. Local desktop filmstrip shows the six Kraków clips at
-positions 4/6/7/10/11/13; the 390 × 844 phone grid puts Zakopane at 5/6 and
-Sighișoara at 1/5, with no console errors. Anonymous playback remains locked, as
-expected. Latest remote main is integrated through `f56e999`. Chronology is ready
-for Pages publication/public verification while Places image intake continues.
-Then validate/verify the complete
-Places patch and public desktop/phone experience before its publication.
+**Places refresh active.** Reviewed all 76 list entries; 19 new city matches
+now make 46 Places, with 30 out-of-itinerary entries excluded. Selected and
+fully reviewed 78 pictures for those additions and the seven older empty
+galleries (134 total); existing 56 selections remain identical. Derivatives
+are 20,969,992 bytes; all 78 are uploaded and checksum/MIME verified through
+the approved Cloudflare publisher. Source comparison confirms all other
+journey data and the 56 previous image records are unchanged. The production
+build and all 984 tests pass. All 134 hosted images decode anonymously with
+matching immutable SHA-256/MIME, and native still/video requests remain
+401/no-store without access. Desktop and actual 390 × 844 phone checks confirm
+the 46-place list, Cluj’s two-place filter, Acadeea’s three-image gallery and
+Mister Pizza’s newly filled gallery through image 3, with source credits and
+no console errors.
+Originals, exact-source proof, reviewed manifest and reports are under ignored
+`build/heading-east-order-places/` in the isolated worktree. Same-CID Bassotto
+name and three dated closure notices are reviewed; no visits/reviews/photo
+associations or itinerary changes are inferred.
+
+Next: integrate latest main, publish Pages and verify fresh public data,
+cards/details/galleries and the timestamp correction. The Places patch is
+ready for publication; it is not deployed yet.
 
 ## 120 Hz iOS Safari motion, full Liquid Glass and split-flap arrival ticker — 1 January 2027
 

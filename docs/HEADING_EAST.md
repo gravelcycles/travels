@@ -18,15 +18,76 @@ are preserved. Native import/API now retain explicit validated `takenAt`, and
 publisher review plans list undated IDs. Targeted reference/demo/fresh-draft
 and actual Heading East regressions pass (79 targeted / 984 full-suite tests),
 as does the production build. Local desktop filmstrip and 390 × 844 phone grid
-confirm the actual mixed positions above without console errors. Public release
-verification is pending; anonymous native-media playback remains protected.
+confirm the actual mixed positions above without console errors. Published as
+`b1df453` through successful [Pages run 53162486376](https://github.com/gravelcycles/travels/actions/runs/53162486376).
+Fresh public desktop/phone checks confirm the same six Kraków positions,
+video → next still navigation, Zakopane 5/6 and Sighișoara 1/5, without console
+errors. Anonymous native-media playback remains protected.
 
-The saved list now contains 76 entries. Exact-branch review found 19 new city
-matches (46 planned total), while eight new out-of-itinerary entries and the
-22 earlier detours remain excluded. Places/photo intake is still in progress;
-existing reviewed image selections, saved status and traveler-authored fields
-remain authoritative. [WIP](../WIP.md#heading-east-clip-chronology-and-places-refresh--1-january-2027)
-tracks the precise remaining work.
+Reopened [the same saved list](https://maps.app.goo.gl/T9fLzATAEPPBb7k78) and
+reviewed all **76 entries**, up from 49 in October. Exact branch pins, addresses
+and Maps CIDs identify **19 additions** within the existing nine city stays
+below, for **46 Places** total. Locations remain approximate venue pins, not
+surveyed entrances. Every addition is saved, with factual venue copy and explicit
+city assignment; no list-author reminders, Google ratings/reviews, traveler
+memories, inferred visits or trip-photo links were imported. Good Bye Lenin is
+a saved hostel idea, not an assertion of accommodation; Highline Warsaw is a
+sight. Neither changes the itinerary.
+
+| Assigned city | New saved places |
+| --- | --- |
+| Vienna | Taqueria Los Mexikas; Schokov (Siebensterngasse); Akrap Espressobar |
+| Warsaw | ROLA PAO; Pijalnia Czekolady E.Wedel (Szpitalna); Highline Warsaw; Zapiecek (Piwna) |
+| Kraków | WOLNA; Pod Baranem |
+| Zakopane | Good Bye Lenin |
+| Bratislava | Kakaotéria KakawCo+; Bratislava Flagship Restaurant |
+| Budapest | Rengeteg RomKafé |
+| Oradea | Ristretto Caffé (Piața Unirii) |
+| Cluj-Napoca | Acadeea Napoca; Zama |
+| Brașov | Astrology Coffee; Egg & Smash House; Prato Restaurant |
+
+Eight new list entries remain outside the trip: Gasthaus Lendplatzl (Graz),
+Panificio Delizie Senza Glutine (Palermo), Pizzaioli Veraci Toledo (Naples), and
+Pandalì, Spazio Sette Libreria, Neve di Latte, Gelateria La Romana and Eggs Roma
+(Rome). Together with the 22 earlier detours, **30 entries remain excluded**.
+The 24 stays, routes and 2 December endpoint are unchanged.
+
+Same-CID detail review updates Bassotto’s display name to **Bistrot Bassotto**,
+still at Pštrossova 1926/4 in Prague. Maps reports El Fradeo Quebrado permanently
+closed, Arcicchetti Bakaro temporarily closed and Yomy’s temporarily closed,
+checked **1 January 2027**. Their summaries retain these dated facts; saved
+status, historical membership and existing imagery remain. These checks do not
+establish their operating status during the trip.
+
+The image refresh selects **78 new pictures across 26 venues**: three for each
+new Place and each of the seven older empty galleries, for **134 total**. The
+prior **56 image records and selections remain identical**, including Café
+August outdoors only and the last verified Barbès/Abi’s choices. Sets use food
+or drinks plus atmosphere and outdoor views where available, including bakery
+counters; hostel/deck sets show their own setting. Pod Baranem and Mister Pizza
+Mestre each use an additional official-gallery dining-room photograph where the
+public Maps selection lacked a second atmosphere still. All complete downloaded
+compositions and displayed contributor/publisher credits were reviewed.
+
+Followed the November durable-image workflow: ordinary public requests,
+metadata-stripped WebP, proportional resize ≤1600 px without upscaling, isolated
+public venue keys in the existing private R2 bucket, and checksum/MIME readback.
+The 78 derivatives total **20,969,992 bytes**. Copies are `cached` references,
+with original URL/date/source and no reuse-license assertion. Originals,
+review manifest and verification reports stay under ignored
+`build/heading-east-order-places/` in the isolated worktree. The
+[attribution record](../dist/assets/places/ATTRIBUTION.md#heading-east--1-january-2027-list-refresh)
+owns per-gallery credits; journey image records own exact source/hosted URLs.
+
+All 78 uploads passed SHA-256/MIME readback. A source comparison preserves all
+other journey data and every existing hosted image record. All 984 tests and
+the production build pass; all 134 hosted images decode anonymously and match
+their immutable SHA-256/MIME. Native still/video requests remain 401/no-store
+without access. Local desktop and actual 390 × 844 phone checks cover the
+46-place list, Cluj’s two-place stop filter, new bakery gallery and the filled
+Mister Pizza gallery through image 3, including contributor/source links and
+no console errors. Final Pages/public verification is tracked in
+[WIP](../WIP.md#heading-east-clip-chronology-and-places-refresh--1-january-2027).
 
 ## Final photo batch — 31 December 2026
 

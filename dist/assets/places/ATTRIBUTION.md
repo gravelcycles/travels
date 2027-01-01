@@ -163,3 +163,60 @@ traveler photos.
 | Zurheide Feine Kost - EDEKA Frischecenter · 1 | Italian food displays inside Zurheide Feine Kost in the Crown, Berliner Allee. | [Zurheide Feine Kost · venue website](https://www.zurheide-feine-kost.de/zurheide-center-im-crown-duesseldorf/) |
 | Zurheide Feine Kost - EDEKA Frischecenter · 2 | The pastry and cake counter at Zurheide Feine Kost in the Crown, Berliner Allee. | [Zurheide Feine Kost · venue website](https://www.zurheide-feine-kost.de/blog-news/patisserie-duesseldorf-berliner-allee/) |
 | Zurheide Feine Kost - EDEKA Frischecenter · 3 | Bottles and display shelves in Zurheide Feine Kost’s wine department, Berliner Allee. | [Zurheide Feine Kost · venue website](https://www.zurheide-feine-kost.de/zurheide-center-im-crown-duesseldorf/) |
+
+
+## Heading East — 1 January 2027 list refresh
+
+The owner requested a fresh pass of the same Best of Europe list, including
+photographs. The 56 hosted photographs selected previously are unchanged. The
+following 26 galleries add three reviewed images each (78 new; 134 total): the
+19 newly matched venues and the seven older empty galleries. Credit order below
+is gallery order. Exact original URLs, hosted checksums, factual alt text and
+cache timestamps are retained in each journey image record.
+
+These are public venue illustrations, not traveler photographs or evidence of
+a visit. Copies use `permission: "cached"`; no reuse license or photographer
+identity is inferred from a publisher credit. Ordinary public source requests
+were used, with no referrer spoofing, credentials or access-control workaround.
+All complete compositions were inspected before derivative preparation.
+
+| Venue | Image 1 / Image 2 / Image 3 credits | Source |
+| --- | --- | --- |
+| Astrology Coffee | Astrology Coffee · Google Maps / Gabriella Brandiu · Google Maps / Astrology Coffee · Google Maps | [Maps listing](https://www.google.com/maps?cid=13400406188188680199) |
+| Acadeea Napoca | Acadeea Napoca · Google Maps / L B · Google Maps / Oana M · Google Maps | [Maps listing](https://www.google.com/maps?cid=3556480273414169266) |
+| Zama | Stefan M · Google Maps / Zama · Google Maps / erzsébet pozsár · Google Maps | [Maps listing](https://www.google.com/maps?cid=4514783835542918659) |
+| Ristretto Caffé | Radu Neaca · Google Maps / Ristretto Caffé · Google Maps / Erik Wittner · Google Maps | [Maps listing](https://www.google.com/maps?cid=17115799335321613745) |
+| Kakaotéria KakawCo+ | Kakaotéria KakawCo+ · Google Maps / Kakaotéria KakawCo+ · Google Maps / L B · Google Maps | [Maps listing](https://www.google.com/maps?cid=1946103435345008683) |
+| Rengeteg RomKafé - avagy Míves 3.0 | Reni Ren · Google Maps / vofie · Google Maps / Klaudia Brunner · Google Maps | [Maps listing](https://www.google.com/maps?cid=10132541123208971623) |
+| Good Bye Lenin | Dariya Lebedeva · Google Maps / Tripadvisor · Google Maps / dzdzownicolo · Google Maps | [Maps listing](https://www.google.com/maps?cid=5044405274029124824) |
+| WOLNA - piekarnia bezglutenowa Kraków | Kuba · Google Maps / Kamila Kwapień · Google Maps / Aga · Google Maps | [Maps listing](https://www.google.com/maps?cid=2187515805263421922) |
+| Pod Baranem | Mjesus Iglesias Ruiz · Google Maps / Qihua M · Google Maps / Pod Baranem · official gallery | [Maps listing](https://www.google.com/maps?cid=17502962743681180990) |
+| ROLA PAO – Indian Soul Kitchen & Bar \| Restauracja Indyjska | ROLA PAO – Indian Soul Kitchen & Bar \| Restauracja Indyjska · Google Maps / ROLA PAO – Indian Soul Kitchen & Bar \| Restauracja Indyjska · Google Maps / Jordanas Rimselis · Google Maps | [Maps listing](https://www.google.com/maps?cid=14843037888695485492) |
+| Pijalnia Czekolady E.Wedel | Pijalnia Czekolady E.Wedel · Google Maps / Pijalnia Czekolady E.Wedel · Google Maps / Ling · Google Maps | [Maps listing](https://www.google.com/maps?cid=15997804522317613952) |
+| Highline Warsaw | Highline Warsaw · Google Maps / Edge of Bricks · Google Maps / Marcin Nowiński · Google Maps | [Maps listing](https://www.google.com/maps?cid=640812826607627569) |
+| Bratislava Flagship Restaurant | Bratislava Flagship Restaurant · Google Maps / Atanas Atanasov · Google Maps / Adriana Cutrufo · Google Maps | [Maps listing](https://www.google.com/maps?cid=70246520051582656) |
+| Restauracja Zapiecek | Vagelis Papavasiliou · Google Maps / Restauracja Zapiecek · Google Maps / Eugene Belozersky · Google Maps | [Maps listing](https://www.google.com/maps?cid=1479067420830852378) |
+| Taqueria Los Mexikas | David García · Google Maps / Alfonso Alvarez · Google Maps / Tom Achterkamp · Google Maps | [Maps listing](https://www.google.com/maps?cid=10968836811900783609) |
+| Schokov | Tom Kov · Google Maps / PH Ong · Google Maps / Alfredo “Il Fiorentino” Bianco · Google Maps | [Maps listing](https://www.google.com/maps?cid=1721930483308031151) |
+| Akrap Espressobar | lf zhan · Google Maps / Akrap Finest Coffee \| Kaffeerösterei & Speciality Cafe · Google Maps / Akrap Finest Coffee \| Kaffeerösterei & Speciality Cafe · Google Maps | [Maps listing](https://www.google.com/maps?cid=4945489612557123451) |
+| Egg & Smash House | Bianca Toader · Google Maps / Z · Google Maps / Anna Leszka · Google Maps | [Maps listing](https://www.google.com/maps?cid=13423369936478989473) |
+| Prato Restaurant | Prato Restaurant · Google Maps / Prato Restaurant · Google Maps / לורן גלי · Google Maps | [Maps listing](https://www.google.com/maps?cid=392656649167750960) |
+| Casa Napoli | Nazanin Adavoodi · Google Maps / h Yu · Google Maps / Vladimir Martínez · Google Maps | [Maps listing](https://www.google.com/maps?cid=10684650002655778185) |
+| Die Weisse | Женя Я · Google Maps / Die Weisse · Google Maps / Die Weisse · Google Maps | [Maps listing](https://www.google.com/maps?cid=18382828587446838763) |
+| El Fradeo Quebrado | El Fradeo Quebrado · Google Maps / El Fradeo Quebrado · Google Maps / Kuhilila Bottacin · Google Maps | [Maps listing](https://www.google.com/maps?cid=15964142619790005513) |
+| Hostaria alla Bandiera dal 2015 | Hostaria alla Bandiera dal 2015 · Google Maps / Hostaria alla Bandiera dal 2015 · Google Maps / Юлия Калиниченко · Google Maps | [Maps listing](https://www.google.com/maps?cid=14027789478237612263) |
+| Mister Pizza Venezia Mestre | Laurent Carta · Google Maps / Mister Pizza Venezia Mestre · Google Maps / Mister Pizza · official Mestre branch page | [Maps listing](https://www.google.com/maps?cid=15726564710899135611) |
+| Caffè Cannaregio | Caffè Cannaregio · Google Maps / Caffè Cannaregio · Google Maps / Prakhar Sinha · Google Maps | [Maps listing](https://www.google.com/maps?cid=9921990925613895748) |
+| Arcicchetti Bakaro | Viktoriia Rudiaha · Google Maps / Stéphane (Pax24) · Google Maps / jacob · Google Maps | [Maps listing](https://www.google.com/maps?cid=8868453876493755507) |
+
+The third Pod Baranem image comes from its [official gallery](https://podbaranem.com/galeria/);
+the third Mister Pizza image comes from the [official Mestre branch page](https://www.misterpizza.it/pizzeria-mestre-venezia/).
+Those credits identify the source publishers, not an unverified photographer.
+Good Bye Lenin’s reception image is credited to Tripadvisor as displayed by
+Maps. Bakery/chocolate-shop sets include counters; food/drink and atmosphere
+views are distinct, with outdoor views where available. Hostel and observation
+deck sets illustrate the place rather than adding restaurant food imagery.
+Café August remains outdoors only; Barbès and Abi’s existing selections remain
+unchanged. Photos can predate the trip and do not establish current menus or
+opening status. [Trip intake](../../../docs/HEADING_EAST.md#clip-chronology-and-places-refresh--1-january-2027)
+records list matching and the dated operating-status checks.

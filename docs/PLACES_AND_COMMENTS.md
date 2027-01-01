@@ -330,6 +330,14 @@ automatic Google photo pull in the viewer or build and no live place lookup.
 
 Agent-operated workflow, authorized 11 November 2026:
 
+For a requested saved-list refresh, reopen the original list, compare exact
+branch CIDs and existing stable IDs, and review all new entries against the
+current authored stops. Preserve existing imagery and traveler edits; fill
+missing/new galleries through the steps below. Keep dated operating-status
+facts separate from saved/visited status, and never make a detour or an
+inferred visit from a list addition. The [1 January Heading East refresh](HEADING_EAST.md#clip-chronology-and-places-refresh--1-january-2027)
+records an example.
+
 1. Identify the exact venue/branch and inspect the full image. Preserve explicit
    selections and subject constraints (Heading East's two owner-selected images,
    Café August outdoors only, bakery counters). Replacements need factual alt
