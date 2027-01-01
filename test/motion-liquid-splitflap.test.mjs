@@ -293,6 +293,8 @@ test('liquid-glass CSS opts out of iOS 10 Hz scroll throttle and enables full-bl
   assert.match(css, /--glass-header-bottom/, 'Floating desktop map header clearance keeps map zoom buttons uncovered');
   assert.doesNotMatch(css, /\.location-pin-number|\.photo-bubble|\.pp-pin\s*\{/, 'Map markers keep their original crisp styling with zero per-marker backdrop-filter cost');
   assert.doesNotMatch(css, /--glass-x|--glass-y/, 'Glass surfaces use static studio highlights instead of per-mousemove style recalcs');
+  const placesCss = read('dist/assets/places-panel.css');
+  assert.match(placesCss, /\.maplibregl-popup\s*\{\s*z-index:\s*20;\s*\}/, 'Map popups stay above photo bubbles and stop signposts');
 });
 
 test('liquid-glass defaults off, toggles cleanly on/off with persistence, and mounts/tears down lens bars', () => {

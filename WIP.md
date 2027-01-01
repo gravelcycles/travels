@@ -96,8 +96,10 @@ audit & marker preference pass rebuilt `split-flap.js` onto a single vsync
 style`), restored the original crisp map markers (removing 30–50 per-marker
 `backdrop-filter` GPU passes per map frame per owner preference), stripped
 redundant nested `backdrop-filter` passes and per-mousemove `--glass-x`/`--glass-y`
-style recalcs in `liquid-glass.css`/`.js`, and gated `motion-120hz.js`'s
-smooth-scroll nudge to iOS WebKit. Live
+style recalcs in `liquid-glass.css`/`.js`, gated `motion-120hz.js`'s
+smooth-scroll nudge to iOS WebKit, and fixed `.maplibregl-popup` (`z-index: 20`)
+/ `.map-place-card` (`18`) stacking so open map popups always sit cleanly above
+photo bubbles and stop signposts. Live
 Chrome DevTools inspection could not connect (`DevToolsActivePort` absent on
 host); physical ProMotion iPhone Safari verification remains the real test after
 publication.

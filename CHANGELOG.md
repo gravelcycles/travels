@@ -95,6 +95,10 @@
   on buttons inside already-blurred glass shells and removed per-mousemove
   `--glass-x`/`--glass-y` style recalcs; gated `motion-120hz.js`'s hidden
   smooth-scroll nudge to iOS WebKit only.
+- Fixed map popup stacking (`places-panel.css`, `styles.css`): set
+  `.maplibregl-popup { z-index: 20 }` and raised `.map-place-card` (`18`) and
+  active/hovered `.pp-pin` (`8`/`9`) so open cluster/place popups always paint
+  cleanly above photo bubbles (`.bubble-anchor`) and stop signposts.
 - Updated `docs/OWNER_DECISIONS.md`, `docs/FRAMEWORK.md`, `docs/FEATURES.md`,
   `docs/ARRIVAL_CITY_DEMO.md`, `WIP.md` and added
   `test/motion-liquid-splitflap.test.mjs` (all 984 tests and production build
