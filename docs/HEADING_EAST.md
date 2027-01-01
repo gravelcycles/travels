@@ -75,7 +75,8 @@ public venue keys in the existing private R2 bucket, and checksum/MIME readback.
 The 78 derivatives total **20,969,992 bytes**. Copies are `cached` references,
 with original URL/date/source and no reuse-license assertion. Originals,
 review manifest and verification reports stay under ignored
-`build/heading-east-order-places/` in the isolated worktree. The
+`build/heading-east-order-places/` in the isolated worktree and primary
+checkout. The
 [attribution record](../dist/assets/places/ATTRIBUTION.md#heading-east--1-january-2027-list-refresh)
 owns per-gallery credits; journey image records own exact source/hosted URLs.
 
@@ -86,8 +87,16 @@ their immutable SHA-256/MIME. Native still/video requests remain 401/no-store
 without access. Local desktop and actual 390 × 844 phone checks cover the
 46-place list, Cluj’s two-place stop filter, new bakery gallery and the filled
 Mister Pizza gallery through image 3, including contributor/source links and
-no console errors. Final Pages/public verification is tracked in
-[WIP](../WIP.md#heading-east-clip-chronology-and-places-refresh--1-january-2027).
+no console errors. Published as `05ca1ba` through successful
+[Pages run 53166494658](https://github.com/gravelcycles/travels/actions/runs/53166494658).
+Six fresh public HTML/data/attribution files match the release exactly. Live
+desktop and 390 × 844 phone checks confirm the new city filter, bakery gallery,
+filled Venice/Mestre galleries through image 3 with credits/source, the dated
+closure facts and all six Kraków clip positions. Public data retains 292 stills,
+13 visible clips, 24 stops and the same route/photo/editorial data. No console
+errors or requested intake gaps remain.
+[WIP](../WIP.md#heading-east-clip-chronology-and-places-refresh--1-january-2027)
+records the operating receipt.
 
 ## Final photo batch — 31 December 2026
 

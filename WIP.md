@@ -20,9 +20,9 @@ checks confirm Kraków positions 4/6/7/10/11/13, video → next still navigation
 Zakopane 5/6 and Sighișoara 1/5, with no console errors. Private delivery remains
 protected. Current contract/proof: [trip intake](docs/HEADING_EAST.md#clip-chronology-and-places-refresh--1-january-2027).
 
-**Places refresh active.** Reviewed all 76 list entries; 19 new city matches
-now make 46 Places, with 30 out-of-itinerary entries excluded. Selected and
-fully reviewed 78 pictures for those additions and the seven older empty
+**Places refresh delivered.** Reviewed all 76 list entries; 19 new city matches
+now make 46 Places, with 30 out-of-itinerary entries excluded. Added 78 fully
+reviewed pictures for those additions and the seven older empty
 galleries (134 total); existing 56 selections remain identical. Derivatives
 are 20,969,992 bytes; all 78 are uploaded and checksum/MIME verified through
 the approved Cloudflare publisher. Source comparison confirms all other
@@ -38,9 +38,16 @@ Originals, exact-source proof, reviewed manifest and reports are under ignored
 name and three dated closure notices are reviewed; no visits/reviews/photo
 associations or itinerary changes are inferred.
 
-Next: integrate latest main, publish Pages and verify fresh public data,
-cards/details/galleries and the timestamp correction. The Places patch is
-ready for publication; it is not deployed yet.
+Published as `05ca1ba` through successful
+[Pages run 53166494658](https://github.com/gravelcycles/travels/actions/runs/53166494658).
+Six fresh public HTML/data/attribution files match the tested release exactly;
+the public bundle has 46 Places, 134 pictures, 292 stills, 13 clips and 24 stops.
+Fresh public desktop/phone checks confirm the Cluj filter, bakery gallery,
+previously empty Venice/Mestre galleries through image 3, dated closure facts
+and Kraków’s six interleaved clips, with no console errors. No requested work
+remains. Ignored originals, manifests, prepared derivatives and verification
+reports are also retained in the primary checkout under
+`build/heading-east-order-places/` and `build/place-image-assets/v1/`.
 
 ## 120 Hz iOS Safari motion, full Liquid Glass and split-flap arrival ticker — 1 January 2027
 

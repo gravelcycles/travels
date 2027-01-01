@@ -6,13 +6,13 @@
   46 Places, with the 30 out-of-itinerary entries excluded. Updated Bassotto’s
   same-branch name and three dated closure facts, preserving saved status and
   all traveler-authored content.
-- Selected 78 credited venue photographs for new Places and seven older empty
+- Added 78 credited venue photographs for new Places and seven older empty
   galleries; retained the existing 56 selections exactly. Used the verified
   Cloudflare venue-image pipeline and recorded source provenance/attribution.
 - Recorded the successful chronology release and fresh public mixed-media checks.
   [Trip intake](docs/HEADING_EAST.md#clip-chronology-and-places-refresh--1-january-2027)
   owns the list/photo details; [WIP](WIP.md#heading-east-clip-chronology-and-places-refresh--1-january-2027)
-  tracks final publication checks.
+  records the successful Pages/public checks (`05ca1ba`, run 53166494658).
 
 ## 1 January 2027 — Restore clip chronology at native intake
 
