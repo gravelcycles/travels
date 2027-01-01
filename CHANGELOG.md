@@ -1,5 +1,18 @@
 # Changelog
 
+## 1 January 2027 — Approved 40 GB R2 video budget
+
+- Raised the shared video publisher's account-wide preflight from 9 GB to
+  40 GB on explicit owner approval, including the ten prepared Heading East
+  clips. The 9 GB guard protected the free allowance; it was not a Cloudflare
+  capacity limit. R2 storage overage under the new budget is accepted in O14;
+  other paid services remain subject to owner direction.
+- Updated current photo, setup, framework and feature guidance. Regression
+  coverage accepts the observed 34.1 GB account usage and still refuses an
+  upload above 40 GB or into a public bucket. All ten clips/posters are now
+  privately uploaded and checksum/MIME verified. All 975 tests, build and Worker
+  runtime checks pass; Pages release and live playback verification are next.
+
 ## 1 January 2027 — Heading East photos published; clips held
 
 - Finished the four full-resolution Quick Look RAWs and added the owner's

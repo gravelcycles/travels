@@ -559,7 +559,8 @@ derivatives/posters, source-preserving Studio intake, authenticated native byte
 ranges under the existing photo policy, public-clip transcripts/timed captions, and
 checksum-verified publication. No family footage was uploaded as part of the
 implementation. The Worker streams from the same private R2 bucket. See
-`PHOTO_WORKFLOW.md` for asset status, grant scope and the storage ceiling.
+`PHOTO_WORKFLOW.md` for asset status, grant scope and the owner-approved
+40 GB account-wide video publishing ceiling (1 January 2027; supersedes 9 GB).
 The 2 November family intake exposed full-range camera footage: the shared
 converter now converts samples and tags to limited range before strict H.264
 validation. Synthetic rotated-footage checks cover the reference, a demo and a

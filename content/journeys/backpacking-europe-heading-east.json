@@ -2896,7 +2896,7 @@
       "mimeType": "video/mp4",
       "visibility": "private",
       "protected": true,
-      "assetStatus": "local",
+      "assetStatus": "published",
       "sourceHash": "5f160f4e227397b1595b476b991ff97cd209d0d13af337f5cf4d7a0ac1490c50"
     },
     {
@@ -2914,7 +2914,7 @@
       "mimeType": "video/mp4",
       "visibility": "private",
       "protected": true,
-      "assetStatus": "local",
+      "assetStatus": "published",
       "sourceHash": "fb4056aa255041e12e078a20f9031091d03ab502c861bee56a0e47a34315083b"
     },
     {
@@ -2932,7 +2932,7 @@
       "mimeType": "video/mp4",
       "visibility": "private",
       "protected": true,
-      "assetStatus": "local",
+      "assetStatus": "published",
       "sourceHash": "3e48331be2246fcffc650168928e9c2885181ac6df269825aff4a79a351715e6"
     },
     {
@@ -2950,7 +2950,7 @@
       "mimeType": "video/mp4",
       "visibility": "private",
       "protected": true,
-      "assetStatus": "local",
+      "assetStatus": "published",
       "sourceHash": "f62e58cc752a59b10192778f6247b9bd50866361972f2f0ac661f13e930aa19a"
     },
     {
@@ -2968,7 +2968,7 @@
       "mimeType": "video/mp4",
       "visibility": "private",
       "protected": true,
-      "assetStatus": "local",
+      "assetStatus": "published",
       "sourceHash": "e741dc73a0a41b1cd0bc8104af1fd5777daa777c03e26fd528b473554ffe383d"
     },
     {
@@ -2986,7 +2986,7 @@
       "mimeType": "video/mp4",
       "visibility": "private",
       "protected": true,
-      "assetStatus": "local",
+      "assetStatus": "published",
       "sourceHash": "42d6db23a680ce87d58d05dd858445a59b7a0488439ad508e8b92ece0d2fe658"
     },
     {
@@ -3004,7 +3004,7 @@
       "mimeType": "video/mp4",
       "visibility": "private",
       "protected": true,
-      "assetStatus": "local",
+      "assetStatus": "published",
       "sourceHash": "4ed18472b1d9a05ac1e8ac9d88a369eddce3cae1b66fa7e6290078c7cd6338b6"
     },
     {
@@ -3022,7 +3022,7 @@
       "mimeType": "video/mp4",
       "visibility": "private",
       "protected": true,
-      "assetStatus": "local",
+      "assetStatus": "published",
       "sourceHash": "928268f5996901a457bb85d4494060be854523dc3fb7146233555b9ca3bccd78"
     },
     {
@@ -3040,7 +3040,7 @@
       "mimeType": "video/mp4",
       "visibility": "private",
       "protected": true,
-      "assetStatus": "local",
+      "assetStatus": "published",
       "sourceHash": "9991fa28916d22b3855232edbf78ff07aac76e424727cb9a1ee893cba8aed49f"
     },
     {
@@ -3058,7 +3058,7 @@
       "mimeType": "video/mp4",
       "visibility": "private",
       "protected": true,
-      "assetStatus": "local",
+      "assetStatus": "published",
       "sourceHash": "0533d134bcd803cfc005417b14df00a4bfe79cbca47f07a50e7ed184133b3527"
     }
   ]

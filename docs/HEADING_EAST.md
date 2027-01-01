@@ -23,12 +23,13 @@ departing city and several Kraków/Budapest photos outside their existing stay
 dates. Preserve their actual capture dates and review city membership separately.
 
 As of **1 January 2027**, all **81 stills** are privately uploaded and
-checksum/MIME verified, with `assetStatus: published`; **ten videos** remain local.
+checksum/MIME verified, with `assetStatus: published`; **ten videos/posters** are
+now privately uploaded and verified too (20 objects, 128,397,447 bytes).
 Existing 271 still records, 388 photo overrides, 60 Trash
 choices, old relative album orders, cover, stories, routes and four prior video
 records are unchanged. The source preview has 305 visible media items; the
-live public release exposes 292 stills/three clips (295 items). No pending
-clip descriptor or asset URL enters the public bundles.
+live public release currently exposes 292 stills/three clips (295 items).
+The prepared clip release exposes 292 stills/13 clips (305 items).
 
 | City album | Added stills |
 | --- | ---: |
@@ -92,8 +93,8 @@ policy changed. The ten clip uploads were stopped before any object write:
 Cloudflare reports **34,139,237,524 bytes across the account**, above the
 publisher's existing 9 GB safety ceiling; these clips would add 128,397,447
 bytes. Account-wide usage does not establish this atlas bucket's size. Their
-prepared sources stay local pending the owner's storage/hold choice, with
-no deletions or threshold change. The 17 later stills/five clips remain excluded
+prepared sources initially stayed local pending the owner's storage/hold choice.
+The 17 later stills/five clips remain excluded
 by owner direction. Terminal Git fetch succeeds and remote main still matches
 the starting `a1fab54`. Matching Worker indexes are deployed as
 `528b8fe8-1847-49ec-ba27-efff365c3d7b`, with prior
@@ -105,8 +106,16 @@ remembered-access browser checks confirm the 3 December Budapest photo in its
 original November album at 4032 × 3024 and upright Bratislava RAW at 3024 × 4032
 on a 390 × 844 phone viewport, with 295 visible items and no captured console
 errors. Anonymous new WebP/AVIF/thumbnail and existing video requests remain
-401/no-store. All still-photo work is complete; the ten new clips remain local
-under the storage guard.
+401/no-store. All still-photo work is complete. In the same day's follow-up, the owner asked
+to raise the cap and explicitly approved **40 GB and publishing the ten clips**
+after the account-wide usage and storage cost explanation. The shared
+[O14 budget](OWNER_DECISIONS.md#standing-decisions-and-acceptance-checks)
+supersedes the 9 GB guard. All ten clips/posters are now uploaded and remotely
+checksum/MIME verified, with all 975 tests, build and actual Worker runtime
+checks passing. The generated Worker indexes remain identical; the deployed
+gateway already supports these clips. Pages release and live playback checks
+are next.
+This does not change the separate hold on 17 later stills/five clips.
 Exact file outcomes, metadata, source/preservation checks and resumable prepared
 records stay ignored under `build/last-heading-east-intake/`. See
 [WIP](../WIP.md#heading-east-final-photo-batch--31-december-2026) for the exact

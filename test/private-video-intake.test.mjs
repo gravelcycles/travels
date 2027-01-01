@@ -62,9 +62,12 @@ test('bad inputs, missing day, oversized/long videos and exceeded storage never 
  assert.throws(()=>videoFacts({streams:[{codec_type:'video',width:20,height:20}],format:{duration:301}}),/5 minutes/);
  assert.throws(()=>verifyVideoDerivative({streams:[{codec_type:'video',width:20,height:20,codec_name:'h264',pix_fmt:'yuv420p',tags:{location:'secret'}}],format:{duration:1}}),/private source metadata/);
  assert.throws(()=>accountStorageBytes({}),/Cannot verify/);
- await importStudioVideo(root,{...input,bytes:synthetic(root)});const remote=remoteFixture();remote.usage=8_999_999_999;
- await assert.rejects(publishVideoAssets(root,journey.id,{publish:true,remote:remote.api}),/9 GB/);assert.equal(remote.writes.length,0);
+ await importStudioVideo(root,{...input,bytes:synthetic(root)});const remote=remoteFixture();remote.usage=39_999_999_999;
+ await assert.rejects(publishVideoAssets(root,journey.id,{publish:true,remote:remote.api}),/40 GB/);assert.equal(remote.writes.length,0);
  remote.usage=1;remote.publicBucket=true;await assert.rejects(publishVideoAssets(root,journey.id,{publish:true,remote:remote.api}),/Disable all public/);assert.equal(remote.writes.length,0);
+ remote.usage=34_139_237_524;remote.publicBucket=false;
+ const allowed=await publishVideoAssets(root,journey.id,{publish:true,remote:remote.api});
+ assert.equal(allowed.published,true);assert.equal(allowed.accountStorageBytes,34_139_237_524);assert.equal(allowed.storageCeilingBytes,40_000_000_000);assert.equal(remote.writes.length,2);
 });
 test('full-range rotated camera footage imports as an upright standard-range derivative',async t=>{
  const root=fixture(t),fresh=createJourney(root,{title:'Synthetic video QA',startDate:'2030-05-10',endDate:'2030-05-10',timeZone:'Europe/Zurich'});

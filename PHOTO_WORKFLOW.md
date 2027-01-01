@@ -739,11 +739,27 @@ npm run videos:publish -- --journey <id> --video <video-id> --publish
 Dry run checks local hashes, sizes, metadata and encoding with no network writes.
 Publish first verifies public bucket access is disabled and reads account-wide
 R2 metrics. It stops if usage is unavailable or projected payload/metadata usage
-would exceed a conservative 9 GB ceiling. This leaves headroom below Standard's
-10 GB-month allowance, but is not an account-wide billing cap; concurrent usage,
-monthly operations and analytics lag still require review. No paid plan or media
-service is introduced. The R2 [account metrics endpoint](https://developers.cloudflare.com/api/resources/r2/)
+would exceed **40 GB**, the owner-approved account-wide video publishing budget
+of **1 January 2027** under [O14](docs/OWNER_DECISIONS.md#standing-decisions-and-acceptance-checks).
+This supersedes the former 9 GB free-allowance guard. The owner explicitly
+approved “40 GB and publish the ten clips” after reviewing the account-wide
+34.1 GB usage, the Heading East batch's 128 MB addition and storage pricing.
+R2 usage charges above the included allowance are accepted for this budget;
+other paid services/plans still require owner direction. This check is not an
+account-wide billing cap: other uploaders, concurrent usage, monthly operations
+and analytics lag still require review. No Cloudflare subscription setting changes.
+The R2 [account metrics endpoint](https://developers.cloudflare.com/api/r2/)
 is the preflight source.
+
+Bucket analytics can distinguish atlas use from other projects, but the guard
+continues to measure the whole account. Do not silently substitute bucket-only
+usage for that approved scope. Cloudflare's [current pricing](https://developers.cloudflare.com/r2/pricing/)
+includes 10 GB-month of Standard storage. Existing pre-2027 pay-as-you-go
+subscriptions retain $0.015/GB-month through 14 March 2027, then $0.0185;
+new subscriptions use $0.0185 from 1 January. At a steady 40 GB for a full month,
+storage alone is approximately $0.45 or $0.56 respectively after the allowance,
+before requests/taxes. Rates, rounding and monthly usage must be rechecked for
+later budget decisions; this is not a measured invoice or guaranteed monthly bill.
 
 Upload writes only missing immutable objects, checks every remote byte against
 SHA-256, and never replaces an existing object on mismatch. Only then does the

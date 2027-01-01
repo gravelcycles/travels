@@ -4,8 +4,10 @@ This is the original account/setup record plus later operational notes. Read
 [OWNER_DECISIONS.md](docs/OWNER_DECISIONS.md) and
 [PHOTO_WORKFLOW.md](PHOTO_WORKFLOW.md) for current media rules; use
 [COMMUNITY_OPERATIONS.md](docs/COMMUNITY_OPERATIONS.md) for comments and video
-service rollout. The existing free-service constraint still applies; old counts
-and dated pricing notes below are not a current usage/billing measurement.
+service rollout. [O14](docs/OWNER_DECISIONS.md#standing-decisions-and-acceptance-checks)
+now permits R2 storage usage charges under the 40 GB account-wide video publishing
+guard approved on 1 January 2027; other paid plans/services still require owner
+direction. Old counts and dated pricing notes below are not a current usage/billing measurement.
 
 Updated 9 September 2026. Account, R2 subscription, and Wrangler authorization
 are complete. The private bucket and Worker are deployed. The owner-selected initial test credential is configured and verified.

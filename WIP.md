@@ -14,14 +14,16 @@ Photo release `dad2f07` is published on main after fetching/integrating current
 
 Preparation complete: **81 stills** with responsive WebP/native AVIF
 are privately uploaded and checksum/MIME verified (323 objects, 130,196,743
-bytes); their descriptors are `published`. **Ten MOVs/posters** remain local.
+bytes); their descriptors are `published`. The **ten MOVs/posters** are now also
+privately uploaded and checksum/MIME verified (20 objects, 128,397,447 bytes).
 The four RAWs
 now use the established native-resolution Quick Look renderer, verified at
 3024 × 4032 and visually reviewed. Both private publishers' local checks pass
 (343 objects, 258,594,190 bytes). Original
 hashes, prior records/edits, 60 Trash choices and old relative orders are
 preserved. The source preview has **305 visible items**; the live public
-release has **292 stills/three clips (295 items)** and excludes every pending clip.
+release remains at **292 stills/three clips (295 items)** until the clip deployment;
+the prepared release has **292 stills/13 clips (305 items)**.
 The Budapest addition retains its actual 3 December capture time; the trip's
 24 stays and 2 December end date are unchanged.
 
@@ -33,7 +35,7 @@ display, upright RAW display, cross-city browsing, new Cluj clip playback
 No console errors captured. The temporary viewport override is reset and the
 owned preview server is stopped. This is responsive-browser coverage, not physical-device
 certification. All 113 original hashes and per-file outcomes are verified in
-ignored `published-photo-verification.json`/`outcomes.json`; preparation has finished.
+ignored `published-media-verification.json`/`outcomes.json`; preparation has finished.
 
 Cloudflare browser authorization is complete. The owner explicitly
 approved renewing the existing account/user read, Workers/Workers Scripts write
@@ -42,12 +44,25 @@ login attempt. The reduced-scope device flow in
 [Cloudflare setup](CLOUDFLARE_SETUP.md#renewing-the-existing-wrangler-authorization)
 succeeded. No account password/token was shared in chat.
 
-**Video preflight blocked all ten clips before upload:** account-wide R2
+**Initial video preflight blocked all ten clips before upload:** account-wide R2
 usage is 34,139,237,524 bytes including metadata, above the existing 9 GB
 ceiling; the clips would add 128,397,447 bytes. This is the whole account, not
 a measurement of the atlas bucket alone. The safety threshold/access policy
-is unchanged and no media was deleted. The owner has been asked whether to
-keep the clips local or review storage; the 81-photo release proceeds independently.
+was unchanged and no media was deleted. In the 1 January follow-up the owner
+asked “can we bump up the cap? what's hte issue exactly?” Read-only diagnostics
+confirmed that 9 GB is our script's cost guard, not a Cloudflare capacity limit;
+the atlas bucket's latest analytics snapshot reported 969,062,825 bytes including
+metadata (older than the final still uploads), with most account usage elsewhere.
+After reviewing the scope and pricing, the owner explicitly approved **40 GB
+and publishing the ten clips**. O14 and the photo workflow now own that budget;
+the shared guard is raised to 40 GB. All 975 tests, build, actual Worker runtime
+and upload preservation checks pass. The ten clips' 20 objects are remotely
+checksum/MIME verified, and all ten exact descriptors are `published`.
+The generated Worker indexes are unchanged by this video-only release; existing
+deployed gateway version `528b8fe8-1847-49ec-ba27-efff365c3d7b` is compatible.
+Next: commit/push the reviewed budget, source/generated output and guidance,
+wait for Pages and verify live playback. The 17 later
+stills/five clips remain excluded.
 Matching photo eligibility/share indexes are deployed as Worker version
 `528b8fe8-1847-49ec-ba27-efff365c3d7b`; rollback reference is
 `26e6b633-287b-4e63-a92e-28b34b02ed45`. Photo publication is complete through
@@ -58,10 +73,9 @@ photo in its original November album at 4032 × 3024, the new Bratislava RAW at
 3024 × 4032 on a 390 × 844 phone viewport, 295 visible items and zero captured
 console errors. Anonymous new WebP/AVIF/thumbnail and existing video requests
 remain 401/no-store. Viewport overrides are reset; the public trip is left open.
-No still-photo implementation/publication work remains. The ten clip sources
-are resumable locally; next action for those is the owner's storage/hold choice,
-then an account/bucket storage review if requested. Do not delete media or raise
-the existing ceiling without the corresponding owner direction.
+No still-photo implementation/publication work remains. The ten clip assets
+are verified privately and awaiting their Pages release under the approved 40 GB preflight.
+No media deletion or other paid-service change is authorized.
 Do not republish the two pre-existing local/trashed stills or restore any old
 Trash choices. No outbound announcement is authorized.
 

@@ -11,9 +11,9 @@ import {privatePhotoFile,PRIVATE_PREFIX} from './photo-variants.mjs';
 import {privateVideoFile,VIDEO_PREFIX,probeVideo,verifyVideoDerivative} from './video-assets.mjs';
 import {cloudflareClient} from './cloudflare-client.mjs';
 
-// Leave one decimal GB of headroom under R2 Standard's 10 GB-month allowance.
-// This is a conservative preflight, not an account-wide billing guarantee.
-export const VIDEO_STORAGE_CEILING = 9_000_000_000;
+// Owner-approved account-wide video publishing budget, 1 January 2027.
+// This can exceed R2's free allowance; it is not an account-wide billing cap.
+export const VIDEO_STORAGE_CEILING = 40_000_000_000;
 export function accountStorageBytes(metrics) {
   if (!metrics?.standard?.published || !Number.isFinite(metrics.standard.published.payloadSize)) throw new Error('Cannot verify account storage; video publishing stopped.');
   let bytes=0;
@@ -57,7 +57,7 @@ export async function publishVideoAssets(root,journeyId,{publish=false,videoId,r
   const response=await api('/r2/metrics');if(!response.ok)throw new Error('Cannot verify account storage; video publishing stopped.');
   const usage=await response.json();if(!usage.success)throw new Error('Cannot verify account storage; video publishing stopped.');
   const used=accountStorageBytes(usage.result);
-  if (used+result.bytes>VIDEO_STORAGE_CEILING) throw new Error('Video upload would exceed the 9 GB account storage ceiling. Remove reviewed assets or shorten clips first.');
+  if (used+result.bytes>VIDEO_STORAGE_CEILING) throw new Error('Video upload would exceed the 40 GB account storage ceiling. Review account storage before publishing.');
   let completed=0;
   // Sequential streaming verification bounds memory and makes retries idempotent.
   for (const asset of assets.values()) {
