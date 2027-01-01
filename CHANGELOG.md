@@ -1,5 +1,16 @@
 # Changelog
 
+## 1 January 2027 — Restore clip chronology at native intake
+
+- Recovered the ten last-batch Heading East `takenAt` fields from hash-verified
+  original camera metadata, restoring mixed timestamp order without moving
+  stills or re-encoding/re-uploading assets. Added actual batch placement checks.
+- Native import/API preserve an explicit reviewed capture time; duplicate imports
+  keep saved edits. Publisher plans expose dated counts and undated IDs so a
+  timestamp-looking title cannot hide missing ordering data during review.
+- Updated current chronology guidance. The requested Places/list/photo refresh
+  remains active in [WIP](WIP.md#heading-east-clip-chronology-and-places-refresh--1-january-2027).
+
 ## 1 January 2027 — Toggleable 120 Hz iOS Safari motion, full Liquid Glass and split-flap arrival ticker
 
 - Made the entire 120 Hz ProMotion, full Liquid Glass and split-flap departure

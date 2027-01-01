@@ -1,5 +1,41 @@
 # Current workstreams
 
+## Heading East clip chronology and Places refresh — 1 January 2027
+
+Owner correction: “videos are all at the end again. they should be integrated
+by timestamp as well”, plus refresh the saved Places list and photographs using
+the established README/commit workflow. Work is isolated on
+`codex/heading-east-order-places-20270101` at
+`/private/tmp/travels-heading-east-order-places-20270101`, base `50dde5e`;
+the primary checkout's unrelated pending UI work is preserved.
+
+Reproduced: all ten last-batch clips lack `takenAt`; their camera times were
+only saved as display titles. Existing dated clips interleave correctly. Recover
+the ten fields from hash-matched original camera metadata, preserve all still
+orders/edits and existing media IDs/assets, then test the actual mixed albums.
+Title/filename inference remains forbidden. Extend the native import path and
+regression checks so explicit reviewed capture times survive import.
+
+Reopened the same Best of Europe list: **76 entries**, up from the last 49-entry
+snapshot. Exact-branch Maps review found **19 new matches** in existing city
+stays (46 places total), and eight new entries outside the current itinerary.
+The earlier 22 detours remain excluded. New intake must preserve the existing
+56 hosted pictures and owner selections (including Café August outdoors only),
+fill the seven existing empty galleries and source reviewed photos for new
+places through the verified Cloudflare venue-image publisher. Preserve saved
+status, traveler notes/ratings and explicit trip-photo links; no inferred visits.
+Maps also reports operating-status changes; record verified dated facts without
+turning saved/visited status into an opening-status flag. The timestamp recovery,
+native import/API preservation and publisher review-plan fields are implemented;
+all 79 targeted native/shared tests and all 984 full-suite tests pass; the
+production build passes. Local desktop filmstrip shows the six Kraków clips at
+positions 4/6/7/10/11/13; the 390 × 844 phone grid puts Zakopane at 5/6 and
+Sighișoara at 1/5, with no console errors. Anonymous playback remains locked, as
+expected. Latest remote main is integrated through `f56e999`. Chronology is ready
+for Pages publication/public verification while Places image intake continues.
+Then validate/verify the complete
+Places patch and public desktop/phone experience before its publication.
+
 ## 120 Hz iOS Safari motion, full Liquid Glass and split-flap arrival ticker — 1 January 2027
 
 Authorized: try the full iOS Safari 120 Hz ProMotion / `OffscreenCanvas`

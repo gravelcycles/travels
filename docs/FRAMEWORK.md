@@ -623,6 +623,11 @@ checksum-verified publication. No family footage was uploaded as part of the
 implementation. The Worker streams from the same private R2 bucket. See
 `PHOTO_WORKFLOW.md` for asset status, grant scope and the owner-approved
 40 GB account-wide video publishing ceiling (1 January 2027; supersedes 9 GB).
+Native import also accepts an explicit validated `takenAt` camera time; the
+matching HTTP parameter preserves it. Publisher review plans expose dated
+counts and undated IDs. The 1 January repeated chronology correction recovered
+ten missing source fields without changing the existing interleaving algorithm,
+still order or encoded assets; see [the intake contract](../PHOTO_WORKFLOW.md#private-video-intake-and-publishing--8-october-2026).
 The 2 November family intake exposed full-range camera footage: the shared
 converter now converts samples and tags to limited range before strict H.264
 validation. Synthetic rotated-footage checks cover the reference, a demo and a

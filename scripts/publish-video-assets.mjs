@@ -47,7 +47,7 @@ export async function publishVideoAssets(root,journeyId,{publish=false,videoId,r
       assets.set(asset.key,{...asset,digest,size:bytes.length});
     }
   }
-  const result={journeyId,videos:videos.length,videoIds:videos.map(v=>v.id),assets:assets.size,bytes:[...assets.values()].reduce((n,a)=>n+a.size,0),published:false};
+  const result={journeyId,videos:videos.length,videoIds:videos.map(v=>v.id),datedVideos:videos.filter(v=>v.takenAt!=null).length,undatedVideoIds:videos.filter(v=>v.takenAt==null).map(v=>v.id),assets:assets.size,bytes:[...assets.values()].reduce((n,a)=>n+a.size,0),published:false};
   if (!publish || !videos.length) return result;
   const api=remote || await cloudflareClient(),bucket='/r2/buckets/travels-private-photos';
   for (const endpoint of ['/domains/managed','/domains/custom']) {

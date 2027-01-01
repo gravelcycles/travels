@@ -696,6 +696,17 @@ existing photo assignments without changing their files.
 
 ## Private video intake and publishing — 8 October 2026
 
+**Capture-time correction, 1 January 2027:** when original camera metadata gives
+a reviewed local capture time, pass it explicitly as `takenAt` during native
+bulk import; the service/API validates and saves that field. Never substitute
+a display title, source filename, export date or the host time zone. Duplicate
+imports preserve the existing saved time and other edits. Dry-run/publication
+reports include `datedVideos` and `undatedVideoIds`; review every missing time
+before publishing a camera batch. Truly undated clips retain the documented
+tail order. Verify the actual new clips among stills in each city/day, including
+grid, filmstrip and previous/next browsing. A successful playback check alone
+does not verify chronological placement. Contract: [day videos](JOURNEY_WORKFLOW.md#day-videos).
+
 Install FFmpeg/ffprobe (`brew install ffmpeg` on macOS; `apt-get install ffmpeg`
 on Linux). `ATLAS_FFMPEG` and `ATLAS_FFPROBE` may specify executable paths. The
 build itself never transcodes existing assets. Tests use generated color/motion

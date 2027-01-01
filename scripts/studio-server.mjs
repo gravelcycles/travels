@@ -196,7 +196,7 @@ const server = http.createServer((request, response) => {
     request.on('data',chunk=>{size+=chunk.length;if(size>MAX_VIDEO_BYTES){if(!tooLarge)send(response,413,JSON.stringify({ok:false,error:'Videos must be 250 MB or smaller.'}),'application/json');tooLarge=true;chunks.length=0;}else if(!tooLarge)chunks.push(chunk);});
     request.on('end',async()=>{
       processing=true;
-      try {if(tooLarge)return;const result=await importStudioVideo(repoRoot,{journeyId:url.searchParams.get('journeyId'),dayId:url.searchParams.get('dayId'),filename:url.searchParams.get('filename'),title:url.searchParams.get('title'),bytes:Buffer.concat(chunks)});send(response,201,JSON.stringify({ok:true,...result}),'application/json');}
+      try {if(tooLarge)return;const result=await importStudioVideo(repoRoot,{journeyId:url.searchParams.get('journeyId'),dayId:url.searchParams.get('dayId'),filename:url.searchParams.get('filename'),title:url.searchParams.get('title'),takenAt:url.searchParams.get('takenAt'),bytes:Buffer.concat(chunks)});send(response,201,JSON.stringify({ok:true,...result}),'application/json');}
       catch(error){send(response,400,JSON.stringify({ok:false,error:error.message}),'application/json');}
       finally{videoImportBusy=false;}
     });

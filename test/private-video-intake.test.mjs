@@ -36,15 +36,17 @@ function remoteFixture(){const writes=[],objects=new Map();let usage=100_000_000
  }};}
 test('private intake strips metadata, retains originals privately, deduplicates and publishes only verified derivatives',async t=>{
  const root=fixture(t),journey=loadContent(root).data.journeys.find(j=>j.kind==='real'),bytes=synthetic(root);
- const input={journeyId:journey.id,dayId:journey.days[0].id,title:'Synthetic clip',filename:'PRIVATE-original.mov',bytes};
+ const input={journeyId:journey.id,dayId:journey.days[0].id,title:'Synthetic clip',takenAt:journey.days[0].calendarDate+' · 12:00:03',filename:'PRIVATE-original.mov',bytes};
  const first=await importStudioVideo(root,input),video=first.video;
  assert.equal(video.assetStatus,'local');assert.equal(video.visibility,'private');assert.equal(video.protected,true);
+ assert.equal(video.takenAt,input.takenAt,'An explicit reviewed camera time survives native import independently of the title');
  const metadata=await probeVideo(privateVideoFile(root,video.src));assert.equal(verifyVideoDerivative(metadata).video.codec_name,'h264');assert.doesNotMatch(JSON.stringify(metadata),/PRIVATE SOURCE|47\.5000|2026-08-14/);
  const poster=await sharp(privatePhotoFile(root,video.poster)).metadata();assert.equal(poster.format,'webp');assert.equal(poster.exif,undefined);
  const original=readJson(path.join(root,'photos/studio-video-uploads',journey.id,`${video.sourceHash}.json`));assert.equal(original.sourceFilename,'PRIVATE-original.mov');assert.match(JSON.stringify(original),/PRIVATE SOURCE/);
- assert.equal((await importStudioVideo(root,{...input,dayId:journey.days.at(-1).id,title:'Changed'})).video.dayId,video.dayId);
+ const duplicate=await importStudioVideo(root,{...input,dayId:journey.days.at(-1).id,title:'Changed',takenAt:journey.days.at(-1).calendarDate+' · 18:00'});
+ assert.equal(duplicate.video.dayId,video.dayId);assert.equal(duplicate.video.takenAt,video.takenAt,'Duplicate import preserves the saved capture time');
  buildSite(root);assert.doesNotMatch(fs.readFileSync(path.join(root,'dist/assets/journeys.js'),'utf8'),new RegExp(video.id));
- const remote=remoteFixture();const dry=await publishVideoAssets(root,journey.id,{remote:remote.api});assert.equal(dry.assets,2);assert.equal(dry.published,false);assert.equal(remote.writes.length,0);
+ const remote=remoteFixture();const dry=await publishVideoAssets(root,journey.id,{remote:remote.api});assert.equal(dry.assets,2);assert.equal(dry.published,false);assert.equal(remote.writes.length,0);assert.equal(dry.datedVideos,1);assert.deepEqual(dry.undatedVideoIds,[]);
  remote.badChecksum=true;await assert.rejects(publishVideoAssets(root,journey.id,{publish:true,remote:remote.api}),/size mismatch|checksum mismatch/);assert.equal(loadContent(root).data.journeys.find(j=>j.id===journey.id).videos[0].assetStatus,'local');
  remote.badChecksum=false;const done=await publishVideoAssets(root,journey.id,{publish:true,remote:remote.api});assert.equal(done.published,true);assert.equal(remote.writes.length,2);
  const publicData=fs.readFileSync(path.join(root,'dist/assets/journeys.js'),'utf8');assert.match(publicData,new RegExp(video.id));assert.doesNotMatch(publicData,new RegExp(video.sourceHash));assert.doesNotMatch(publicData,/PRIVATE-original|PRIVATE SOURCE/);
@@ -59,10 +61,12 @@ test('private intake strips metadata, retains originals privately, deduplicates 
 test('bad inputs, missing day, oversized/long videos and exceeded storage never publish',async t=>{
  const root=fixture(t),journey=loadContent(root).data.journeys[0],input={journeyId:journey.id,dayId:journey.days[0].id,title:'Fixture',filename:'clip.mov',bytes:Buffer.from('not-video')};
  await assert.rejects(importStudioVideo(root,{...input,dayId:'unknown'}),/Choose a day/);await assert.rejects(importStudioVideo(root,{...input,filename:'bad.m3u8'}),/Choose a MOV/);await assert.rejects(importStudioVideo(root,input),/could not be read/);
+ await assert.rejects(importStudioVideo(root,{...input,takenAt:'2026-02-30 · 12:00'}),/Capture time/);
  assert.throws(()=>videoFacts({streams:[{codec_type:'video',width:20,height:20}],format:{duration:301}}),/5 minutes/);
  assert.throws(()=>verifyVideoDerivative({streams:[{codec_type:'video',width:20,height:20,codec_name:'h264',pix_fmt:'yuv420p',tags:{location:'secret'}}],format:{duration:1}}),/private source metadata/);
  assert.throws(()=>accountStorageBytes({}),/Cannot verify/);
- await importStudioVideo(root,{...input,bytes:synthetic(root)});const remote=remoteFixture();remote.usage=39_999_999_999;
+ const imported=await importStudioVideo(root,{...input,bytes:synthetic(root)});const remote=remoteFixture();remote.usage=39_999_999_999;
+ const untimed=await publishVideoAssets(root,journey.id);assert.equal(untimed.datedVideos,0);assert.deepEqual(untimed.undatedVideoIds,[imported.video.id],'The review plan makes missing ordering metadata visible without inventing capture time');
  await assert.rejects(publishVideoAssets(root,journey.id,{publish:true,remote:remote.api}),/40 GB/);assert.equal(remote.writes.length,0);
  remote.usage=1;remote.publicBucket=true;await assert.rejects(publishVideoAssets(root,journey.id,{publish:true,remote:remote.api}),/Disable all public/);assert.equal(remote.writes.length,0);
  remote.usage=34_139_237_524;remote.publicBucket=false;
@@ -77,10 +81,12 @@ test('full-range rotated camera footage imports as an upright standard-range der
  execFileSync(process.env.ATLAS_FFMPEG||'ffmpeg',['-nostdin','-v','error','-display_rotation','90','-i',source,'-c','copy','-y',rotated],{timeout:30000});
  assert.equal(videoFacts(await probeVideo(rotated)).video.pix_fmt,'yuvj420p');
  for(const journey of [data.journeys.find(j=>j.id==='switzerland-italy-family-2026'),data.journeys.find(j=>j.kind==='demo'),data.journeys.find(j=>j.id===fresh.id)]){
-  const {video}=await importStudioVideo(root,{journeyId:journey.id,dayId:journey.days[0].id,title:'Synthetic full-range portrait',filename:'rotated.mov',bytes:fs.readFileSync(rotated)});
+  const takenAt=journey.days[0].calendarDate+' · 11:00';
+  const {video}=await importStudioVideo(root,{journeyId:journey.id,dayId:journey.days[0].id,title:'Synthetic full-range portrait',takenAt,filename:'rotated.mov',bytes:fs.readFileSync(rotated)});
   const facts=verifyVideoDerivative(await probeVideo(privateVideoFile(root,video.src)));
   assert.equal(facts.width,240);assert.equal(facts.height,320);assert.equal(facts.video.pix_fmt,'yuv420p');assert.notEqual(facts.video.color_range,'pc');
   assert.ok(!facts.video.side_data_list?.some(item=>item.rotation));
   assert.equal(video.assetStatus,'local');
+  assert.equal(video.takenAt,takenAt,'Reference, demo and fresh-draft imports retain explicit capture time');
  }
 });

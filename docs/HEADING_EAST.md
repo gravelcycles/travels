@@ -1,5 +1,33 @@
 # Backpacking Europe: Heading East
 
+## Clip chronology and Places refresh — 1 January 2027
+
+The owner reported that the latest clips were all at their albums' ends and
+reaffirmed timestamp interleaving, then requested a Places/list/photo refresh
+using the established intake history. The ten final-batch clips had their camera
+times in display titles but lacked `takenAt`. Recovered the ten ordering fields
+from the original intake's camera metadata and rechecked each untouched MOV's
+SHA-256 against its source record; no title/filename inference was used.
+
+The existing shared sorter now interleaves all six Kraków clips among the
+6 November stills, places Zakopane's 07:10 clip before the final 07:13 still,
+and puts the 23 November Sighișoara clip before its 25–26 November stills.
+Cluj-Napoca/Arad remain video-only albums. Prior Forni/Vienna/family placement,
+all still relative order, saved edits, Trash, media IDs and derivative bytes
+are preserved. Native import/API now retain explicit validated `takenAt`, and
+publisher review plans list undated IDs. Targeted reference/demo/fresh-draft
+and actual Heading East regressions pass (79 targeted / 984 full-suite tests),
+as does the production build. Local desktop filmstrip and 390 × 844 phone grid
+confirm the actual mixed positions above without console errors. Public release
+verification is pending; anonymous native-media playback remains protected.
+
+The saved list now contains 76 entries. Exact-branch review found 19 new city
+matches (46 planned total), while eight new out-of-itinerary entries and the
+22 earlier detours remain excluded. Places/photo intake is still in progress;
+existing reviewed image selections, saved status and traveler-authored fields
+remain authoritative. [WIP](../WIP.md#heading-east-clip-chronology-and-places-refresh--1-january-2027)
+tracks the precise remaining work.
+
 ## Final photo batch — 31 December 2026
 
 Owner request: “there's a new batch of heading east photos. pls process and

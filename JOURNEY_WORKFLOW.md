@@ -760,8 +760,15 @@ videos preserve the ordinary photo-only experience. A day containing only
 video still has a working gallery. Existing photo order and day assignments
 are preserved. A clip's optional `takenAt` records a reviewed camera-local
 `YYYY-MM-DD · HH:mm` timestamp, with optional `:ss`; invalid dates/times fail
-validation. Interleave dated clips against the longest chronological sequence
-of dated stills inside that event's calendar range. Ignore out-of-place stills
+validation. Native bulk imports must
+pass the reviewed value as `takenAt` to `importStudioVideo` (or the matching
+`/api/videos/import` parameter); a timestamp-looking title does not supply it.
+The publisher's review plan reports `datedVideos` and `undatedVideoIds` so a
+missing field is visible before upload. Verify positions in the actual newly
+populated albums, including clips before the first and between the last stills.
+This carries the owner's repeated **1 January 2027** chronology correction
+forward to intake, not only the sorter. Interleave dated clips against the
+longest chronological sequence of dated stills inside that event's calendar range. Ignore out-of-place stills
 as ordering anchors without moving them. A timestamped clip before/after the
 available anchors goes before/after that sequence. Older still labels such as
 `16 Aug · 11:00` resolve their missing year only from the owning event's calendar

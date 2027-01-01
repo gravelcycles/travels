@@ -1018,6 +1018,27 @@ test('timestamped video placement inherits real, demo and independently populate
   assert.equal(heading.videos.find(video=>video.id===removedClipId).hidden,true,'The removed 32-second clip stays recoverable in source');
   assert.ok(!media.ordered.some(item=>item.id===removedClipId),'The removed clip is absent from the reader');
   assert.equal(vienna[0].mediaType,'video');
+  const recoveredCameraTimes={
+    '5f160f4e227397b1595b':'2026-11-28 · 14:07',
+    'fb4056aa255041e12e07':'2026-11-06 · 20:52',
+    '3e48331be2246fcffc65':'2026-11-06 · 21:00',
+    'f62e58cc752a59b10192':'2026-11-06 · 21:02',
+    'e741dc73a0a41b1cd0bc':'2026-11-06 · 21:03',
+    '42d6db23a680ce87d58d':'2026-11-06 · 22:01',
+    '4ed18472b1d9a05ac1e8':'2026-11-06 · 22:03',
+    '928268f5996901a457bb':'2026-11-13 · 07:10',
+    '9991fa28916d22b38552':'2026-11-22 · 16:14',
+    '0533d134bcd803cfc005':'2026-11-23 · 14:04'
+  };
+  for(const [suffix,takenAt] of Object.entries(recoveredCameraTimes)){
+    const video=heading.videos.find(v=>v.id===`backpacking-europe-heading-east-video-${suffix}`);
+    assert.equal(video.takenAt,takenAt,'The last camera batch must save its ordering time, not only a timestamp-looking title');
+    const day=heading.days.find(d=>d.id===video.dayId),items=media.byDay.get(day.id),position=items.findIndex(p=>p.id===video.id),time=globalThis.JOURNEY_ATLAS_MEDIA.captureTime(takenAt);
+    const anchors=items.map((p,i)=>({p,i,time:globalThis.JOURNEY_ATLAS_MEDIA.captureTime(p.takenAt,day)})).filter(a=>!a.p.mediaType&&a.time!==null&&a.p.takenAt.slice(0,10)>=day.calendarDate&&a.p.takenAt.slice(0,10)<=(day.calendarEndDate||day.calendarDate));
+    for(const anchor of anchors)assert.ok(anchor.i<position?anchor.time<=time:anchor.time>=time,`${day.title}: ${video.id} must interleave among its dated stills`);
+  }
+  assert.equal(media.byDay.get('backpacking-europe-heading-east-sighisoara-stay')[0].mediaType,'video','The 23 November clip precedes the 25–26 November stills');
+  const zakopane=media.byDay.get('backpacking-europe-heading-east-zakopane-stay');assert.equal(zakopane.at(-2).mediaType,'video');assert.equal(zakopane.at(-1).takenAt,'2026-11-13 · 07:13');
   const expectedHeadingIds=[...heading.photos,...heading.videos.filter(video=>!video.hidden)].map(item=>item.id).sort();
   assert.deepEqual(media.ordered.map(item=>item.id).sort(),expectedHeadingIds,'Every non-trashed still and non-hidden clip remains in the source preview as batches grow');
   assert.deepEqual(heading,before);
