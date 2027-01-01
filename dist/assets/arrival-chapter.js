@@ -117,6 +117,17 @@
   function traceWorkerMain() {
     let canvas = null, ctx = null, width = 0, height = 0, ratio = 1;
     let trails = [], progress = 0, duration = 1500, syncTime = 0, running = false, timer = null, lastDrawn = -1;
+    const hasPath2D = typeof self.Path2D === 'function';
+
+    function resetTrailPaths() {
+      if (!hasPath2D) return;
+      for (const trail of trails) {
+        const path = new self.Path2D();
+        if (trail.points.length) path.moveTo(trail.points[0][0], trail.points[0][1]);
+        trail.path = path;
+        trail.vertex = 0;
+      }
+    }
 
     function sampleTrail(trail, localProgress) {
       const amount = Math.max(0, Math.min(1, localProgress));
@@ -142,6 +153,7 @@
       if (!ctx || !trails.length) return;
       const p = Math.max(0, Math.min(1, value));
       if (Math.abs(p - lastDrawn) < 0.0002 && lastDrawn >= 0) return;
+      if (p < lastDrawn) resetTrailPaths();
       lastDrawn = p;
       ctx.clearRect(0, 0, width, height);
       const active = trails.find(t => p < t.end) || trails[trails.length - 1];
@@ -151,18 +163,33 @@
         if (p <= trail.start) continue;
         const isActive = trail === active;
         const endIndex = isActive ? tipSample.index - 1 : trail.points.length - 1;
-        ctx.beginPath();
-        ctx.moveTo(trail.points[0][0], trail.points[0][1]);
-        for (let i = 1; i <= endIndex; i++) ctx.lineTo(trail.points[i][0], trail.points[i][1]);
-        if (isActive) ctx.lineTo(tipSample.point[0], tipSample.point[1]);
         const style = trail.style;
         ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-        if (style.casing) {
-          ctx.setLineDash([]); ctx.lineWidth = style.casingWidth;
-          ctx.strokeStyle = style.casing; ctx.globalAlpha = 0.96; ctx.stroke();
+        if (hasPath2D && trail.path) {
+          while (trail.vertex < endIndex) {
+            const pt = trail.points[++trail.vertex];
+            trail.path.lineTo(pt[0], pt[1]);
+          }
+          const drawPath = isActive ? new self.Path2D(trail.path) : trail.path;
+          if (isActive) drawPath.lineTo(tipSample.point[0], tipSample.point[1]);
+          if (style.casing) {
+            ctx.setLineDash([]); ctx.lineWidth = style.casingWidth;
+            ctx.strokeStyle = style.casing; ctx.globalAlpha = 0.96; ctx.stroke(drawPath);
+          }
+          ctx.setLineDash((style.dash || []).map(v => v * style.width));
+          ctx.lineWidth = style.width; ctx.strokeStyle = style.color; ctx.globalAlpha = 1; ctx.stroke(drawPath);
+        } else {
+          ctx.beginPath();
+          ctx.moveTo(trail.points[0][0], trail.points[0][1]);
+          for (let i = 1; i <= endIndex; i++) ctx.lineTo(trail.points[i][0], trail.points[i][1]);
+          if (isActive) ctx.lineTo(tipSample.point[0], tipSample.point[1]);
+          if (style.casing) {
+            ctx.setLineDash([]); ctx.lineWidth = style.casingWidth;
+            ctx.strokeStyle = style.casing; ctx.globalAlpha = 0.96; ctx.stroke();
+          }
+          ctx.setLineDash((style.dash || []).map(v => v * style.width));
+          ctx.lineWidth = style.width; ctx.strokeStyle = style.color; ctx.globalAlpha = 1; ctx.stroke();
         }
-        ctx.setLineDash((style.dash || []).map(v => v * style.width));
-        ctx.lineWidth = style.width; ctx.strokeStyle = style.color; ctx.globalAlpha = 1; ctx.stroke();
       }
       ctx.save();
       ctx.setLineDash([]);
@@ -200,6 +227,7 @@
       } else if (data.type === 'project') {
         width = data.width; height = data.height; ratio = data.ratio;
         trails = data.trails; duration = data.duration || 1500;
+        resetTrailPaths();
         if (canvas && ctx) {
           const nextW = Math.max(1, Math.round(width * ratio));
           const nextH = Math.max(1, Math.round(height * ratio));
@@ -208,14 +236,21 @@
             canvas.height = nextH;
           }
           ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+          const resumeAt = Math.max(progress, lastDrawn < 0 ? 0 : lastDrawn);
           lastDrawn = -1;
-          if (syncTime > 0) render(progress);
+          if (syncTime > 0) render(resumeAt);
         }
       } else if (data.type === 'sync') {
+        // Keep the 120 Hz dot monotonic so rAF timestamp lag never pulls the
+        // marker backward behind an extrapolated worker frame; allow resets on replay.
+        if (data.progress < lastDrawn - 0.05) {
+          lastDrawn = -1;
+          resetTrailPaths();
+        }
         progress = data.progress;
         duration = data.duration || duration;
         syncTime = self.performance ? self.performance.now() : Date.now();
-        render(progress);
+        render(Math.max(lastDrawn < 0 ? 0 : lastDrawn, progress));
         if (progress < 1 && !running) {
           running = true;
           timer = self.setTimeout(tick, 8);
@@ -234,10 +269,21 @@
     if (typeof canvas.transferControlToOffscreen !== 'function' || typeof env.Worker !== 'function' || typeof env.Blob !== 'function' || typeof env.URL?.createObjectURL !== 'function') return null;
     let worker = null, workerURL = '', offscreen = null, destroyed = false, lastProgress = -1;
     let releaseBoost = null;
+    function destroy() {
+      if (destroyed) return;
+      destroyed = true;
+      map.off('move', project); map.off('resize', project);
+      try { worker?.postMessage({ type: 'stop' }); } catch { /* Worker may already be closing. */ }
+      worker?.terminate(); worker = null;
+      if (workerURL) { env.URL.revokeObjectURL(workerURL); workerURL = ''; }
+      releaseBoost?.(); releaseBoost = null;
+      canvas.remove();
+    }
     try {
       offscreen = canvas.transferControlToOffscreen();
       workerURL = env.URL.createObjectURL(new env.Blob([`(${traceWorkerMain.toString()})();`], { type: 'text/javascript' }));
       worker = new env.Worker(workerURL);
+      worker.onerror = destroy;
       worker.postMessage({ type: 'init', canvas: offscreen }, [offscreen]);
       releaseBoost = env.JOURNEY_ATLAS_120HZ?.acquireBoost?.() || null;
     } catch {
@@ -248,7 +294,7 @@
     }
     canvas.dataset.traceRenderer = 'offscreen-120hz';
     function project() {
-      if (destroyed) return;
+      if (destroyed || !worker) return;
       const base = map.getCanvas(), ratio = pixelRatio();
       const trails = plan.legs.map(leg => ({
         points: leg.coordinates.map(point => { const p = map.project(point); return [p.x, p.y]; }),
@@ -262,20 +308,11 @@
     map.on('move', project); map.on('resize', project);
     return {
       draw(frame) {
-        if (destroyed || frame.progress === lastProgress) return;
+        if (destroyed || !worker || frame.progress === lastProgress) return;
         lastProgress = frame.progress;
         worker.postMessage({ type: 'sync', progress: frame.progress, duration: plan.duration || 1500 });
       },
-      destroy() {
-        if (destroyed) return;
-        destroyed = true;
-        map.off('move', project); map.off('resize', project);
-        try { worker.postMessage({ type: 'stop' }); } catch { /* Worker may already be closing. */ }
-        worker.terminate();
-        if (workerURL) env.URL.revokeObjectURL(workerURL);
-        releaseBoost?.(); releaseBoost = null;
-        canvas.remove();
-      }
+      destroy
     };
   }
 

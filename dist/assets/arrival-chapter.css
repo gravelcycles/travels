@@ -130,11 +130,11 @@
   flex-wrap: nowrap;
   gap: 2.5px;
   max-width: 100%;
-  will-change: transform;
 }
 .flap-group.is-gliding {
   position: relative;
   z-index: 12;
+  will-change: transform;
 }
 /* Individual Solari module well — NO overflow:hidden so 3D rotateX flare reads realistically */
 .flap-tile {
@@ -266,12 +266,17 @@
   z-index: 5;
   transform-origin: center bottom;
   transform-style: preserve-3d;
-  will-change: transform, opacity;
   pointer-events: none;
   opacity: 0;
 }
+.split-flap-board[data-flipping="true"] .flap-card {
+  will-change: transform, opacity;
+}
+.flap-face-front {
+  transform: translateZ(0.1px);
+}
 .flap-face-back {
-  transform: rotateX(180deg);
+  transform: rotateX(180deg) translateZ(0.1px);
 }
 
 /* Departing "FROM →" ghost while destination tiles glide into place */

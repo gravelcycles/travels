@@ -68,17 +68,19 @@
         // the downward drag the traveler makes next.
         if (y < 8 || vertical && y <= Math.abs(event.clientX - drag.x)) return;
         drag.active = true; surface.dataset.dragging = 'true';
+        const height = surface.getBoundingClientRect().height;
+        drag.span = Math.max(160, height * .6);
+        drag.threshold = Math.min(96, Math.max(64, height * .16));
         releaseBoost = root.JOURNEY_ATLAS_120HZ?.acquireBoost?.() || null;
       }
       event.preventDefault();
       drag.distance = Math.max(0, y);
       surface.style.setProperty(property, `${drag.distance}px`);
-      const span = Math.max(160, surface.getBoundingClientRect().height * .6);
-      surface.style.setProperty('--sheet-drag-progress', String(Math.min(1, drag.distance / span)));
+      surface.style.setProperty('--sheet-drag-progress', String(Math.min(1, drag.distance / drag.span)));
     });
     heading.addEventListener('pointerup', event => {
       if (!drag || event.pointerId !== drag.id) return;
-      const threshold = Math.min(96, Math.max(64, surface.getBoundingClientRect().height * .16));
+      const threshold = drag.threshold ?? Math.min(96, Math.max(64, surface.getBoundingClientRect().height * .16));
       const distance = Math.max(0, event.clientY - drag.y);
       const elapsed = (root.performance?.now ? root.performance.now() : Date.now()) - drag.time;
       const flick = elapsed >= 25 && distance >= 44 && distance / elapsed > .65;

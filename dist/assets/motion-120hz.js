@@ -47,7 +47,7 @@
     }
 
     function flushTick(now) {
-      if (boostCount <= 0 || reduced()) {
+      if (boostCount <= 0 || reduced() || doc?.hidden) {
         rafId = null;
         return;
       }
@@ -69,7 +69,7 @@
     })();
 
     function pumpScroller() {
-      if (boostCount <= 0 || reduced() || !needsScrollNudge) {
+      if (boostCount <= 0 || reduced() || !needsScrollNudge || doc?.hidden) {
         nudgeTimer = null;
         return;
       }
@@ -84,6 +84,18 @@
       }
       nudgeTimer = env.setTimeout ? env.setTimeout(pumpScroller, 260) : null;
     }
+
+    doc?.addEventListener?.('visibilitychange', () => {
+      if (doc.hidden) {
+        if (rafId !== null && env.cancelAnimationFrame) env.cancelAnimationFrame(rafId);
+        rafId = null;
+        if (nudgeTimer !== null && env.clearTimeout) env.clearTimeout(nudgeTimer);
+        nudgeTimer = null;
+      } else if (boostCount > 0 && !reduced() && modeActive()) {
+        if (rafId === null && env.requestAnimationFrame) rafId = env.requestAnimationFrame(flushTick);
+        if (nudgeTimer === null) pumpScroller();
+      }
+    });
 
     function acquireBoost() {
       if (reduced() || !modeActive()) return () => {};

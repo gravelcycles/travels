@@ -298,7 +298,7 @@ test('fitted selection resets pan without measuring image bounds, including a no
     assert.equal(f.node('#modal-photo').style.transform,'translate3d(0px,0px,0) scale(1)');
     assert.equal(f.node('.photo-viewer').dataset.zoomed,'false');
     assert.equal(heightReads,0,'Fitted resets do not need vertical pan bounds');
-    assert.equal(widthReads,3,'Only the three transform placements need the stage width');
+    assert.equal(widthReads,0,'Cached stage width avoids forced clientWidth reads during fitted selection');
   }
 });
 

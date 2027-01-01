@@ -165,9 +165,8 @@ a.journey-card { border-radius: var(--radius-m); border-color: var(--line); box-
 .day-row.active, .day-row.route-preview, .leg-card:focus-visible, .leg-card.route-preview { background: var(--tint); }
 @media (hover: hover) { .day-row:hover, .leg-card:hover, .bubble-card button:hover:not(:disabled) { background: var(--tint); } .bubble-card .bubble-photo-open:hover:not(:disabled) { background: transparent; } }
 .day-row { border-top-color: var(--line); }
-.map-header { background: var(--panel); }
+:root:not([data-liquid-glass="on"]) .map-header { background: var(--panel); }
 .site-header { border-bottom-color: transparent; }
-:root[data-liquid-glass="on"] .map-header { background: var(--glass-surface-strong, var(--panel)); }
 :root[data-liquid-glass="on"] .site-header { border-bottom-color: rgba(255, 255, 255, .18); }
 
 /* ---- Photographs lead ---------------------------------------------------- */

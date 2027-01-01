@@ -290,9 +290,13 @@ Contract for [O23](OWNER_DECISIONS.md#120-hz-ios-safari-motion-full-liquid-glass
 - **120 Hz `OffscreenCanvas` photo stage:** `photo-swipe-raster.js` upgrades
   to a single `.mobile-photo-stage-canvas` worker when
   `HTMLCanvasElement.prototype.transferControlToOffscreen` exists, receiving
-  immediate swipe/dismiss poses and running 120 Hz settle curves while keeping
-  three bounded fitted slots, native zoom ownership, lock cleanup and the
-  3-canvas `bitmaprenderer` fallback.
+  immediate swipe/dismiss poses with explicit per-slot fit offsets and running
+  120 Hz settle curves (interruptible at exact visual position via
+  `stopSettle()`) while skipping unchanged GPU buffer reallocations, gating
+  canvas visibility on `data-painted` until first paint while seamlessly
+  promoting already-painted swipe neighbors, and keeping three bounded fitted
+  slots, native zoom ownership, lock cleanup and the 3-canvas `bitmaprenderer`
+  fallback.
 - **Split-flap ticker & settled place plaque:** `split-flap.js` mounts inside
   `#arrival-ticker` (sibling of `#arrival-title` in `journey.html`) during
   `framing` and `arrival`, keyed by route + mode (never `phase`, preventing

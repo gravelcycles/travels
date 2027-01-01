@@ -148,10 +148,28 @@ redundant nested `backdrop-filter` passes and per-mousemove `--glass-x`/`--glass
 style recalcs in `liquid-glass.css`/`.js`, gated `motion-120hz.js`'s
 smooth-scroll nudge to iOS WebKit, and fixed `.maplibregl-popup` (`z-index: 20`)
 / `.map-place-card` (`18`) stacking so open map popups always sit cleanly above
-photo bubbles and stop signposts. Live
-Chrome DevTools inspection could not connect (`DevToolsActivePort` absent on
-host); physical ProMotion iPhone Safari verification remains the real test after
-publication.
+photo bubbles and stop signposts. Deep photo-viewer flash/jump & next-level
+polish pass eliminated: unconditional `OffscreenCanvas` buffer reallocations on
+unchanged `resize()` calls during photo changes, swipe-commit `dx = 0` snaps
+before `settleSwipe`, conflicting `pose(dx=0)` messages before `settle()` and
+stale `lastPose` frames in `transform()`, stale-canvas-over-native-`<img>`
+flashes via `data-painted` opacity gating plus seamless promotion of
+already-painted swipe neighbors, `toggleZoom()`'s 1-frame final-scale jump via
+pure target clamping, mid-settle neighbor `load` aborts, regex-parsed zoomed
+transforms, desktop single/double-click zoom swallowing (`>= 240 ms` toggle)
+and per-`pointermove` layout reads, accidental post-drag desktop backdrop
+closes, low-contrast desktop Liquid Glass `.photo-close`/`.open-photo-comments`,
+backward 120 Hz route-trace dot jitter (plus per-leg `Path2D` worker caching),
+split-flap phone departing-ghost detach bug, uniform FLIP glide scaling,
+idle `will-change` GPU layers, infinite hover WebGL ticking in `lensWorkerMain`,
+hidden opposite-breakpoint WebGL lens allocation (halving iOS Safari WebGL
+contexts), no-op desktop sidebar `backdrop-filter` passes, `feel.css`'s
+`.map-header` specular override, backgrounded-tab booster ticks, and
+per-`pointermove` `getBoundingClientRect()` layout thrashing in
+`bindDismissGesture`. Verified with all **986 tests** (`npm test`) and a clean
+`npm run build`. Live Chrome DevTools inspection could not connect
+(`DevToolsActivePort` absent on host); physical ProMotion iPhone Safari
+verification remains the real test after publication.
 
 ## Heading East final photo batch — 31 December 2026
 

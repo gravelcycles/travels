@@ -1,5 +1,41 @@
 # Changelog
 
+## 1 January 2027 — Photo viewer flash/jump elimination and 120 Hz / Liquid Glass polish
+
+- Eliminated mobile fullscreen photo viewer flashes and jumps in
+  `photo-swipe-raster.js`, `mobile-ux.js` and `mobile.css`: skipped redundant
+  `OffscreenCanvas` resizes (preventing GPU backing-store reallocation on every
+  photo change), held the swipe release offset through `updateViewer()` so
+  neither DOM nor worker snaps to `0` before settling, skipped conflicting
+  `pose(dx=0)` messages right before `settle()` and stale previous-frame poses
+  inside `transform()`, kept the `OffscreenCanvas` invisible (`data-painted`)
+  until the worker paints while seamlessly promoting already-painted swipe
+  neighbors with zero native-`<img>` flicker, passed explicit per-slot fit
+  offsets instead of regex-parsing live transforms, tracked exact worker settle
+  position on swipe interruption, guarded neighbor `load` events during settle,
+  and replaced `toggleZoom()`'s full-scale flash with pure target clamping.
+- Fixed desktop photo viewer zoom, click and contrast issues (`photo-zoom.js`,
+  `app.js`, `styles.css`, `liquid-glass.css`): stopped swallowing a deliberate
+  second click (`>= 240 ms`) when the OS classifies it as `dblclick`, eliminated
+  per-`pointermove` layout reads via cached frame bounds, prevented accidental
+  backdrop closes right after drags/swipes (`wasDragged()`), scoped
+  `#modal-photo` `will-change: transform` to open dialogs only, and upgraded
+  desktop Liquid Glass `.photo-close` and `.open-photo-comments` to deep
+  obsidian glass for >10:1 contrast over the light sidebar.
+- Fixed 120 Hz route trace, split-flap, Liquid Glass and sheet-drag performance
+  bugs (`arrival-chapter.js`, `split-flap.js`, `arrival-chapter.css`,
+  `liquid-glass.js`, `liquid-glass.css`, `feel.css`, `motion-120hz.js`,
+  `photo-comments.js`): made `traceWorkerMain` monotonic on `sync` (eliminating
+  dot jitter from lagging `rAF` timestamps) with per-leg `Path2D` caching and
+  error cleanup; tracked/canceled in-flight split-flap glides and departing
+  ghosts (including pre-detach coordinates for phone settles, uniform scale,
+  and active-only `will-change` + 3D backface Z separation); stopped
+  `lensWorkerMain`'s 120 Hz WebGL loop once hover settles and mounted lens
+  workers only for visible breakpoint nav bars (halving WebGL contexts on iOS
+  Safari); removed redundant desktop sidebar `backdrop-filter` blur passes and
+  the `feel.css` `.map-header` specular override; paused the 120 Hz booster
+  while tabs are hidden; and cached sheet height once per dismiss drag.
+
 ## 1 January 2027 — Refresh Heading East saved Places and photographs
 
 - Reviewed the same 76-entry list and matched 19 additions to existing city stays:

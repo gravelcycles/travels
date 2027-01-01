@@ -184,20 +184,32 @@
     }, () => {});
   }
 
-  function spawnDepartingGhost(sourceNodes, env = root) {
+  function spawnDepartingGhost(sourceNodes, env = root, activeGhosts = null, pos = null) {
     const doc = env.document;
-    if (!doc?.body || !sourceNodes.length) return;
-    const rects = sourceNodes.map(n => n?.getBoundingClientRect?.()).filter(r => r && r.width > 0 && r.height > 0);
-    if (!rects.length) return;
-    const left = Math.min(...rects.map(r => r.left));
-    const top = Math.min(...rects.map(r => r.top));
+    if (!doc?.body || !sourceNodes.length) return null;
+    let left, top;
+    if (pos && Number.isFinite(pos.left) && Number.isFinite(pos.top)) {
+      left = pos.left; top = pos.top;
+    } else {
+      const rects = sourceNodes.map(n => n?.getBoundingClientRect?.()).filter(r => r && r.width > 0 && r.height > 0);
+      if (!rects.length) return null;
+      left = Math.min(...rects.map(r => r.left));
+      top = Math.min(...rects.map(r => r.top));
+    }
     const ghost = doc.createElement('div');
     ghost.className = 'split-flap-depart-ghost';
     ghost.setAttribute('aria-hidden', 'true');
     ghost.style.left = `${left}px`;
     ghost.style.top = `${top}px`;
     for (const node of sourceNodes) {
-      if (node?.cloneNode) ghost.append(node.cloneNode(true));
+      if (node?.cloneNode) {
+        const clone = node.cloneNode(true);
+        // Hide any mid-flip card caught during "Skip to city" so the ghost stays crisp.
+        for (const card of clone.querySelectorAll?.('.flap-card') || []) {
+          if (card.style) card.style.opacity = '0';
+        }
+        ghost.append(clone);
+      }
     }
     doc.body.append(ghost);
     if (typeof ghost.animate === 'function') {
@@ -205,39 +217,55 @@
         { opacity: 1, transform: 'translate3d(0, 0, 0) scale(1)' },
         { opacity: 0, transform: 'translate3d(-12px, -4px, 0) scale(.96)' }
       ], { duration: 220, easing: 'cubic-bezier(.4, 0, 1, 1)', fill: 'forwards' });
-      anim.finished.then(() => ghost.remove(), () => ghost.remove());
+      const cleanup = () => { activeGhosts?.delete(cleanup); try { anim.cancel?.(); } catch {} ghost.remove(); };
+      activeGhosts?.add(cleanup);
+      anim.finished.then(cleanup, cleanup);
+      return cleanup;
     } else {
       ghost.remove();
+      return null;
     }
   }
 
-  function glideElement(targetEl, fromRect, { reducedMotion = false, env = root, duration = 480 } = {}) {
-    if (reducedMotion || !targetEl || !fromRect || !fromRect.width || !fromRect.height) return false;
+  function glideElement(targetEl, fromRect, { reducedMotion = false, env = root, duration = 480, onCancel = null } = {}) {
+    if (reducedMotion || !targetEl || !fromRect || !fromRect.width || !fromRect.height) return null;
     const toRect = targetEl.getBoundingClientRect?.();
-    if (!toRect || !toRect.width || !toRect.height) return false;
+    if (!toRect || !toRect.width || !toRect.height) return null;
     const dx = fromRect.left - toRect.left;
     const dy = fromRect.top - toRect.top;
     const sx = fromRect.width / toRect.width;
     const sy = fromRect.height / toRect.height;
-    if (Math.hypot(dx, dy) < 2 && Math.abs(sx - 1) < 0.02 && Math.abs(sy - 1) < 0.02) return false;
-    if (typeof targetEl.animate !== 'function') return false;
+    // Keep Solari letterforms undistorted when a truncated route segment glides
+    // into a wider full destination plaque.
+    const uniform = Math.abs(sx - sy) > 0.15;
+    const scaleX = uniform ? sy : sx;
+    if (Math.hypot(dx, dy) < 2 && Math.abs(scaleX - 1) < 0.02 && Math.abs(sy - 1) < 0.02) return null;
+    if (typeof targetEl.animate !== 'function') return null;
 
     const releaseBoost = env.JOURNEY_ATLAS_120HZ?.acquireBoost?.() || null;
     targetEl.classList.add('is-gliding');
     const anim = targetEl.animate([
-      { transformOrigin: 'top left', transform: `translate3d(${dx}px, ${dy}px, 0) scale(${sx}, ${sy})` },
+      { transformOrigin: 'top left', transform: `translate3d(${dx}px, ${dy}px, 0) scale(${scaleX}, ${sy})` },
       { transformOrigin: 'top left', transform: 'translate3d(0, 0, 0) scale(1, 1)' }
     ], {
       duration,
       easing: 'cubic-bezier(.22, 1, .36, 1)',
       fill: 'none'
     });
+    let done = false;
     const finish = () => {
+      if (done) return;
+      done = true;
       targetEl.classList.remove('is-gliding');
       releaseBoost?.();
+      onCancel?.(finish);
+    };
+    const cancel = () => {
+      try { anim.cancel?.(); } catch { /* ignore */ }
+      finish();
     };
     anim.finished.then(finish, finish);
-    return true;
+    return cancel;
   }
 
   function create(container, { env = root } = {}) {
@@ -248,8 +276,17 @@
     let lastKind = '';
     let statusLabelEl = null;
     let releaseBoost = null;
+    let cancelGlide = null;
+    const activeGhosts = new Set();
 
     const nowMs = () => (env.performance?.now ? env.performance.now() : Date.now());
+
+    function clearTransients() {
+      cancelGlide?.();
+      cancelGlide = null;
+      for (const cleanup of [...activeGhosts]) cleanup();
+      activeGhosts.clear();
+    }
 
     function stopLoop() {
       if (rafId !== null) {
@@ -257,6 +294,8 @@
         rafId = null;
       }
       for (const cell of cells) cancelTileAnims(cell);
+      clearTransients();
+      if (container?.dataset) delete container.dataset.flipping;
       releaseBoost?.();
       releaseBoost = null;
     }
@@ -333,6 +372,7 @@
       });
       if (!tracks.length) return;
 
+      if (container?.dataset) container.dataset.flipping = 'true';
       releaseBoost = env.JOURNEY_ATLAS_120HZ?.acquireBoost?.() || null;
 
       function tick(frameNow) {
@@ -358,6 +398,7 @@
         if (remainingTracks > 0) {
           rafId = env.requestAnimationFrame(tick);
         } else {
+          if (container?.dataset) delete container.dataset.flipping;
           releaseBoost?.();
           releaseBoost = null;
         }
@@ -375,7 +416,11 @@
         container.querySelector?.('.flap-from'),
         container.querySelector?.('.flap-tile-arrow')
       ].filter(Boolean);
-      return { rect, departing };
+      const depRects = departing.map(n => n?.getBoundingClientRect?.()).filter(r => r && r.width > 0 && r.height > 0);
+      const departingPos = depRects.length
+        ? { left: Math.min(...depRects.map(r => r.left)), top: Math.min(...depRects.map(r => r.top)) }
+        : null;
+      return { rect, departing, departingPos };
     }
 
     function show(text, { phase = 'arrival', mode = '', reducedMotion = false, force = false } = {}) {
@@ -443,13 +488,12 @@
         : null;
       const origin = glideFrom || internalOrigin;
 
-      if (origin?.departing?.length && !reducedMotion) {
-        spawnDepartingGhost(origin.departing, env);
-      }
-
       lastKey = placeKey;
       lastKind = 'place';
       stopLoop();
+      if (origin?.departing?.length && !reducedMotion) {
+        spawnDepartingGhost(origin.departing, env, activeGhosts, origin.departingPos || null);
+      }
       container.innerHTML = '';
       container.hidden = false;
       container.dataset.tickerActive = 'true';
@@ -472,7 +516,7 @@
       }
 
       if (origin?.rect && !reducedMotion) {
-        glideElement(placeRow.group, origin.rect, { reducedMotion, env });
+        cancelGlide = glideElement(placeRow.group, origin.rect, { reducedMotion, env });
       } else {
         runDrumCascade(cells, { reducedMotion, compact: true });
       }

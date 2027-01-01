@@ -1106,9 +1106,11 @@
 
   function cancelArrival() {
     cancelOpeningRoute();
-    $('#arrival-chapter')?._arrivalTicker?.clear();
-    $('.mobile-day-summary')?._placeTicker?.clear();
-    if ($('.mobile-day-summary')?.dataset) delete $('.mobile-day-summary').dataset.placeTicker;
+    const panel = $('#arrival-chapter'), summary = $('.mobile-day-summary');
+    panel?._arrivalTicker?.clear();
+    if (panel?.dataset) delete panel.dataset.tickerVisible;
+    summary?._placeTicker?.clear();
+    if (summary?.dataset) delete summary.dataset.placeTicker;
     restoreArrivalLine(); arrivalChapter?.cancel(); arrivalPlan = null;
   }
 
@@ -2740,6 +2742,7 @@
   });
   photoDialog.addEventListener("click", (event) => {
     if (event.target === photoDialog) { photoDialog.close(); return; }
+    if (photoZoom?.wasDragged?.()) return;
     // On desktop, clicking the dark teal stage/backdrop outside the photo, video,
     // buttons or context sidebar also exits photo viewing mode cleanly.
     if (!window.matchMedia('(max-width: 900px)').matches &&

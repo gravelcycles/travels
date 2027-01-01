@@ -17,6 +17,7 @@
       lift: 0, targetLift: 0,
       visible: 0, targetVisible: 0,
       stretch: 0, targetStretch: 0,
+      dragging: false,
       tintMode: 0, darkMode: 0, time: 0
     };
     let running = false, timer = null, lastTime = 0;
@@ -223,7 +224,9 @@
         Math.abs(state.targetVisible - state.visible) < 0.003 &&
         Math.abs(state.stretch) < 0.004;
 
-      if (settled && state.targetLift < 0.01) {
+      // Stop the 120 Hz WebGL loop as soon as springs settle (even while hovered)
+      // so motionless pointers never burn GPU/battery; stay live only during active drag.
+      if (settled && !state.dragging) {
         running = false;
         timer = null;
         return;
@@ -257,6 +260,7 @@
         if (typeof data.lift === 'number') state.targetLift = data.lift;
         if (typeof data.visible === 'number') state.targetVisible = data.visible;
         if (typeof data.stretch === 'number') state.targetStretch = data.stretch;
+        if (typeof data.dragging === 'boolean') state.dragging = data.dragging;
         if (data.snap) {
           state.x = state.targetX; state.vx = 0; state.w = state.targetW;
         }
@@ -371,7 +375,7 @@
       setBoost(true);
       const m = metricsForButton(startButton);
       bar.classList.add('is-lens-active');
-      send({ x: m.x, w: m.w, lift: 1, visible: 1, stretch: 0 });
+      send({ x: m.x, w: m.w, lift: 1, visible: 1, stretch: 0, dragging: true });
     };
 
     const onPointerMove = event => {
@@ -389,12 +393,12 @@
         const m = metricsForButton(nearest);
         if (over) bar.style.setProperty('--glass-pull-x', `${Math.max(-8, Math.min(8, over * 18))}px`);
         else bar.style.removeProperty('--glass-pull-x');
-        send({ x: clampedX, w: m.w, lift: 1, visible: 1, stretch: Math.max(-1.4, Math.min(1.4, dx * 0.08 + over * 2)) });
+        send({ x: clampedX, w: m.w, lift: 1, visible: 1, stretch: Math.max(-1.4, Math.min(1.4, dx * 0.08 + over * 2)), dragging: true });
       } else if (event.pointerType === 'mouse') {
         const btn = event.target.closest?.('button');
         if (!btn) return;
         const m = metricsForButton(btn);
-        send({ x: m.x, w: m.w, lift: 0.45, visible: 0.92, stretch: 0 });
+        send({ x: m.x, w: m.w, lift: 0.45, visible: 0.92, stretch: 0, dragging: false });
       }
     };
 
@@ -405,7 +409,7 @@
       bar.style.removeProperty('--glass-pull-x');
       const target = !cancelled && moved ? buttonAtClientX(lastX) : null;
       const rest = restTarget();
-      send({ x: rest.x, w: rest.w, lift: 0, visible: 0.68, stretch: 0 });
+      send({ x: rest.x, w: rest.w, lift: 0, visible: 0.68, stretch: 0, dragging: false });
       env.setTimeout?.(() => setBoost(false), 320);
       // Only fire a synthetic click when the finger slid to a DIFFERENT button
       // than the one pressed down, preventing native double-click toggling.
@@ -417,16 +421,24 @@
     const onPointerLeave = event => {
       if (dragging || event.pointerType !== 'mouse') return;
       const rest = restTarget();
-      send({ x: rest.x, w: rest.w, lift: 0, visible: 0.68, stretch: 0 });
+      send({ x: rest.x, w: rest.w, lift: 0, visible: 0.68, stretch: 0, dragging: false });
     };
 
     const onWindowPointerUp = event => finishDrag(event, false);
     const onWindowPointerCancel = event => finishDrag(event, true);
+    const onWindowBlur = event => {
+      if (dragging) finishDrag(event, true);
+      else {
+        const rest = restTarget();
+        send({ x: rest.x, w: rest.w, lift: 0, visible: 0.68, stretch: 0, dragging: false });
+      }
+    };
     bar.addEventListener('pointerdown', onPointerDown);
     bar.addEventListener('pointermove', onPointerMove);
     bar.addEventListener('pointerleave', onPointerLeave);
     env.addEventListener?.('pointerup', onWindowPointerUp);
     env.addEventListener?.('pointercancel', onWindowPointerCancel);
+    env.addEventListener?.('blur', onWindowBlur);
 
     let ro = null;
     if (typeof env.ResizeObserver === 'function' && worker) {
@@ -451,6 +463,7 @@
         bar.removeEventListener('pointerleave', onPointerLeave);
         env.removeEventListener?.('pointerup', onWindowPointerUp);
         env.removeEventListener?.('pointercancel', onWindowPointerCancel);
+        env.removeEventListener?.('blur', onWindowBlur);
         bar.classList.remove('liquid-lens-host', 'is-lens-active');
         bar.style.removeProperty('--glass-pull-x');
         canvas.remove();
@@ -523,12 +536,15 @@
       teardownBars();
       if (!enabled) return;
       injectOpticalFilter(doc);
+      // Mount only currently rendered nav bars so hidden desktop/mobile bars
+      // never allocate an unused Web Worker + WebGL context (critical on iOS
+      // Safari where WebGL contexts are strictly capped alongside MapLibre).
       for (const [selector, dark] of [['.mobile-nav', false], ['#day-navigator', false]]) {
         const node = doc.querySelector?.(selector);
-        if (node) {
-          const instance = attachLensBar(node, { dark, env });
-          if (instance) bars.push(instance);
-        }
+        if (!node) continue;
+        if (typeof env.getComputedStyle === 'function' && env.getComputedStyle(node)?.display === 'none') continue;
+        const instance = attachLensBar(node, { dark, env });
+        if (instance) bars.push(instance);
       }
       syncMapHeaderClearance();
       const header = doc.querySelector?.('.map-header');
@@ -537,6 +553,9 @@
         headerObserver.observe(header);
       }
     }
+
+    const mobileMq = env.matchMedia?.('(max-width: 900px)');
+    mobileMq?.addEventListener?.('change', () => { if (enabled) mountBars(); });
 
     function setEnabled(next, { persist = true } = {}) {
       enabled = Boolean(next);

@@ -266,16 +266,39 @@ test('photo-swipe-raster uses single 120 Hz OffscreenCanvas compositor stage whe
   assert.ok(prep);
   workers[0].onmessage({ data: { type: 'ready', slot: prep.slot, id: prep.id } });
   assert.equal(canvases[0].hidden, false);
+  assert.equal(canvases[0].dataset.painted, 'false', 'Canvas stays invisible until painted ack prevents stale-frame flash');
   assert.equal(img.dataset.photoRasterVisible, undefined, 'Native photo stays visible until worker confirms painted frame (no black flash)');
-  workers[0].onmessage({ data: { type: 'painted', mainId: prep.id } });
+  workers[0].onmessage({ data: { type: 'painted', mainId: prep.id, ids: [prep.id] } });
+  assert.equal(canvases[0].dataset.painted, 'true');
   assert.equal(img.dataset.photoRasterVisible, 'true');
+  // Calling resize() with unchanged dimensions (every photo switch in measure())
+  // must NOT re-send resize to the worker or reallocate the GPU canvas buffer.
+  const resizeCountBefore = workers[0].messages.filter(m => m.type === 'resize').length;
+  api.resize(390, 666);
+  assert.equal(workers[0].messages.filter(m => m.type === 'resize').length, resizeCountBefore, 'Unchanged resize skips GPU buffer reallocation');
+  // Promoting an already-painted neighbor slot keeps canvas painted seamlessly with zero flicker.
+  const nextImg = { id: '', alt: 'Next', src: 'blob:https://example.test/p1', currentSrc: '', hidden: false, complete: true, naturalWidth: 4000, naturalHeight: 3000, dataset: { photoState: 'ready', photoReveal: 'instant', privateSrc: 'p1' }, style: {} };
+  api.register(nextImg, 1);
+  api.prepareAll();
+  const nextPrep = workers[0].messages.filter(m => m.type === 'prepare').at(-1);
+  workers[0].onmessage({ data: { type: 'ready', slot: nextPrep.slot, id: nextPrep.id } });
+  workers[0].onmessage({ data: { type: 'painted', mainId: prep.id, ids: [prep.id, nextPrep.id] } });
+  img.id = ''; nextImg.id = 'modal-photo';
+  api.setRoles(nextImg, img, null);
+  api.sync({ skipPose: true });
+  assert.equal(canvases[0].dataset.painted, 'true', 'Already-painted neighbor promotes without flickering back to native img');
+  assert.equal(nextImg.dataset.photoRasterVisible, 'true');
   api.pose({ dx: -90, gap: 16 });
   assert.equal(workers[0].messages.at(-1).type, 'pose');
   assert.equal(workers[0].messages.at(-1).pose.dx, -90);
   api.settle({ fromDx: -90, toDx: 0, duration: 220 });
   assert.equal(workers[0].messages.at(-1).type, 'settle');
+  const interruptedDx = api.stopSettle();
+  assert.equal(typeof interruptedDx, 'number', 'Interrupting settle returns interpolated visual offset');
+  assert.equal(workers[0].messages.at(-1).type, 'stopSettle');
   events.get('atlas-photos-locked')();
   assert.equal(canvases[0].hidden, true);
+  assert.equal(canvases[0].dataset.painted, 'false');
   assert.ok(workers[0].messages.some(m => m.type === 'clear'));
   assert.equal(workers[0].messages.at(-1).type, 'discard');
 });
@@ -328,6 +351,81 @@ test('liquid-glass defaults off, toggles cleanly on/off with persistence, and mo
   assert.equal(stored.get('atlas-liquid-glass-v1'), 'off');
   assert.equal(bar.dataset.liquidLensBound, undefined, 'Tearing down removes lens bindings');
   assert.equal(toggleBtn.getAttribute('aria-pressed'), 'false');
+
+  // Hidden nav bars (opposite breakpoint) do not allocate WebGL workers.
+  const desktopNav = makeNode('nav');
+  desktopNav.querySelectorAll = () => [];
+  doc.querySelector = sel => sel === '.mobile-nav' ? bar : sel === '#day-navigator' ? desktopNav : null;
+  env.getComputedStyle = node => ({ display: node === bar ? 'none' : 'grid' });
+  api.setEnabled(true);
+  assert.equal(bar.dataset.liquidLensBound, undefined, 'Hidden mobile nav skips WebGL lens allocation on desktop');
+  assert.equal(desktopNav.dataset.liquidLensBound, 'true', 'Visible desktop nav mounts lens');
+});
+
+test('lensWorkerMain stops its 120 Hz loop once hover settles and arrival trace worker stays monotonic', () => {
+  const { env } = mockDom(false);
+  vm.runInNewContext(read('dist/assets/liquid-glass.js'), { window: env, URLSearchParams });
+  let now = 0, scheduled = null;
+  const workerSelf = {
+    performance: { now: () => now },
+    setTimeout(fn, ms) { scheduled = { fn, ms }; return 1; },
+    clearTimeout() { scheduled = null; }
+  };
+  const fakeCanvas = {
+    width: 0, height: 0,
+    getContext: type => type === '2d' ? {
+      clearRect() {}, save() {}, restore() {}, beginPath() {}, roundRect() {}, fill() {}, stroke() {},
+      createLinearGradient: () => ({ addColorStop() {} })
+    } : null
+  };
+  vm.runInNewContext(`(${env.JOURNEY_ATLAS_LIQUID_GLASS.lensWorkerMain.toString()})();`, { self: workerSelf });
+  workerSelf.onmessage({ data: { type: 'init', canvas: fakeCanvas, width: 300, height: 56, dpr: 2, dark: false } });
+  // Hovering a button sets targetLift=0.45 with dragging=false: must settle and stop ticking.
+  workerSelf.onmessage({ data: { type: 'target', x: 0.7, w: 0.3, lift: 0.45, visible: 0.92, stretch: 0, dragging: false } });
+  let ticks = 0;
+  while (scheduled && ticks < 200) {
+    const fn = scheduled.fn; scheduled = null; now += 16; ticks++; fn();
+  }
+  assert.equal(scheduled, null, 'Hover lens settles and stops burning 120 Hz GPU frames');
+  assert.ok(ticks > 1 && ticks < 200);
+
+  // Arrival trace worker stays monotonic when main-thread rAF sync lags behind 120 Hz extrapolation.
+  const arrivalSrc = read('dist/assets/arrival-chapter.js');
+  const match = arrivalSrc.match(/function traceWorkerMain\(\) \{[\s\S]*?\n  \}/);
+  assert.ok(match);
+  let traceNow = 1000, traceTimer = null;
+  const drawnX = [];
+  const traceSelf = {
+    performance: { now: () => traceNow },
+    setTimeout(fn) { traceTimer = fn; return 1; },
+    clearTimeout() { traceTimer = null; },
+    onmessage: null
+  };
+  const traceCtx = {
+    clearRect() {}, setTransform() {}, beginPath() {}, moveTo() {}, lineTo() {}, stroke() {},
+    setLineDash() {}, save() {}, restore() {}, fill() {},
+    arc(x) { drawnX.push(x); }
+  };
+  const traceCanvas = { width: 0, height: 0, getContext: () => traceCtx };
+  vm.runInNewContext(`(${match[0]})();`, { self: traceSelf });
+  traceSelf.onmessage({ data: { type: 'init', canvas: traceCanvas } });
+  traceSelf.onmessage({
+    data: {
+      type: 'project', width: 400, height: 300, ratio: 2, duration: 1000,
+      trails: [{ points: [[0, 100], [400, 100]], start: 0, end: 1, distance: 400, distances: [0, 400], offsets: [0, 1], style: { color: '#006f92', width: 6 } }]
+    }
+  });
+  traceSelf.onmessage({ data: { type: 'sync', progress: 0.5, duration: 1000 } });
+  traceNow += 12;
+  traceTimer?.(); // Extrapolates forward to ~0.512
+  const extrapolatedX = drawnX.at(-1);
+  assert.ok(extrapolatedX > 200);
+  // Slightly older main-thread rAF sync arrives at 0.506: dot must NOT jump backward!
+  traceSelf.onmessage({ data: { type: 'sync', progress: 0.506, duration: 1000 } });
+  assert.ok(drawnX.at(-1) >= extrapolatedX, '120 Hz trace dot never jitters backward on lagging rAF sync');
+  // Genuine Replay reset (progress=0) resets cleanly back to start.
+  traceSelf.onmessage({ data: { type: 'sync', progress: 0, duration: 1000 } });
+  assert.equal(drawnX.at(-1), 0, 'Replay reset returns trace dot to origin');
 });
 
 test('120 Hz runtime, Liquid Glass toggle and split-flap ticker inherit across reference, city, demo, catalog and fresh drafts', t => {

@@ -270,3 +270,35 @@ test('clicking outside a letterboxed photo on the dark teal backdrop exits the v
   assert.equal(f.backdropClicks.length, 1);
   assert.ok(f.controller.state().scale > 1);
 });
+
+test('a deliberate second click after 260ms zooms back out even when the OS classifies it as dblclick, and pointermove reuses cached bounds', () => {
+  let rectCalls = 0;
+  const f = fixture();
+  const origRect = f.frame.getBoundingClientRect;
+  f.frame.getBoundingClientRect = () => { rectCalls++; return origRect(); };
+  f.send('pointerdown', {clientX: 600, clientY: 450});
+  f.send('pointerup', {clientX: 600, clientY: 450});
+  f.send('click', {detail: 1, clientX: 600, clientY: 450});
+  f.tick(200);
+  near(f.controller.state().scale, 2.5);
+  // 280ms after click #1, OS fires detail=2 + dblclick: must zoom out, not swallow the click.
+  f.tick(80);
+  f.send('pointerdown', {clientX: 600, clientY: 450});
+  f.send('pointerup', {clientX: 600, clientY: 450});
+  f.send('click', {detail: 2, clientX: 600, clientY: 450});
+  f.send('dblclick', {clientX: 600, clientY: 450});
+  f.tick(200);
+  near(f.controller.state().scale, 1);
+
+  const beforeHover = rectCalls;
+  for (let i = 0; i < 10; i++) f.send('pointermove', {clientX: 500 + i * 5, clientY: 450});
+  assert.equal(rectCalls, beforeHover, 'Hovering pointermove reuses cached frame bounds without layout reads');
+
+  // Dragging marks wasDragged() briefly so an accidental backdrop click right after swipe cannot close the viewer.
+  f.send('pointerdown', {clientX: 600, clientY: 450});
+  f.send('pointermove', {clientX: 520, clientY: 450});
+  f.send('pointerup', {clientX: 520, clientY: 450});
+  assert.equal(f.controller.wasDragged(), true);
+  f.tick(150);
+  assert.equal(f.controller.wasDragged(), false);
+});

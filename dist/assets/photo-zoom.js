@@ -20,7 +20,7 @@
     let state = {scale: 1, x: 0, y: 0}, photoId = null, ownedTransform = null;
     let pointers = new Map(), drag = null, pinch = null, nativeGesture = null, animation = null;
     let lastPoint = {x: 0, y: 0}, cachedDims = null, releaseBoost = null;
-    let movedSinceDown = false, lastClickToggle = null;
+    let movedSinceDown = false, lastClickToggle = null, lastDragAt = -Infinity;
     const nowMs = () => (root.performance?.now ? root.performance.now() : Date.now());
     const active = () => desktop.matches && dialog.open && !image.hidden && viewer.dataset.mediaType !== 'video';
     const eligible = event => active() && !event.target.closest('button, a, input, select, textarea, video, #viewer-video, #viewer-photo-feedback');
@@ -44,14 +44,13 @@
     function dimensions(fresh = false) {
       const width = Number(image.getAttribute('width')) || image.naturalWidth;
       const height = Number(image.getAttribute('height')) || image.naturalHeight;
-      if (!fresh && cachedDims && cachedDims.natW === width && cachedDims.natH === height &&
-          cachedDims.clientW === frame.clientWidth && cachedDims.clientH === frame.clientHeight) {
+      if (!fresh && cachedDims && cachedDims.natW === width && cachedDims.natH === height) {
         return cachedDims;
       }
       const rect = frame.getBoundingClientRect();
       const w = width || rect.width, h = height || rect.height;
       const fit = Math.min(rect.width / Math.max(1, w), rect.height / Math.max(1, h));
-      const dims = {rect, width: w * fit, height: h * fit, natW: width, natH: height, clientW: frame.clientWidth, clientH: frame.clientHeight};
+      const dims = {rect, width: w * fit, height: h * fit, natW: width, natH: height};
       if (rect.width > 0 && rect.height > 0) cachedDims = dims;
       return dims;
     }
@@ -153,9 +152,13 @@
         drag = {start: remaining, last: remaining, zoomed: true, wasPinch: true}; movedSinceDown = true; return;
       }
       const dx = drag ? current.x - drag.start.x : 0, dy = drag ? current.y - drag.start.y : 0;
-      if (event.type !== 'pointerup' || wasPinch || drag?.wasPinch || Math.hypot(dx, dy) >= 6) movedSinceDown = true;
+      if (event.type !== 'pointerup' || wasPinch || drag?.wasPinch || Math.hypot(dx, dy) >= 6) {
+        movedSinceDown = true;
+        lastDragAt = nowMs();
+      }
       if (event.type === 'pointerup' && active() && drag && !drag.zoomed && !drag.wasPinch && !wasPinch && state.scale === 1 && Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.2) {
         movedSinceDown = true;
+        lastDragAt = nowMs();
         onSwipe?.(dx < 0 ? 1 : -1);
       }
       drag = null;
@@ -187,10 +190,13 @@
       if (state.scale === 1 && !isInsidePhoto(focus)) return;
       event.preventDefault();
       const now = nowMs();
-      if (lastClickToggle && now - lastClickToggle.time < 450) {
+      // A rapid double-click (< 240 ms) finishes the zoom started by click #1
+      // without restarting an already-running animation or reversing it. A
+      // slower second click (>= 240 ms) toggles zoom cleanly instead of being swallowed.
+      if (lastClickToggle && now - lastClickToggle.time < 240) {
         const pending = lastClickToggle;
         lastClickToggle = null;
-        if (Math.abs(state.scale - pending.targetScale) > 0.01) zoomAnimated(pending.targetScale, pending.focus);
+        if (!animation && Math.abs(state.scale - pending.targetScale) > 0.01) zoomAnimated(pending.targetScale, pending.focus);
         return;
       }
       lastClickToggle = null;
@@ -224,18 +230,23 @@
     root.addEventListener('blur', () => { stopAnimation(); clearGesture(); });
     let previousSize = '';
     if (root.ResizeObserver) new root.ResizeObserver(() => {
+      clearDims();
       const next = `${frame.clientWidth}:${frame.clientHeight}`;
       if (previousSize && next !== previousSize) reset(); previousSize = next;
     }).observe(frame);
     const imageStateChanged = () => { if (['locked', 'error'].includes(image.dataset.photoState)) reset(); };
     image.addEventListener('atlas-photo-state', imageStateChanged);
+    image.addEventListener('load', clearDims);
     return {reset,
       setImage(next) {
         if (!next || next === image) return;
         reset(); image.removeEventListener('atlas-photo-state', imageStateChanged);
+        image.removeEventListener('load', clearDims);
         image = next; image.addEventListener('atlas-photo-state', imageStateChanged);
+        image.addEventListener('load', clearDims);
       },
       setPhoto(photo) { if ((photo?.id || null) !== photoId) { reset(); photoId = photo?.id || null; } },
+      wasDragged: () => nowMs() - lastDragAt < 120,
       zoomed: () => active() && state.scale > 1, state: () => ({...state})};
   }
   root.JourneyPhotoZoom = {focalZoom, panLimit, maxScale, clampTransform, createController};

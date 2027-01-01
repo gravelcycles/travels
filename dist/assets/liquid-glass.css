@@ -150,9 +150,9 @@
   }
   :root[data-liquid-glass="on"] .route-panel,
   :root[data-liquid-glass="on"] .story-panel {
-    background: var(--glass-panel);
-    -webkit-backdrop-filter: var(--glass-blur);
-    backdrop-filter: var(--glass-blur);
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, .52) 0%, transparent 18%),
+      var(--glass-panel);
     border-color: var(--glass-border);
     box-shadow: var(--glass-rim), 0 8px 28px rgba(14, 34, 40, .09);
   }
@@ -414,10 +414,18 @@
     height: 44px;
     stroke-width: 2.25;
   }
+  /* Desktop Close and Comments sit over the light frosted sidebar/map corner:
+     use deep obsidian glass so white text/icons maintain crisp >10:1 contrast. */
+  :root[data-liquid-glass="on"] .photo-viewer .photo-close,
+  :root[data-liquid-glass="on"] .photo-viewer .open-photo-comments {
+    background: linear-gradient(160deg, rgba(16, 40, 46, .84), rgba(10, 26, 31, .76));
+    border-color: rgba(255, 255, 255, .36);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .38), 0 10px 26px rgba(9, 24, 28, .28);
+  }
   :root[data-liquid-glass="on"] .photo-context {
-    background: var(--glass-panel);
-    -webkit-backdrop-filter: var(--glass-blur);
-    backdrop-filter: var(--glass-blur);
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, .42) 0%, transparent 16%),
+      var(--glass-panel);
     border-left-color: rgba(255, 255, 255, .28);
   }
 }

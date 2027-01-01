@@ -55,7 +55,7 @@
     let pending = [], working = false;
     const bitmaps = new Map();
     let pose = { dx: 0, panX: 0, panY: 0, zoomScale: 1, gap: 16, items: [] };
-    let settle = null, settleTimer = null, lastPaintedMainId = 0;
+    let settle = null, settleTimer = null, lastPaintedKey = '';
 
     function drawStage() {
       if (!ctx || !stageW || !stageH) return;
@@ -68,6 +68,7 @@
       const zoomScale = pose.zoomScale || 1;
       const panX = pose.panX || 0, panY = pose.panY || 0;
       let drawnMainId = 0;
+      const drawnIds = [];
       for (const item of items) {
         if (zoomScale > 1 && item.delta !== 0) continue;
         const entry = bitmaps.get(item.slot);
@@ -86,12 +87,14 @@
         if (s !== 1) ctx.scale(s, s);
         ctx.drawImage(entry.bitmap, -w / 2, -h / 2, w, h);
         ctx.restore();
+        drawnIds.push(item.id);
         if (item.delta === 0) drawnMainId = item.id;
       }
       ctx.restore();
-      if (drawnMainId !== lastPaintedMainId) {
-        lastPaintedMainId = drawnMainId;
-        self.postMessage({ type: 'painted', mainId: drawnMainId });
+      const paintedKey = `${drawnMainId}|${drawnIds.join(',')}`;
+      if (paintedKey !== lastPaintedKey) {
+        lastPaintedKey = paintedKey;
+        self.postMessage({ type: 'painted', mainId: drawnMainId, ids: drawnIds });
       }
     }
 
@@ -156,10 +159,16 @@
         canvas = data.canvas;
         ctx = canvas.getContext('2d');
       } else if (data.type === 'resize') {
+        const nextW = Math.max(1, Math.round(data.width * (data.dpr || 1)));
+        const nextH = Math.max(1, Math.round(data.height * (data.dpr || 1)));
+        const changed = stageW !== data.width || stageH !== data.height || dpr !== (data.dpr || 1) ||
+          (canvas && (canvas.width !== nextW || canvas.height !== nextH));
         stageW = data.width; stageH = data.height; dpr = data.dpr || 1;
-        if (canvas) {
-          canvas.width = Math.max(1, Math.round(stageW * dpr));
-          canvas.height = Math.max(1, Math.round(stageH * dpr));
+        if (!changed) return;
+        if (canvas && (canvas.width !== nextW || canvas.height !== nextH)) {
+          canvas.width = nextW;
+          canvas.height = nextH;
+          lastPaintedKey = '';
         }
         drawStage();
       } else if (data.type === 'prepare') {
@@ -176,9 +185,14 @@
         stopSettle();
         pose = { ...pose, ...data.pose };
         drawStage();
+      } else if (data.type === 'stopSettle') {
+        stopSettle();
       } else if (data.type === 'settle') {
         stopSettle();
         if (data.items) pose.items = data.items;
+        if (typeof data.fitY === 'number') pose.fitY = data.fitY;
+        if (typeof data.fitScale === 'number') pose.fitScale = data.fitScale;
+        pose.panX = 0; pose.panY = 0; pose.zoomScale = 1;
         settle = {
           start: self.performance ? self.performance.now() : Date.now(),
           duration: Math.max(16, data.duration || 220),
@@ -188,7 +202,7 @@
       } else if (data.type === 'clear') {
         stopSettle();
         pending = [];
-        lastPaintedMainId = 0;
+        lastPaintedKey = '';
         for (const entry of bitmaps.values()) entry.bitmap?.close();
         bitmaps.clear();
         if (ctx && canvas) {
@@ -206,7 +220,9 @@
     const slots = new Map();
     const reduced = env.matchMedia?.('(prefers-reduced-motion: reduce)') || {matches:false};
     let worker = null, workerURL = '', serial = 0, width = 0, height = 0, cssW = 0, cssH = 0, active = false, blocked = false;
-    let stageCanvas = null, stageOffscreenMode = false, lastPose = null, stagePaintedMainId = 0;
+    let stageCanvas = null, stageOffscreenMode = false, lastPose = null, stagePaintedMainId = 0, stagePaintedIds = new Set();
+    let lastWorkerStageW = 0, lastWorkerStageH = 0, lastWorkerDpr = 0;
+    let activeSettle = null;
 
     function wantsOffscreenStage() {
       return env.document?.documentElement?.dataset?.liquidGlass !== 'off' &&
@@ -261,14 +277,18 @@
         stageOffscreenMode = true;
         stage.dataset.swipeRenderer = 'offscreen-120hz';
         worker.postMessage({ type: 'init', canvas: offscreen }, [offscreen]);
+        lastWorkerStageW = lastWorkerStageH = lastWorkerDpr = 0;
         if (cssW > 0 && cssH > 0) {
-          worker.postMessage({ type: 'resize', width: cssW, height: cssH, dpr: env.devicePixelRatio || 1 });
+          const ratio = env.devicePixelRatio || 1;
+          lastWorkerStageW = cssW; lastWorkerStageH = cssH; lastWorkerDpr = ratio;
+          worker.postMessage({ type: 'resize', width: cssW, height: cssH, dpr: ratio });
         }
         worker.onmessage = ({ data }) => {
           if (data.type === 'painted') {
             stagePaintedMainId = data.mainId || 0;
+            stagePaintedIds = new Set(Array.isArray(data.ids) ? data.ids : (stagePaintedMainId ? [stagePaintedMainId] : []));
             env.JOURNEY_ATLAS_120HZ?.log?.('raster:painted', { mainId: stagePaintedMainId });
-            sync();
+            sync({ skipPose: true });
             return;
           }
           const slot = [...slots.values()].find(item => item.slot === data.slot);
@@ -334,13 +354,14 @@
         const { image } = slot;
         if (!slot.ready || slot.src !== image.src || image.hidden || image.dataset.photoState !== 'ready') continue;
         const delta = image.id === 'modal-photo' ? 0 : (slot.delta || 0);
-        const { fitY, fitScale } = parseSlotTransform(image);
+        const fitY = typeof slot.fitY === 'number' ? slot.fitY : parseSlotTransform(image).fitY;
+        const fitScale = typeof slot.fitScale === 'number' ? slot.fitScale : parseSlotTransform(image).fitScale;
         items.push({ slot: slot.slot, id: slot.id, delta, fitY, fitScale });
       }
       return items;
     }
 
-    function sync() {
+    function sync({ skipPose = false } = {}) {
       let ready = 0;
       const canUpdate = active && enabled() && !moving();
       if (stageOffscreenMode && stageCanvas) {
@@ -360,18 +381,22 @@
           }
         }
         // Only hide native images AFTER the worker confirms it has painted the
-        // main photo bitmap onto the OffscreenCanvas, eliminating blank-frame flashes.
+        // main photo bitmap onto the OffscreenCanvas (including when promoted
+        // seamlessly from an already-painted swipe neighbor), eliminating
+        // blank-frame and stale-frame flashes.
         const showStage = Boolean(mainSlot);
-        const stagePainted = Boolean(mainSlot && stagePaintedMainId === mainSlot.id);
+        const stagePainted = Boolean(mainSlot && (stagePaintedMainId === mainSlot.id || stagePaintedIds.has(mainSlot.id)));
         for (const slot of slots.values()) {
           const hideNative = stagePainted && visibleSlots.includes(slot);
           if (hideNative && slot.image.dataset.photoRasterVisible !== 'true') slot.image.dataset.photoRasterVisible = 'true';
           else if (!hideNative && slot.image.dataset.photoRasterVisible) delete slot.image.dataset.photoRasterVisible;
         }
         if (stageCanvas.hidden === showStage) stageCanvas.hidden = !showStage;
+        const paintedStr = String(stagePainted);
+        if (stageCanvas.dataset.painted !== paintedStr) stageCanvas.dataset.painted = paintedStr;
         stageCanvas.setAttribute('aria-hidden', String(!stagePainted));
         if (showStage) stageCanvas.setAttribute('aria-label', mainLabel);
-        if (showStage && worker) {
+        if (showStage && worker && !skipPose && !activeSettle) {
           const items = buildPoseItems();
           worker.postMessage({ type: 'pose', pose: { ...(lastPose || { dx: 0, gap: 16 }), items } });
         }
@@ -464,6 +489,13 @@
       }
     }
 
+    function setSlotFit(image, fitY, fitScale) {
+      const slot = slots.get(image);
+      if (!slot) return;
+      slot.fitY = fitY;
+      slot.fitScale = fitScale;
+    }
+
     function prepare(image) {
       const slot = slots.get(image);
       if (!slot) return;
@@ -525,32 +557,71 @@
       cssW = cssWidth; cssH = cssHeight;
       let nextWidth = Math.ceil(cssWidth * ratio), nextHeight = Math.ceil(cssHeight * ratio);
       if (nextWidth * nextHeight > 4000000) nextWidth = nextHeight = 0;
-      if (width !== nextWidth || height !== nextHeight) {
+      const bitmapSizeChanged = width !== nextWidth || height !== nextHeight;
+      if (bitmapSizeChanged) {
         stopWorker(); width = nextWidth; height = nextHeight;
+        stagePaintedMainId = 0; stagePaintedIds.clear();
         for (const slot of slots.values()) discard(slot);
       }
-      if (stageOffscreenMode && worker && cssWidth > 0 && cssHeight > 0) {
+      if (stageOffscreenMode && worker && cssWidth > 0 && cssHeight > 0 &&
+          (cssWidth !== lastWorkerStageW || cssHeight !== lastWorkerStageH || ratio !== lastWorkerDpr)) {
+        lastWorkerStageW = cssWidth; lastWorkerStageH = cssHeight; lastWorkerDpr = ratio;
         worker.postMessage({ type: 'resize', width: cssWidth, height: cssHeight, dpr: ratio });
       }
       prepareAll();
     }
 
     function pose(next) {
-      lastPose = { dx: 0, panX: 0, panY: 0, zoomScale: 1, gap: 16, ...next };
+      activeSettle = null;
+      const prevFitY = lastPose?.fitY, prevFitScale = lastPose?.fitScale;
+      lastPose = {
+        dx: 0, panX: 0, panY: 0, zoomScale: 1, gap: 16,
+        ...(typeof prevFitY === 'number' ? { fitY: prevFitY } : {}),
+        ...(typeof prevFitScale === 'number' ? { fitScale: prevFitScale } : {}),
+        ...next
+      };
       if (!stageOffscreenMode || !worker || !active || !enabled() || !stageCanvas || stageCanvas.hidden) return;
       worker.postMessage({ type: 'pose', pose: { ...lastPose, items: buildPoseItems() } });
     }
 
     function settle(options) {
       if (!stageOffscreenMode || !worker || !active || !enabled() || !stageCanvas || stageCanvas.hidden) return;
-      worker.postMessage({ type: 'settle', fromDx: options?.fromDx ?? 0, toDx: options?.toDx ?? 0, duration: options?.duration || 220, items: buildPoseItems() });
+      const fromDx = options?.fromDx ?? 0, toDx = options?.toDx ?? 0, duration = Math.max(16, options?.duration || 220);
+      activeSettle = {
+        start: env.performance?.now ? env.performance.now() : Date.now(),
+        fromDx, toDx, duration
+      };
+      lastPose = { ...(lastPose || { panX: 0, panY: 0, zoomScale: 1, gap: 16 }), dx: toDx, panX: 0, panY: 0, zoomScale: 1 };
+      worker.postMessage({
+        type: 'settle',
+        fromDx, toDx, duration,
+        ...(typeof lastPose.fitY === 'number' ? { fitY: lastPose.fitY } : {}),
+        ...(typeof lastPose.fitScale === 'number' ? { fitScale: lastPose.fitScale } : {}),
+        items: buildPoseItems()
+      });
+    }
+
+    function stopSettle() {
+      let currentDx = null;
+      if (activeSettle) {
+        const now = env.performance?.now ? env.performance.now() : Date.now();
+        const t = Math.max(0, Math.min(1, (now - activeSettle.start) / activeSettle.duration));
+        const eased = 1 - Math.pow(1 - t, 3);
+        currentDx = activeSettle.fromDx + (activeSettle.toDx - activeSettle.fromDx) * eased;
+        activeSettle = null;
+      }
+      if (stageOffscreenMode && worker) {
+        try { worker.postMessage({ type: 'stopSettle' }); } catch { /* ignore */ }
+      }
+      return currentDx;
     }
 
     function clear() {
-      active = false; blocked = false; lastPose = null; stagePaintedMainId = 0; stopWorker();
+      active = false; blocked = false; lastPose = null; activeSettle = null;
+      stagePaintedMainId = 0; stagePaintedIds.clear(); stopWorker();
       for (const slot of slots.values()) { discard(slot); slot.revealedSrc = ''; }
-      if (stageCanvas) stageCanvas.hidden = true;
-      sync();
+      if (stageCanvas) { stageCanvas.hidden = true; stageCanvas.dataset.painted = 'false'; }
+      sync({ skipPose: true });
     }
 
     frame.addEventListener('atlas-photo-state', event => { prepare(event.target); sync(); }, true);
@@ -567,7 +638,11 @@
         prepareAll();
       }
     });
-    return {register, setRoles, prepareAll, resize, sync, pose, settle, clear, isOffscreen: () => stageOffscreenMode, active(value) { active = value; sync(); }};
+    return {
+      register, setRoles, setSlotFit, prepareAll, resize, sync, pose, settle, stopSettle, clear,
+      isOffscreen: () => stageOffscreenMode,
+      active(value, options) { active = value; sync(options); }
+    };
   }
   root.JourneyPhotoSwipeRaster = {create};
 })(typeof window === 'undefined' ? globalThis : window);
