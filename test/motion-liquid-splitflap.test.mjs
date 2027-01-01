@@ -130,14 +130,14 @@ test('split-flap board parses routes, preserves European diacritics and settles 
   assert.equal(track.children[2].children[0].children[2].className, 'flap-card', 'Single double-sided 3D hinged card present');
 
   board.show('Milan → Bellagio', { phase: 'framing', mode: 'Train + Ferry', reducedMotion: false, force: true });
-  const initialTimers = timers.size;
+  const initialFrames = timers.size;
   const trackBefore = host.children[1];
-  assert.ok(initialTimers > 0, 'Animated arrival queues staggered mechanical tile flips');
+  assert.equal(initialFrames, 1, 'Animated arrival drives all columns from one vsync rAF loop (no setTimeout storm)');
   // Transitioning framing -> arrival on the same route updates only the status rail
   // without wiping the DOM or restarting the flip animation (no double-flash).
   board.show('Milan → Bellagio', { phase: 'arrival', mode: 'Train + Ferry', reducedMotion: false });
   assert.equal(host.children[1], trackBefore, 'Same-route phase change preserves mounted tiles');
-  assert.equal(timers.size, initialTimers, 'Same-route phase change does not re-flash tiles');
+  assert.equal(timers.size, initialFrames, 'Same-route phase change does not re-flash tiles');
   assert.match(host.children[0].children[1].textContent, /EN ROUTE · TRAIN \+ FERRY/);
   assert.deepEqual([...api.drumSequence('M', 5)], ['I', 'J', 'K', 'L', 'M'], 'Drum steps sequentially forward through the alphabet');
   assert.ok(api.drumStepsFor('Z', 0) > api.drumStepsFor('A', 0), 'Later alphabet letters travel farther along the mechanical drum');
@@ -291,9 +291,8 @@ test('liquid-glass CSS opts out of iOS 10 Hz scroll throttle and enables full-bl
   assert.match(css, /:root\[data-liquid-glass="on"\] \.photo-viewer \.photo-nav \{[\s\S]*width: 72px;[\s\S]*height: clamp\(112px, 22vh, 184px\);/, 'Desktop fullscreen L/R arrows render as prominent Liquid Glass edge capsules');
   assert.match(css, /:root\[data-liquid-glass="on"\] \.photo-viewer \.photo-nav \.ui-icon \{[\s\S]*width: 44px;[\s\S]*height: 44px;/, 'Desktop fullscreen chevron icons stay large and legible');
   assert.match(css, /--glass-header-bottom/, 'Floating desktop map header clearance keeps map zoom buttons uncovered');
-  assert.match(css, /:root\[data-liquid-glass="on"\] \.location-pin-number \{[\s\S]*backdrop-filter:/, 'Map stop pins render as translucent Liquid Crystal');
-  assert.match(css, /:root\[data-liquid-glass="on"\] \.photo-bubble::before \{/, 'Map photo bubbles carry convex glass dome highlights');
-  assert.match(css, /:root\[data-liquid-glass="on"\] \.pp-pin \{[\s\S]*backdrop-filter:/, 'Map place pins render as Liquid Crystal orbs');
+  assert.doesNotMatch(css, /\.location-pin-number|\.photo-bubble|\.pp-pin\s*\{/, 'Map markers keep their original crisp styling with zero per-marker backdrop-filter cost');
+  assert.doesNotMatch(css, /--glass-x|--glass-y/, 'Glass surfaces use static studio highlights instead of per-mousemove style recalcs');
 });
 
 test('liquid-glass defaults off, toggles cleanly on/off with persistence, and mounts/tears down lens bars', () => {

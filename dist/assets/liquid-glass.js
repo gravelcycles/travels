@@ -460,28 +460,6 @@
     };
   }
 
-  function bindPointerSheen(doc, env = root) {
-    if (!doc || env.matchMedia?.('(hover: none)')?.matches) return;
-    let frame = 0, lastEvent = null;
-    const selector = '.journey-card, .arrival-chapter, .day-navigator, .map-legend, .route-inspector, .mobile-day-summary, .pp-panel, .comments-dialog, .notes-dialog';
-    doc.addEventListener('pointermove', event => {
-      if (doc.documentElement?.dataset?.liquidGlass !== 'on' || event.pointerType !== 'mouse') return;
-      lastEvent = event;
-      if (frame) return;
-      frame = (env.requestAnimationFrame || (fn => setTimeout(fn, 16)))(() => {
-        frame = 0;
-        const e = lastEvent; lastEvent = null;
-        if (doc.documentElement?.dataset?.liquidGlass !== 'on' || !e?.target?.closest) return;
-        const surface = e.target.closest(selector);
-        if (!surface) return;
-        const r = surface.getBoundingClientRect();
-        if (!r.width || !r.height) return;
-        surface.style.setProperty('--glass-x', `${Math.round(((e.clientX - r.left) / r.width) * 100)}%`);
-        surface.style.setProperty('--glass-y', `${Math.round(((e.clientY - r.top) / r.height) * 100)}%`);
-      });
-    }, { passive: true });
-  }
-
   const STORAGE_KEY = 'atlas-liquid-glass-v1';
 
   function readSavedPreference(env = root) {
@@ -576,7 +554,6 @@
       return enabled;
     }
 
-    bindPointerSheen(doc, env);
     doc.addEventListener('click', event => {
       const toggle = event.target?.closest?.('[data-glass-toggle]');
       if (!toggle) return;

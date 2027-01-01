@@ -148,7 +148,7 @@ password system.
 | `dist/assets/photo-auth.js`, `workers/photo-auth/` | Shared protected-photo access, loading and caching; optional native-resolution AVIF for full loads with WebP fallback and unchanged authentication |
 | `dist/assets/catalog.js`, `dist/assets/styles.css` | Catalog behavior and shared visual styles |
 | `dist/assets/motion-120hz.js` | Shared ref-counted iOS Safari ProMotion 120 Hz booster, phase-locked sampler and scroll/touch controller; idle-free and disabled under reduced motion |
-| `dist/assets/split-flap.js` | Authentic Solari di Udine mechanical split-flap `FROM → TO` departure board and settled place plaque rendered inside `#arrival-ticker` and `#mobile-day-ticker`, with single-card 180° 3D flaps, dynamic cast shadows, `linear()` gravity rebound, unidirectional drum-distance stepping, European diacritics, FLIP destination glide on settle, and instant reduced-motion fallback |
+| `dist/assets/split-flap.js` | High-FPS Solari di Udine mechanical split-flap `FROM → TO` departure board and settled place plaque rendered inside `#arrival-ticker` and `#mobile-day-ticker`, driven by one vsync `requestAnimationFrame` loop and GPU-composited Web Animations API (zero forced reflows), unidirectional drum-distance stepping, European diacritics, FLIP destination glide on settle, and instant reduced-motion fallback |
 | `dist/assets/liquid-glass.js`, `liquid-glass.css` | Shared full Liquid Glass optical material layer across catalog and journeys plus 120 Hz `OffscreenCanvas` WebGL rounded-pill refraction lens on `.mobile-nav` and `#day-navigator`, pointer-light specular tracking and CSS/2D fallbacks |
 | `dist/assets/photo-swipe-raster.js` | Default mobile fitted-photo surfaces, serial worker preparation from authorized full bytes, single 120 Hz `OffscreenCanvas` stage compositor where `transferControlToOffscreen` is supported (retaining three bounded physical-resolution slots and 3-canvas `bitmaprenderer` fallback), native zoom/fallback and protected-pixel cleanup |
 | `dist/assets/mobile-ux.js`, `dist/assets/mobile.css` | Shared mobile day navigation, full-viewport photo stage with overlay controls and single-tap chrome toggling, focal zoom through photo-zoom.js, continuous journey photo gestures with cache-ready neighbors and frame-paced swipe/pinch/pan transforms (final zoom sample flushed on release, pending work canceled on reset), including downward still-photo dismissal with cancellation/pinch arbitration, separate event jumps, event grids retained beneath fullscreen photos with one-level grid/photo history and scroll restoration, location panel, exact map-camera restoration on same-event Back/close and retained cross-event sidebar selection when dismissing Comments |
@@ -296,14 +296,14 @@ Contract for [O23](OWNER_DECISIONS.md#120-hz-ios-safari-motion-full-liquid-glass
 - **Split-flap ticker & settled place plaque:** `split-flap.js` mounts inside
   `#arrival-ticker` (sibling of `#arrival-title` in `journey.html`) during
   `framing` and `arrival`, keyed by route + mode (never `phase`, preventing
-  double-flashes). Each module uses a true single-card 180° 3D hinged flap
-  inside a recessed dark metal well (without `overflow: hidden` clipping the
-  perspective flare), four synchronized overhead/cast-shadow layers, `linear()`
-  gravity-rebound easing (with `cubic-bezier` fallback), and unidirectional
-  forward drum stepping scaled to alphabet position. On settling into `stay` /
-  `explore`, `settle()` keeps the exact same Solari look for the destination
-  place name and FLIP-glides the destination tiles from `FROM → TO` into their
-  resting slot (`#arrival-ticker` on desktop, `#mobile-day-ticker` in
+  double-flashes). A single vsync `requestAnimationFrame` loop drives
+  GPU-composited Web Animations API 180° hinged flaps (`transform` + `opacity`
+  only, zero `offsetWidth` forced reflows, zero `setTimeout` storms, isolated
+  with `contain: layout style`) inside recessed dark metal wells with
+  unidirectional forward drum stepping. On settling into `stay` / `explore`,
+  `settle()` keeps the exact same Solari look for the destination place name
+  and FLIP-glides the destination tiles from `FROM → TO` into their resting
+  slot (`#arrival-ticker` on desktop, `#mobile-day-ticker` in
   `.mobile-day-summary` on phone) while `#arrival-title` and `#mobile-day-title`
   retain accessible text and `renderArrivalChapter` stores controllers on
   `panel._arrivalTicker` and `summary._placeTicker`.
@@ -315,8 +315,11 @@ Contract for [O23](OWNER_DECISIONS.md#120-hz-ios-safari-motion-full-liquid-glass
   keeping `feel.css` last and all transitions token-based. When on, desktop and
   phone maps run full-bleed underneath detached floating Liquid Glass headers,
   stop cards and bottom pill navigation (`app.js` calls `mainMap.resize()` on
-  `atlas-liquid-glass-change`), map stop signposts, photo orbs, curated place
-  pins, rail endpoints and map popups render in translucent Liquid Crystal,
+  `atlas-liquid-glass-change`), map markers (stop signposts, photo bubbles,
+  curated place pins, rail dots) retain their crisp classic styling for clarity
+  and GPU performance while map popups use frosted glass, nested buttons inside
+  blurred shells avoid redundant nested `backdrop-filter` passes, glass panels
+  use static studio specular highlights (zero mousemove style recalcs),
   fullscreen photo controls float as crystal-smoked glass pills on the left/right
   edges over full-bleed photos, `@supports (animation-timeline: scroll())`
   adds the transparent scroll-driven animation that opts iOS Safari out of its

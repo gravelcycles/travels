@@ -85,6 +85,16 @@
   gap; removed dialog `overflow: visible` and `.pp-panel::after` overlap; raised
   phone `.map-status` and `.map-feedback` above floating glass chrome; and added
   scrollable `max-height` to phone `.bubble-card`.
+- Performance audit & classic map markers retained: rebuilt `split-flap.js`
+  around a single vsync `requestAnimationFrame` loop + GPU-composited Web
+  Animations API (eliminating ~300 `offsetWidth` forced reflows and `setTimeout`
+  storms per arrival, adding `contain: layout style`); reverted map markers
+  (stop signposts, photo bubbles, place pins, rail dots) to their crisp
+  original styling per owner preference while cutting 30–50 per-marker GPU
+  `backdrop-filter` blur passes per map frame; removed nested `backdrop-filter`
+  on buttons inside already-blurred glass shells and removed per-mousemove
+  `--glass-x`/`--glass-y` style recalcs; gated `motion-120hz.js`'s hidden
+  smooth-scroll nudge to iOS WebKit only.
 - Updated `docs/OWNER_DECISIONS.md`, `docs/FRAMEWORK.md`, `docs/FEATURES.md`,
   `docs/ARRIVAL_CITY_DEMO.md`, `WIP.md` and added
   `test/motion-liquid-splitflap.test.mjs` (all 984 tests and production build

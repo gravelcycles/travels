@@ -89,7 +89,15 @@ headers/cards to `mapPadding()` and pin `obstacles()` so routes and markers
 never hide behind full-bleed Liquid Glass chrome, restored `.mobile-nav`
 `z-index: 1200` above `#places-panel`, removed dialog `overflow: visible` and
 `.trip-intro` top gap, lifted phone `.map-status` / `.map-feedback` clear of
-floating bars, and bounded `.bubble-card` height on small phones. Live
+floating bars, and bounded `.bubble-card` height on small phones. Performance
+audit & marker preference pass rebuilt `split-flap.js` onto a single vsync
+`requestAnimationFrame` loop + GPU-composited Web Animations API (removing all
+`offsetWidth` forced reflows and `setTimeout` storms, adding `contain: layout
+style`), restored the original crisp map markers (removing 30–50 per-marker
+`backdrop-filter` GPU passes per map frame per owner preference), stripped
+redundant nested `backdrop-filter` passes and per-mousemove `--glass-x`/`--glass-y`
+style recalcs in `liquid-glass.css`/`.js`, and gated `motion-120hz.js`'s
+smooth-scroll nudge to iOS WebKit. Live
 Chrome DevTools inspection could not connect (`DevToolsActivePort` absent on
 host); physical ProMotion iPhone Safari verification remains the real test after
 publication.

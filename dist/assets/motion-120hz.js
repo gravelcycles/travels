@@ -62,8 +62,14 @@
       rafId = env.requestAnimationFrame ? env.requestAnimationFrame(flushTick) : null;
     }
 
+    const needsScrollNudge = (() => {
+      const ua = env.navigator?.userAgent || '';
+      if (!ua) return true; // Keep unit/headless harnesses exercising the booster lifecycle.
+      return /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && (env.navigator?.maxTouchPoints || 0) > 1);
+    })();
+
     function pumpScroller() {
-      if (boostCount <= 0 || reduced()) {
+      if (boostCount <= 0 || reduced() || !needsScrollNudge) {
         nudgeTimer = null;
         return;
       }

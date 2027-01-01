@@ -61,6 +61,7 @@
   margin: 0;
   padding: 9px 11px 11px;
   border-radius: 12px;
+  contain: layout style;
   background:
     linear-gradient(180deg, rgba(255, 255, 255, .07) 0%, transparent 18%),
     linear-gradient(180deg, #1d2226 0%, #101417 100%);
@@ -257,7 +258,7 @@
   background: linear-gradient(180deg, rgba(0, 0, 0, .76) 0%, rgba(255, 255, 255, .08) 100%);
 }
 
-/* Single double-sided 3D hinged flap card rotating 0deg -> -180deg */
+/* Single double-sided 3D hinged flap card driven on GPU via WAAPI */
 .flap-card {
   position: absolute;
   left: 0; right: 0; top: 0;
@@ -265,57 +266,12 @@
   z-index: 5;
   transform-origin: center bottom;
   transform-style: preserve-3d;
+  will-change: transform, opacity;
   pointer-events: none;
   opacity: 0;
 }
 .flap-face-back {
   transform: rotateX(180deg);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .flap-tile.is-flipping .flap-card {
-    opacity: 1;
-    animation: flap-swing var(--flap-dur) cubic-bezier(.42, 0, .28, 1) forwards;
-    animation-timing-function: linear(0, .06 12%, .22 28%, .52 50%, .86 72%, 1.04 86%, .985 93%, 1);
-  }
-  .flap-tile.is-flipping .flap-top .flap-shade {
-    animation: flap-shade-top var(--flap-dur) linear forwards;
-  }
-  .flap-tile.is-flipping .flap-bottom .flap-shade {
-    animation: flap-shade-bottom var(--flap-dur) linear forwards;
-  }
-  .flap-tile.is-flipping .flap-face-front .flap-shade {
-    animation: flap-shade-front var(--flap-dur) linear forwards;
-  }
-  .flap-tile.is-flipping .flap-face-back .flap-shade {
-    animation: flap-shade-back var(--flap-dur) linear forwards;
-  }
-}
-@keyframes flap-swing {
-  from { transform: rotateX(0deg); }
-  to { transform: rotateX(-180deg); }
-}
-@keyframes flap-shade-top {
-  0% { opacity: .72; }
-  48% { opacity: .12; }
-  100% { opacity: 0; }
-}
-@keyframes flap-shade-bottom {
-  0% { opacity: 0; }
-  45% { opacity: .06; }
-  88% { opacity: .88; }
-  100% { opacity: 0; }
-}
-@keyframes flap-shade-front {
-  0% { opacity: 0; }
-  18% { opacity: .18; }
-  50% { opacity: .94; }
-  100% { opacity: .94; }
-}
-@keyframes flap-shade-back {
-  0% { opacity: .92; }
-  50% { opacity: .86; }
-  86% { opacity: .14; }
-  100% { opacity: 0; }
 }
 
 /* Departing "FROM →" ghost while destination tiles glide into place */

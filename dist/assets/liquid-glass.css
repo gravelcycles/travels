@@ -185,7 +185,7 @@
     padding: 12px 16px;
     border-radius: 24px;
     background:
-      radial-gradient(circle at var(--glass-x, 22%) var(--glass-y, 15%), rgba(255, 255, 255, .52) 0%, transparent 58%),
+      radial-gradient(circle at 22% 15%, rgba(255, 255, 255, .48) 0%, transparent 58%),
       var(--glass-surface);
     -webkit-backdrop-filter: var(--glass-blur);
     backdrop-filter: var(--glass-blur);
@@ -220,7 +220,7 @@
 :root[data-liquid-glass="on"] .map-place-card,
 :root[data-liquid-glass="on"] .map-status {
   background:
-    radial-gradient(circle at var(--glass-x, 30%) var(--glass-y, 15%), rgba(255, 255, 255, .54) 0%, transparent 56%),
+    radial-gradient(circle at 30% 15%, rgba(255, 255, 255, .48) 0%, transparent 56%),
     var(--glass-surface);
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
@@ -260,92 +260,7 @@
   box-shadow: var(--glass-rim), 0 4px 14px rgba(12, 32, 38, .14);
 }
 
-/* ---- Liquid Crystal map markers, photo orbs, pins & popups -------------- */
-:root[data-liquid-glass="on"] .location-pin-number {
-  background:
-    radial-gradient(circle at 30% 22%, rgba(255, 255, 255, .48) 0%, transparent 52%),
-    linear-gradient(155deg, rgba(66, 114, 124, .68) 0%, rgba(24, 58, 66, .54) 100%);
-  -webkit-backdrop-filter: blur(12px) saturate(210%) brightness(1.06);
-  backdrop-filter: blur(12px) saturate(210%) brightness(1.06);
-  border: 1.5px solid rgba(255, 255, 255, .86);
-  border-radius: 8px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .78), inset 0 -1px 0 rgba(0, 0, 0, .24), 0 4px 14px rgba(12, 34, 40, .30);
-  text-shadow: 0 1px 2px rgba(0, 0, 0, .32);
-}
-:root[data-liquid-glass="on"] .location-pin.is-selected .location-pin-number {
-  background:
-    radial-gradient(circle at 30% 22%, rgba(255, 255, 255, .42) 0%, transparent 50%),
-    linear-gradient(155deg, rgba(18, 46, 54, .82) 0%, rgba(10, 26, 32, .72) 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .82), 0 0 0 2.5px rgba(255, 255, 255, .52), 0 6px 18px rgba(10, 28, 34, .38);
-}
-:root[data-liquid-glass="on"] .location-pin.is-preview .location-pin-number {
-  background:
-    radial-gradient(circle at 30% 22%, rgba(255, 255, 255, .56) 0%, transparent 52%),
-    linear-gradient(155deg, rgba(24, 146, 174, .76) 0%, rgba(14, 96, 118, .62) 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .88), 0 0 14px rgba(22, 142, 170, .48);
-}
-:root[data-liquid-glass="on"] .location-pin-dot {
-  background:
-    radial-gradient(circle at 34% 28%, rgba(255, 255, 255, .82) 0%, transparent 45%),
-    linear-gradient(155deg, rgba(66, 118, 128, .72), rgba(21, 52, 60, .62));
-  -webkit-backdrop-filter: blur(8px) saturate(200%);
-  backdrop-filter: blur(8px) saturate(200%);
-  border: 1.5px solid rgba(255, 255, 255, .90);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .75), 0 3px 10px rgba(12, 34, 40, .32);
-}
-:root[data-liquid-glass="on"] .location-pin-stem {
-  background: linear-gradient(180deg, rgba(255, 255, 255, .85), rgba(34, 72, 80, .75));
-  box-shadow: 0 0 3px rgba(12, 34, 40, .25);
-}
-:root[data-liquid-glass="on"] .photo-bubble {
-  border: 2px solid rgba(255, 255, 255, .88);
-  background: rgba(255, 255, 255, .36);
-  -webkit-backdrop-filter: blur(12px) saturate(190%);
-  backdrop-filter: blur(12px) saturate(190%);
-  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .95), 0 6px 18px rgba(12, 34, 40, .30), 0 0 0 1px rgba(255, 255, 255, .34);
-}
-/* Convex glass dome sheen over circular map photo orbs */
-:root[data-liquid-glass="on"] .photo-bubble::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  z-index: 1;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse at 32% 18%, rgba(255, 255, 255, .52) 0%, rgba(255, 255, 255, .12) 34%, transparent 58%),
-    linear-gradient(180deg, transparent 62%, rgba(0, 0, 0, .18) 100%);
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, .75);
-}
-:root[data-liquid-glass="on"] .bubble-anchor.is-selected .photo-bubble {
-  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .95), 0 0 0 2.5px rgba(232, 119, 67, .92), 0 8px 24px rgba(18, 40, 46, .38);
-}
-:root[data-liquid-glass="on"] .bubble-count {
-  background: linear-gradient(155deg, rgba(36, 84, 72, .78), rgba(20, 52, 46, .68));
-  -webkit-backdrop-filter: blur(12px) saturate(200%);
-  backdrop-filter: blur(12px) saturate(200%);
-  border: 1.5px solid rgba(255, 255, 255, .86);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .64), 0 3px 10px rgba(10, 28, 30, .30);
-}
-:root[data-liquid-glass="on"] .pp-pin {
-  background:
-    radial-gradient(circle at 32% 22%, rgba(255, 255, 255, .56) 0%, transparent 48%),
-    linear-gradient(155deg, rgba(186, 102, 64, .76), rgba(138, 68, 40, .64));
-  -webkit-backdrop-filter: blur(14px) saturate(210%);
-  backdrop-filter: blur(14px) saturate(210%);
-  border: 2px solid rgba(255, 255, 255, .86);
-  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .80), inset 0 -1px 0 rgba(0, 0, 0, .24), 0 6px 18px rgba(14, 34, 42, .32);
-}
-:root[data-liquid-glass="on"] .pp-pin-sight {
-  background:
-    radial-gradient(circle at 32% 22%, rgba(255, 255, 255, .56) 0%, transparent 48%),
-    linear-gradient(155deg, rgba(72, 128, 92, .76), rgba(44, 88, 60, .64));
-}
-:root[data-liquid-glass="on"] .pp-pin-cluster {
-  background:
-    radial-gradient(circle at 32% 22%, rgba(255, 255, 255, .52) 0%, transparent 48%),
-    linear-gradient(155deg, rgba(42, 92, 76, .80), rgba(22, 58, 48, .68));
-}
+/* ---- Map popups keep frosted glass; map markers stay classic & crisp ---- */
 :root[data-liquid-glass="on"] .pp-pin-label,
 :root[data-liquid-glass="on"] .pp-cluster-popup .maplibregl-popup-content,
 :root[data-liquid-glass="on"] .maplibregl-popup-content {
@@ -356,24 +271,14 @@
   box-shadow: var(--glass-rim), var(--glass-shadow);
   border-radius: 14px;
 }
-:root[data-liquid-glass="on"] .rail-stop-marker.route-endpoint-marker,
-:root[data-liquid-glass="on"] .photo-location-marker {
-  background:
-    radial-gradient(circle at 34% 28%, rgba(255, 255, 255, .88) 0%, transparent 46%),
-    linear-gradient(155deg, rgba(232, 108, 60, .86), rgba(188, 64, 30, .78));
-  border-color: rgba(255, 255, 255, .92);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .75), 0 0 0 3px rgba(255, 255, 255, .36), 0 4px 14px rgba(18, 42, 48, .36);
-}
 
-/* ---- Frosted glass action pills & sidebar controls ---------------------- */
+/* ---- Satin glass action pills inside blurred shells (no nested GPU blur) - */
 :root[data-liquid-glass="on"] .map-actions button,
 :root[data-liquid-glass="on"] .journal-day-nav button,
 :root[data-liquid-glass="on"] .arrival-actions button,
 :root[data-liquid-glass="on"] .trip-notifications-button {
-  background: linear-gradient(160deg, rgba(255, 255, 255, .58), rgba(242, 238, 229, .34));
-  -webkit-backdrop-filter: blur(16px) saturate(195%);
-  backdrop-filter: blur(16px) saturate(195%);
-  border: 1px solid rgba(255, 255, 255, .74);
+  background: linear-gradient(160deg, rgba(255, 255, 255, .64), rgba(242, 238, 229, .42));
+  border: 1px solid rgba(255, 255, 255, .76);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .92), 0 3px 10px rgba(18, 43, 48, .10);
   color: var(--ink);
 }
@@ -385,9 +290,7 @@
 }
 :root[data-liquid-glass="on"] .arrival-actions button:last-child,
 :root[data-liquid-glass="on"] .mobile-day-summary > div > #mobile-day-photos {
-  background: linear-gradient(160deg, rgba(22, 58, 66, .82), rgba(12, 34, 40, .76));
-  -webkit-backdrop-filter: blur(18px) saturate(195%);
-  backdrop-filter: blur(18px) saturate(195%);
+  background: linear-gradient(160deg, rgba(22, 58, 66, .86), rgba(12, 34, 40, .80));
   border: 1px solid rgba(255, 255, 255, .32);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .36), 0 6px 20px rgba(12, 32, 38, .24);
   color: #fffdf9;
@@ -406,7 +309,7 @@
   }
 }
 
-/* ---- Liquid Glass sheets, dialogs & Silk bleeding backgrounds ----------- */
+/* ---- Liquid Glass sheets, dialogs & popovers ---------------------------- */
 :root[data-liquid-glass="on"] .notes-dialog,
 :root[data-liquid-glass="on"] .share-link-dialog,
 :root[data-liquid-glass="on"] .comments-dialog,
@@ -415,10 +318,10 @@
 :root[data-liquid-glass="on"] .experience-unlock,
 :root[data-liquid-glass="on"] .bubble-card {
   background:
-    radial-gradient(circle at var(--glass-x, 50%) var(--glass-y, 0%), rgba(255, 255, 255, .48) 0%, transparent 58%),
+    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, .44) 0%, transparent 58%),
     var(--glass-surface-strong);
-  -webkit-backdrop-filter: blur(30px) saturate(210%) brightness(1.04);
-  backdrop-filter: blur(30px) saturate(210%) brightness(1.04);
+  -webkit-backdrop-filter: blur(28px) saturate(205%) brightness(1.04);
+  backdrop-filter: blur(28px) saturate(205%) brightness(1.04);
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-rim), 0 24px 64px rgba(10, 28, 34, .26);
 }
@@ -430,16 +333,14 @@
 }
 :root[data-liquid-glass="on"] .pp-panel {
   background:
-    radial-gradient(circle at var(--glass-x, 50%) var(--glass-y, 0%), rgba(255, 255, 255, .42) 0%, transparent 52%),
+    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, .38) 0%, transparent 52%),
     var(--glass-surface-strong);
-  -webkit-backdrop-filter: blur(30px) saturate(210%);
-  backdrop-filter: blur(30px) saturate(210%);
+  -webkit-backdrop-filter: blur(28px) saturate(205%);
+  backdrop-filter: blur(28px) saturate(205%);
 }
 :root[data-liquid-glass="on"] .pp-tabs,
 :root[data-liquid-glass="on"] .pp-detail-nav {
-  background: rgba(255, 253, 249, .54);
-  -webkit-backdrop-filter: blur(20px) saturate(190%);
-  backdrop-filter: blur(20px) saturate(190%);
+  background: rgba(255, 253, 249, .62);
 }
 :root[data-liquid-glass="on"] .photo-location-panel {
   background: var(--glass-surface-strong);
@@ -466,10 +367,10 @@
 }
 :root[data-liquid-glass="on"] a.journey-card {
   background:
-    radial-gradient(circle at var(--glass-x, 30%) var(--glass-y, 20%), rgba(255, 255, 255, .60) 0%, transparent 55%),
+    radial-gradient(circle at 28% 18%, rgba(255, 255, 255, .54) 0%, transparent 55%),
     var(--glass-surface-strong);
-  -webkit-backdrop-filter: blur(22px) saturate(200%);
-  backdrop-filter: blur(22px) saturate(200%);
+  -webkit-backdrop-filter: blur(20px) saturate(195%);
+  backdrop-filter: blur(20px) saturate(195%);
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-rim), var(--glass-shadow);
 }
@@ -592,9 +493,7 @@
   :root[data-liquid-glass="on"] .mobile-day-summary > div > #mobile-day-details,
   :root[data-liquid-glass="on"] .mobile-day-summary > div > #mobile-day-places,
   :root[data-liquid-glass="on"] .mobile-day-summary .arrival-chapter[data-phase="stay"] .arrival-actions #arrival-replay {
-    background: linear-gradient(155deg, rgba(255, 255, 255, .58), rgba(244, 241, 234, .34));
-    -webkit-backdrop-filter: blur(14px) saturate(190%);
-    backdrop-filter: blur(14px) saturate(190%);
+    background: linear-gradient(155deg, rgba(255, 255, 255, .64), rgba(244, 241, 234, .42));
     border: 1px solid rgba(255, 255, 255, .74);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, .92), 0 2px 8px rgba(16, 40, 46, .09);
     color: var(--ink);

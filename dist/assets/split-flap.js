@@ -1,11 +1,11 @@
 (function (root) {
   'use strict';
 
-  // Authentic Solari di Udine mechanical split-flap departure board & settled
-  // place plaque. Uses true single-card 180° 3D flaps with dynamic lighting
-  // shadows, unidirectional forward alphabet drum stepping (staggered by real
-  // drum distance + solenoid relay wave), and smooth GPU FLIP gliding when a
-  // destination name moves from "FROM → TO" into its settled place slot.
+  // High-FPS Solari di Udine mechanical split-flap departure board & settled
+  // place plaque. Driven by a single vsync-aligned requestAnimationFrame loop
+  // and GPU-composited Web Animations API (ZERO forced offsetWidth reflows,
+  // ZERO setTimeout storms), with unidirectional forward drum stepping and
+  // smooth GPU FLIP gliding when the destination moves to its settled slot.
   const DRUM = ' ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789·-./&';
 
   function normalizeSegment(text, maxChars = 16) {
@@ -40,12 +40,12 @@
   }
 
   // Real Solari drums only spin forward. Compute realistic drum step count
-  // proportional to alphabet position (so A-E settle first and R-Z clatter
-  // slightly longer) while staying bounded within the arrival duration.
+  // proportional to alphabet position (A-E settle earlier, R-Z clatter longer)
+  // while completing crisply within the arrival window (~0.85-1.15 s).
   function drumStepsFor(targetChar, index = 0) {
     if (targetChar === ' ') return 1;
-    const idx = baseDrumIndex(targetChar); // 1..40
-    return 6 + Math.round((idx / (DRUM.length - 1)) * 9) + (index % 3);
+    const idx = baseDrumIndex(targetChar);
+    return 4 + Math.round((idx / (DRUM.length - 1)) * 7) + (index % 2);
   }
 
   // Build an ordered unidirectional forward drum sequence ending on targetChar.
@@ -79,7 +79,7 @@
     const shade = doc.createElement('span');
     shade.className = 'flap-shade';
     el.append(glyph, shade);
-    return { el, glyph };
+    return { el, glyph, shade };
   }
 
   function createTile(doc, initialChar, { accent = false, blank = false } = {}) {
@@ -99,58 +99,89 @@
       bottom: bottom.glyph,
       front: front.glyph,
       back: back.glyph,
+      frontShade: front.shade,
+      backShade: back.shade,
       card,
       current: initialChar,
-      timer: null
+      anims: []
     };
   }
 
-  function setInstant(cell, ch) {
-    cell.current = ch;
-    cell.top.textContent = cell.bottom.textContent = cell.front.textContent = cell.back.textContent = ch;
-    cell.tile.classList.remove('is-flipping');
+  function cancelTileAnims(cell) {
+    if (!cell.anims?.length) return;
+    for (const anim of cell.anims) {
+      try { anim.cancel(); } catch { /* ignore */ }
+    }
+    cell.anims.length = 0;
   }
 
-  function flipTile(cell, nextChar, reduced, env = root, duration = 96) {
+  function setInstant(cell, ch) {
+    cancelTileAnims(cell);
+    cell.current = ch;
+    cell.top.textContent = cell.bottom.textContent = cell.front.textContent = cell.back.textContent = ch;
+    if (cell.card.style) cell.card.style.opacity = '0';
+  }
+
+  // Zero-reflow GPU-composited single-card 180° Solari flap via Web Animations API.
+  function flipTile(cell, nextChar, reduced, { duration = 80, isFinal = false } = {}) {
     if (cell.current === nextChar) return;
     const prev = cell.current;
     cell.current = nextChar;
-    const clear = env.clearTimeout || clearTimeout;
-    const schedule = env.setTimeout || setTimeout;
-    if (cell.onEnd) {
-      cell.card.removeEventListener?.('animationend', cell.onEnd);
-      cell.onEnd = null;
-    }
-    if (cell.timer) { clear(cell.timer); cell.timer = null; }
-    if (reduced) {
+    cancelTileAnims(cell);
+    if (reduced || typeof cell.card.animate !== 'function') {
       setInstant(cell, nextChar);
       return;
     }
-    // Real Solari anatomy: static upper half reveals incoming char behind the
-    // falling card; card front holds outgoing top half, card back carries
-    // incoming bottom half, and static bottom holds outgoing bottom until land.
     cell.top.textContent = nextChar;
     cell.bottom.textContent = prev;
     cell.front.textContent = prev;
     cell.back.textContent = nextChar;
-    if (cell.tile.style?.setProperty) cell.tile.style.setProperty('--flap-dur', `${duration}ms`);
-    cell.tile.classList.remove('is-flipping');
-    void cell.tile.offsetWidth;
-    cell.tile.classList.add('is-flipping');
-    const finish = () => {
-      if (cell.onEnd) {
-        cell.card.removeEventListener?.('animationend', cell.onEnd);
-        cell.onEnd = null;
-      }
-      if (cell.timer) { clear(cell.timer); cell.timer = null; }
-      cell.bottom.textContent = cell.current;
-      cell.front.textContent = cell.current;
-      cell.tile.classList.remove('is-flipping');
-    };
-    cell.onEnd = finish;
-    cell.card.addEventListener?.('animationend', finish, { once: true });
-    // Safety fallback if the tab is backgrounded or running in a headless/test DOM.
-    cell.timer = schedule(finish, duration + 45);
+    if (cell.card.style) cell.card.style.opacity = '1';
+
+    const keyframes = isFinal
+      ? [
+          { transform: 'rotateX(0deg)' },
+          { transform: 'rotateX(-90deg)', offset: 0.46 },
+          { transform: 'rotateX(-183.5deg)', offset: 0.87 },
+          { transform: 'rotateX(-178.5deg)', offset: 0.94 },
+          { transform: 'rotateX(-180deg)', offset: 1 }
+        ]
+      : [
+          { transform: 'rotateX(0deg)' },
+          { transform: 'rotateX(-90deg)', offset: 0.48 },
+          { transform: 'rotateX(-180deg)', offset: 1 }
+        ];
+    const cardAnim = cell.card.animate(keyframes, {
+      duration,
+      easing: isFinal ? 'cubic-bezier(.34, 0, .22, 1)' : 'cubic-bezier(.42, 0, .26, 1)',
+      fill: 'forwards'
+    });
+    cell.anims.push(cardAnim);
+
+    // Lightweight compositor-only opacity shading on front/back faces.
+    if (typeof cell.frontShade.animate === 'function') {
+      cell.anims.push(cell.frontShade.animate([
+        { opacity: 0 },
+        { opacity: 0.78, offset: 0.5 },
+        { opacity: 0.78 }
+      ], { duration, easing: 'linear', fill: 'forwards' }));
+    }
+    if (typeof cell.backShade.animate === 'function') {
+      cell.anims.push(cell.backShade.animate([
+        { opacity: 0.82 },
+        { opacity: 0.76, offset: 0.48 },
+        { opacity: 0 }
+      ], { duration, easing: 'linear', fill: 'forwards' }));
+    }
+
+    const landedChar = nextChar;
+    cardAnim.finished?.then(() => {
+      if (cell.current !== landedChar) return;
+      cell.bottom.textContent = landedChar;
+      cell.front.textContent = landedChar;
+      cancelTileAnims(cell);
+      if (cell.card.style) cell.card.style.opacity = '0';
+    }, () => {});
   }
 
   function spawnDepartingGhost(sourceNodes, env = root) {
@@ -173,14 +204,14 @@
       const anim = ghost.animate([
         { opacity: 1, transform: 'translate3d(0, 0, 0) scale(1)' },
         { opacity: 0, transform: 'translate3d(-12px, -4px, 0) scale(.96)' }
-      ], { duration: 240, easing: 'cubic-bezier(.4, 0, 1, 1)', fill: 'forwards' });
+      ], { duration: 220, easing: 'cubic-bezier(.4, 0, 1, 1)', fill: 'forwards' });
       anim.finished.then(() => ghost.remove(), () => ghost.remove());
     } else {
       ghost.remove();
     }
   }
 
-  function glideElement(targetEl, fromRect, { reducedMotion = false, env = root, duration = 560 } = {}) {
+  function glideElement(targetEl, fromRect, { reducedMotion = false, env = root, duration = 480 } = {}) {
     if (reducedMotion || !targetEl || !fromRect || !fromRect.width || !fromRect.height) return false;
     const toRect = targetEl.getBoundingClientRect?.();
     if (!toRect || !toRect.width || !toRect.height) return false;
@@ -212,26 +243,26 @@
   function create(container, { env = root } = {}) {
     const doc = container?.ownerDocument || env.document;
     let cells = [];
-    let timers = [];
+    let rafId = null;
     let lastKey = '';
     let lastKind = '';
     let statusLabelEl = null;
     let releaseBoost = null;
 
-    function clearTimers() {
-      const clear = env.clearTimeout || clearTimeout;
-      for (const id of timers) clear(id);
-      timers = [];
-      for (const cell of cells) {
-        if (cell.onEnd) { cell.card.removeEventListener?.('animationend', cell.onEnd); cell.onEnd = null; }
-        if (cell.timer) { clear(cell.timer); cell.timer = null; }
+    const nowMs = () => (env.performance?.now ? env.performance.now() : Date.now());
+
+    function stopLoop() {
+      if (rafId !== null) {
+        (env.cancelAnimationFrame || cancelAnimationFrame)?.(rafId);
+        rafId = null;
       }
+      for (const cell of cells) cancelTileAnims(cell);
       releaseBoost?.();
       releaseBoost = null;
     }
 
     function clear() {
-      clearTimers();
+      stopLoop();
       lastKey = '';
       lastKind = '';
       statusLabelEl = null;
@@ -271,15 +302,15 @@
       return header;
     }
 
+    // Single vsync-locked rAF loop drives every column without setTimeout storms
+    // or forced reflows, keeping MapLibre + Liquid Glass silky smooth.
     function runDrumCascade(allCells, { reducedMotion = false, compact = false } = {}) {
-      const schedule = env.setTimeout || setTimeout;
-      if (reducedMotion) {
+      if (reducedMotion || typeof env.requestAnimationFrame !== 'function') {
         for (const cell of allCells) setInstant(cell, cell.target);
         return;
       }
-      releaseBoost = env.JOURNEY_ATLAS_120HZ?.acquireBoost?.() || null;
-      let maxEnd = 0;
-
+      const startTime = nowMs();
+      const tracks = [];
       allCells.forEach((cell, index) => {
         if (cell.target === ' ') {
           setInstant(cell, ' ');
@@ -288,36 +319,53 @@
         const steps = cell.isArrow
           ? 4
           : compact
-            ? Math.min(7, Math.max(4, Math.round(drumStepsFor(cell.target, index) * 0.55)))
+            ? Math.min(5, Math.max(3, Math.round(drumStepsFor(cell.target, index) * 0.5)))
             : drumStepsFor(cell.target, index);
         const sequence = cell.isArrow ? ['·', '-', '▸', '→'] : drumSequence(cell.target, steps);
-        // Gentle left-to-right mechanical relay wave + slight per-solenoid tolerance.
-        const startDelay = Math.min(compact ? 220 : 380, index * (compact ? 18 : 24));
-        let cursor = startDelay;
-        for (let step = 0; step < sequence.length; step++) {
-          const char = sequence[step];
-          const remaining = sequence.length - 1 - step;
-          const isFinal = remaining === 0;
-          const flapDur = isFinal ? 132 : remaining === 1 ? 104 : 88;
-          const when = cursor;
-          maxEnd = Math.max(maxEnd, when + flapDur + 45);
-          timers.push(schedule(() => flipTile(cell, char, false, env, flapDur), when));
-          // Keep every inter-flap interval strictly longer than flapDur so a
-          // new card never interrupts or flashes the previous card mid-swing.
-          const tolerance = ((index * 19 + step * 13) % 10) - 4;
-          const latchSlowdown = remaining === 1 ? 24 : remaining === 2 ? 12 : 0;
-          cursor += Math.max(flapDur + 16, 108 + tolerance + latchSlowdown);
-        }
+        const delay = Math.min(compact ? 140 : 240, index * (compact ? 14 : 18));
+        tracks.push({
+          cell,
+          index,
+          sequence,
+          step: 0,
+          nextAt: startTime + delay
+        });
       });
+      if (!tracks.length) return;
 
-      timers.push(schedule(() => {
-        releaseBoost?.();
-        releaseBoost = null;
-      }, maxEnd + 40));
+      releaseBoost = env.JOURNEY_ATLAS_120HZ?.acquireBoost?.() || null;
+
+      function tick(frameNow) {
+        rafId = null;
+        const t = typeof frameNow === 'number' && frameNow >= startTime - 100 ? frameNow : nowMs();
+        let remainingTracks = 0;
+        for (const item of tracks) {
+          if (item.step >= item.sequence.length) continue;
+          if (t >= item.nextAt) {
+            const remaining = item.sequence.length - 1 - item.step;
+            const isFinal = remaining === 0;
+            const duration = isFinal ? 110 : remaining === 1 ? 86 : 74;
+            const nextChar = item.sequence[item.step++];
+            flipTile(item.cell, nextChar, false, { duration, isFinal });
+            if (item.step < item.sequence.length) {
+              const jitter = ((item.index * 17 + item.step * 11) % 8) - 4;
+              const latch = remaining === 1 ? 18 : remaining === 2 ? 8 : 0;
+              item.nextAt = t + Math.max(duration + 6, 82 + jitter + latch);
+            }
+          }
+          if (item.step < item.sequence.length) remainingTracks++;
+        }
+        if (remainingTracks > 0) {
+          rafId = env.requestAnimationFrame(tick);
+        } else {
+          releaseBoost?.();
+          releaseBoost = null;
+        }
+      }
+
+      rafId = env.requestAnimationFrame(tick);
     }
 
-    // Capture the live destination tiles rect + optional departing ghost right
-    // before transitioning from a "FROM → TO" travel board to a settled place.
     function captureDestination() {
       if (!container || container.hidden) return null;
       const destGroup = container.querySelector?.('.flap-to') || container.querySelector?.('.flap-place-group');
@@ -341,7 +389,7 @@
       }
       lastKey = routeKey;
       lastKind = 'route';
-      clearTimers();
+      stopLoop();
       container.innerHTML = '';
       container.hidden = false;
       container.dataset.tickerActive = 'true';
@@ -371,10 +419,6 @@
       runDrumCascade(cells, { reducedMotion });
     }
 
-    // Settle onto the destination place name using the same final Solari look.
-    // When `glideFrom` (captured from the travel board's destination group) is
-    // provided or when transitioning directly from a route board inside the
-    // same container, physically glides the destination tiles into place!
     function settle(placeName, {
       phase = 'stay',
       subtitle = '',
@@ -394,8 +438,6 @@
         return;
       }
 
-      // If this container itself was just showing "FROM → TO", capture its
-      // live destination tiles before replacing the DOM so we can FLIP-glide.
       const internalOrigin = !glideFrom && lastKind === 'route' && !container.hidden
         ? captureDestination()
         : null;
@@ -407,7 +449,7 @@
 
       lastKey = placeKey;
       lastKind = 'place';
-      clearTimers();
+      stopLoop();
       container.innerHTML = '';
       container.hidden = false;
       container.dataset.tickerActive = 'true';
@@ -416,8 +458,6 @@
 
       const track = doc.createElement('div');
       track.className = 'flap-track flap-track-place';
-      // When gliding directly from the finished arrival board, lock letters
-      // immediately so the tiles stay crisp and readable throughout the glide.
       const instant = Boolean(origin?.rect) || reducedMotion;
       const placeRow = buildRow(normalized, 'flap-group flap-place-group', { instant });
       track.append(placeRow.group);

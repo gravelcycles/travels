@@ -67,17 +67,23 @@ Supersessions (when toggled on) and preserved boundaries:
   48 MB raster bounds and `prefers-reduced-motion: reduce` support.
 - **Split-flap arrival ticker & settled place plaque (`split-flap.js`):** during
   framing and arrival in `#arrival-chapter`, sighted visitors see a realistic
-  Solari di Udine mechanical `FROM → TO` departure board (recessed module wells,
-  single-card 180° 3D hinged flaps with dynamic overhead/cast shadows, `linear()`
-  gravity-rebound easing, unidirectional drum stepping scaled to alphabet
-  distance, and European diacritic support `Ș`, `Ț`, `Ó`, `Ü`, etc.), while
-  `#arrival-title` retains the accessible text and reduced motion settles
-  immediately without flipping. Once arrival settles (`stay` / `explore`), the
-  destination place name keeps that same final Solari split-flap look and
-  physically FLIP-glides from the right side of `FROM → TO` into the settled
-  place slot (in `#arrival-chapter` on desktop and `#mobile-day-ticker` inside
+  Solari di Udine mechanical `FROM → TO` departure board driven by a single
+  vsync `requestAnimationFrame` loop and GPU-composited Web Animations API
+  (recessed module wells, single-card 180° 3D hinged flaps with zero forced
+  reflows, unidirectional drum stepping scaled to alphabet distance, and
+  European diacritic support `Ș`, `Ț`, `Ó`, `Ü`, etc.), while `#arrival-title`
+  retains the accessible text and reduced motion settles immediately without
+  flipping. Once arrival settles (`stay` / `explore`), the destination place
+  name keeps that same final Solari split-flap look and physically FLIP-glides
+  from the right side of `FROM → TO` into the settled place slot (in
+  `#arrival-chapter` on desktop and `#mobile-day-ticker` inside
   `.mobile-day-summary` on phone, while `#mobile-day-title` stays accessible);
   Replay arrival plays the departure board again (owner follow-up, 1 January 2027).
+- **Classic map markers retained:** per owner preference (1 January 2027), map
+  stop signposts, photo bubbles, curated place pins and rail/photo dots keep
+  their original crisp solid styling even when Liquid Glass is toggled on
+  (preserving map readability and avoiding per-marker GPU `backdrop-filter`
+  overhead).
 
 Acceptance: check desktop and 390 × 844 phone across Switzerland–Italy, Heading
 East, a demo, the catalog and a fresh draft — Liquid Glass surfaces and
