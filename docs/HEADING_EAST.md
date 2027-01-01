@@ -27,8 +27,8 @@ checksum/MIME verified, with `assetStatus: published`; **ten videos** remain loc
 Existing 271 still records, 388 photo overrides, 60 Trash
 choices, old relative album orders, cover, stories, routes and four prior video
 records are unchanged. The source preview has 305 visible media items; the
-prepared public release exposes 292 stills/three clips (295 items). No pending
-clip descriptor or asset URL enters the public bundles. Pages deployment is pending.
+live public release exposes 292 stills/three clips (295 items). No pending
+clip descriptor or asset URL enters the public bundles.
 
 | City album | Added stills |
 | --- | ---: |
@@ -98,7 +98,15 @@ by owner direction. Terminal Git fetch succeeds and remote main still matches
 the starting `a1fab54`. Matching Worker indexes are deployed as
 `528b8fe8-1847-49ec-ba27-efff365c3d7b`, with prior
 `26e6b633-287b-4e63-a92e-28b34b02ed45` retained as rollback reference.
-Pages publication and fresh public verification are next.
+Photo release `dad2f07` is published through successful
+[Pages run 53133130416](https://github.com/gravelcycles/travels/actions/runs/53133130416).
+All six changed public HTML/data files match the tested release bytes. Fresh
+remembered-access browser checks confirm the 3 December Budapest photo in its
+original November album at 4032 × 3024 and upright Bratislava RAW at 3024 × 4032
+on a 390 × 844 phone viewport, with 295 visible items and no captured console
+errors. Anonymous new WebP/AVIF/thumbnail and existing video requests remain
+401/no-store. All still-photo work is complete; the ten new clips remain local
+under the storage guard.
 Exact file outcomes, metadata, source/preservation checks and resumable prepared
 records stay ignored under `build/last-heading-east-intake/`. See
 [WIP](../WIP.md#heading-east-final-photo-batch--31-december-2026) for the exact

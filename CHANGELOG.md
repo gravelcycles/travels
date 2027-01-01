@@ -1,6 +1,6 @@
 # Changelog
 
-## 1 January 2027 — Heading East photos verified for release; clips held
+## 1 January 2027 — Heading East photos published; clips held
 
 - Finished the four full-resolution Quick Look RAWs and added the owner's
   3 December Budapest photo to the original Budapest album, with its real date.
@@ -10,7 +10,11 @@
   storage preflight exceeds the existing 9 GB ceiling, so no clip upload occurred.
 - All 975 tests, build, private-publisher dry runs and desktop/phone preview
   and actual Worker runtime checks pass. Cloudflare browser consent completed;
-  matching gateway indexes are deployed and Pages publication is next. Current scope/evidence live in the
+  matching gateway indexes and photo release `dad2f07` are deployed through
+  successful [Pages run 53133130416](https://github.com/gravelcycles/travels/actions/runs/53133130416).
+  Six fresh public files match the release, and remembered-access desktop/phone
+  checks confirm the Budapest addition and native-resolution RAW delivery.
+  Current scope/evidence live in the
   [trip record](docs/HEADING_EAST.md#final-photo-batch--31-december-2026) and [WIP](WIP.md#heading-east-final-photo-batch--31-december-2026).
 - Documented the reduced-scope device authorization in
   [Cloudflare setup](CLOUDFLARE_SETUP.md#renewing-the-existing-wrangler-authorization).

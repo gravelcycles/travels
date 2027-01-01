@@ -9,9 +9,8 @@ photo in its original album; hold the remaining 17 later stills/five clips.
 No later Vienna source was identified. Originals: ignored
 `photos/last-of-heading-east/`; private inventory, decoded review sheets,
 resumable preparation records and logs: `build/last-heading-east-intake/`.
-Working checkout is main `a1fab54024175669157346a5b09a33e293c6f2f0`;
-the 1 January terminal fetch confirms remote main is identical. Task changes
-are saved but uncommitted on primary main. No push has occurred.
+Photo release `dad2f07` is published on main after fetching/integrating current
+`a1fab54`; implementation sources, generated output and guidance are committed.
 
 Preparation complete: **81 stills** with responsive WebP/native AVIF
 are privately uploaded and checksum/MIME verified (323 objects, 130,196,743
@@ -21,7 +20,7 @@ now use the established native-resolution Quick Look renderer, verified at
 3024 × 4032 and visually reviewed. Both private publishers' local checks pass
 (343 objects, 258,594,190 bytes). Original
 hashes, prior records/edits, 60 Trash choices and old relative orders are
-preserved. The source preview has **305 visible items**; the prepared public
+preserved. The source preview has **305 visible items**; the live public
 release has **292 stills/three clips (295 items)** and excludes every pending clip.
 The Budapest addition retains its actual 3 December capture time; the trip's
 24 stays and 2 December end date are unchanged.
@@ -34,7 +33,7 @@ display, upright RAW display, cross-city browsing, new Cluj clip playback
 No console errors captured. The temporary viewport override is reset and the
 owned preview server is stopped. This is responsive-browser coverage, not physical-device
 certification. All 113 original hashes and per-file outcomes are verified in
-ignored `resume-verification.json`/`outcomes.json`; preparation has finished.
+ignored `published-photo-verification.json`/`outcomes.json`; preparation has finished.
 
 Cloudflare browser authorization is complete. The owner explicitly
 approved renewing the existing account/user read, Workers/Workers Scripts write
@@ -51,9 +50,18 @@ is unchanged and no media was deleted. The owner has been asked whether to
 keep the clips local or review storage; the 81-photo release proceeds independently.
 Matching photo eligibility/share indexes are deployed as Worker version
 `528b8fe8-1847-49ec-ba27-efff365c3d7b`; rollback reference is
-`26e6b633-287b-4e63-a92e-28b34b02ed45`. Next: commit/push the reviewed sources,
-generated output and current documentation, wait for Pages and verify a fresh
-public page against the six expected release files.
+`26e6b633-287b-4e63-a92e-28b34b02ed45`. Photo publication is complete through
+successful [Pages run 53133130416](https://github.com/gravelcycles/travels/actions/runs/53133130416).
+All six changed public HTML/data files match the tested release bytes.
+A fresh remembered-access public browser confirms the 3 December Budapest
+photo in its original November album at 4032 × 3024, the new Bratislava RAW at
+3024 × 4032 on a 390 × 844 phone viewport, 295 visible items and zero captured
+console errors. Anonymous new WebP/AVIF/thumbnail and existing video requests
+remain 401/no-store. Viewport overrides are reset; the public trip is left open.
+No still-photo implementation/publication work remains. The ten clip sources
+are resumable locally; next action for those is the owner's storage/hold choice,
+then an account/bucket storage review if requested. Do not delete media or raise
+the existing ceiling without the corresponding owner direction.
 Do not republish the two pre-existing local/trashed stills or restore any old
 Trash choices. No outbound announcement is authorized.
 
