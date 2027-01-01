@@ -31,6 +31,7 @@
     <link rel="stylesheet" href="./assets/trip-notifications.css" />
     <link rel="stylesheet" href="./assets/photo-bubbles.css" />
     <link rel="stylesheet" href="./assets/arrival-chapter.css" />
+    <link rel="stylesheet" href="./assets/liquid-glass.css" />
     <link rel="stylesheet" href="./assets/feel.css" />
   </head>
   <body data-journey-id="{{id}}">
@@ -124,7 +125,7 @@
         </div>
         <div class="map-legend" id="map-legend"></div>
         <section class="arrival-chapter" id="arrival-chapter" aria-label="Arrival and city chapter" hidden>
-          <div class="arrival-copy" aria-live="polite"><small id="arrival-eyebrow"></small><strong id="arrival-title"></strong></div>
+          <div class="arrival-copy" aria-live="polite"><small id="arrival-eyebrow"></small><strong id="arrival-title"></strong><div id="arrival-ticker" class="split-flap-board" aria-hidden="true" hidden></div></div>
           <div class="arrival-actions"><button id="arrival-replay" type="button">Replay arrival</button><button id="arrival-city" type="button">Skip to city</button></div>
           <div class="arrival-progress" aria-hidden="true"><i id="arrival-progress"></i></div>
         </section>
@@ -368,6 +369,8 @@
     <script src="./assets/trip-photos.js"></script>
     <script src="./assets/content-overrides.js"></script>
     <script src="./assets/replay-utils.js"></script>
+    <script src="./assets/motion-120hz.js"></script>
+    <script src="./assets/split-flap.js"></script>
     <script src="./assets/arrival-chapter.js"></script>
     <script src="./assets/opening-route.js"></script>
     <script src="./assets/photo-service.js"></script>
@@ -390,6 +393,7 @@
     <script src="./assets/photo-comments.js"></script>
     <script src="./assets/trip-notifications.js"></script>
     <script src="./assets/view-sharing.js"></script>
+    <script src="./assets/liquid-glass.js"></script>
     <script src="./assets/app.js"></script>
   </body>
 </html>

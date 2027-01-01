@@ -1,5 +1,46 @@
 # Current workstreams
 
+## 120 Hz iOS Safari motion, full Liquid Glass and split-flap arrival ticker — 1 January 2027
+
+Authorized: try the full iOS Safari 120 Hz ProMotion / `OffscreenCanvas`
+pipeline, full Liquid Glass UI (including fullscreen controls, explicitly
+superseding O22's solid-controls constraint for this live trial), and a vintage
+Solari-style mechanical split-flap `FROM → TO` departure board during the
+day/stop arrival animation across every atlas, demo, catalog and fresh draft.
+[O23](docs/OWNER_DECISIONS.md#120-hz-ios-safari-motion-full-liquid-glass-and-split-flap-arrival-ticker--1-january-2027)
+and [FRAMEWORK.md](docs/FRAMEWORK.md#120-hz-motion-liquid-glass-and-split-flap-ticker--1-january-2027)
+own the contract and supersession.
+
+Implemented on `main`:
+
+- `dist/assets/motion-120hz.js`: shared ref-counted ProMotion 120 Hz booster,
+  phase-locked sampler and scroll/touch controller (idle-free, disabled under
+  reduced motion).
+- `dist/assets/split-flap.js` + `arrival-chapter.css` + `app.js` +
+  `content/templates/journey.html`: mechanical split-flap `FROM → TO` board
+  with European diacritics (`Ș`, `Ț`, `Ó`, `Ü`, etc.) inside `#arrival-ticker`
+  while preserving accessible `#arrival-title` text and instant reduced-motion
+  settlement.
+- `dist/assets/arrival-chapter.js`: 120 Hz `OffscreenCanvas` route-trace worker
+  for opening and arrival traces with automatic 2D canvas fallback.
+- `dist/assets/photo-swipe-raster.js` + `mobile-ux.js` + `photo-comments.js` +
+  `places-panel.js`: single 120 Hz `OffscreenCanvas` mobile photo stage
+  compositor (retaining 3-slot bounds, native zoom, lock cleanup and 3-canvas
+  `bitmaprenderer` fallback), plus 120 Hz boost and velocity-aware sheet
+  dismiss.
+- `dist/assets/liquid-glass.js` + `liquid-glass.css` + `feel.css` +
+  `content/templates/journey.html` + `content/templates/catalog.html`: full
+  Liquid Glass optical surfaces across desktop/phone headers, floating map
+  chrome, fullscreen photo controls, sheets, dialogs and catalog cards, plus a
+  120 Hz `OffscreenCanvas` WebGL SDF rounded-pill refraction lens on
+  `.mobile-nav` and `#day-navigator`.
+
+Verified: all **981 tests** (`npm test`) including new unit/contract coverage in
+`test/motion-liquid-splitflap.test.mjs`, production build (`npm run build`),
+and CSS layout/specificity audit pass. Live Chrome DevTools inspection could not
+connect (`DevToolsActivePort` absent on host); physical ProMotion iPhone Safari
+verification remains the real test after publication.
+
 ## Heading East final photo batch — 31 December 2026
 
 Resumed **1 January 2027**. Authorized: process and privately upload the new Heading East batch. The

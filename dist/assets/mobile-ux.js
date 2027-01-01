@@ -54,7 +54,11 @@
       if(ratio>0)mediaRatios.set(node,ratio);
       if(enabled() && dialog.open && !grid)transform(swipeOffset,locationWidth || stage.clientWidth);
     });
-    let swipeRaster = null, rasterInitialized = false;
+    let swipeRaster = null, rasterInitialized = false, releaseMotionBoost = null;
+    function setMotionBoost(on) {
+      if (on && !releaseMotionBoost) releaseMotionBoost = root.JOURNEY_ATLAS_120HZ?.acquireBoost?.() || null;
+      else if (!on && releaseMotionBoost) { releaseMotionBoost(); releaseMotionBoost = null; }
+    }
     function initSwipeRaster() {
       if (rasterInitialized || !enabled()) return;
       rasterInitialized = true;
@@ -62,7 +66,10 @@
         enabled:()=>enabled() && dialog.open && !grid,
         preview:node=>neighbors.find(neighbor=>neighbor.node === node)?.photo?.blur || '',
         moving:()=>Boolean(gesture?.axis === 'x' || swipeOffset || viewer.classList.contains('is-swipe-settling'))});
-      if (swipeRaster) [img, ...neighbors.map(neighbor => neighbor.node)].forEach(node => swipeRaster.register(node));
+      if (swipeRaster) {
+        swipeRaster.register(img, 0);
+        neighbors.forEach(neighbor => swipeRaster.register(neighbor.node, neighbor.delta));
+      }
     }
     initSwipeRaster();
     function snapshot() {
@@ -203,7 +210,9 @@
       stage.style.setProperty('--photo-swipe-x', `${dx}px`);
       if (current.photos[current.index]?.mediaType === 'video') videoShell.style.transform = `translate3d(${dx}px,0,0)`;
       neighbors.forEach(({node,delta,photo}) => { const fit=mediaFit(photo,node);node.style.transform = `translate3d(${dx + delta * (width + 16)}px,${fit.y ? `${fit.y}px` : '0'},0)${fit.fit===1?'':` scale(${fit.fit})`}`; });
+      swipeRaster?.setRoles?.(img, neighbors.find(n => n.delta === -1)?.node, neighbors.find(n => n.delta === 1)?.node);
       swipeRaster?.active(scale === 1 && !grid);
+      swipeRaster?.pose?.({ dx, dy: 0, dismissScale: 1, dismissAlpha: 1, gap: 16 });
     }
     function queueSwipe(dx, width) {
       dragOffset = dx; dragWidth = width;
@@ -385,6 +394,7 @@
       }
       cancelAnimationFrame(swipeFrame); cancelAnimationFrame(dragFrame); swipeFrame = dragFrame = null; clearTimeout(swipeTimer);
       viewer.classList.remove('is-swipe-settling');
+      setMotionBoost(false);
       if (preserveVisual && offset) transform(offset);
       return offset;
     }
@@ -424,7 +434,8 @@
       swipeFrame = requestAnimationFrame(() => {
         swipeFrame = null;
         viewer.classList.add('is-swipe-settling'); transform();
-        swipeTimer = setTimeout(() => { viewer.classList.remove('is-swipe-settling'); swipeRaster?.sync(); }, 220);
+        swipeRaster?.settle?.({ fromDx: offset, toDx: 0, fromDy: 0, toDy: 0, fromScale: 1, toScale: 1, fromAlpha: 1, toAlpha: 1, duration: 220 });
+        swipeTimer = setTimeout(() => { viewer.classList.remove('is-swipe-settling'); setMotionBoost(false); swipeRaster?.sync(); }, 220);
       });
     }
     // A grid photo grows out of its thumbnail and, on Back or Close, returns
@@ -478,13 +489,16 @@
     }
     function dragDismiss(dx, dy, leaving = false) {
       const distance = Math.max(0, dy), progress = clamp(distance / Math.max(1, stage.clientHeight * .65), 0, 1);
+      const dismissScale = reduced.matches ? 1 : 1 - progress * .18;
+      const dismissAlpha = leaving ? 0 : 1;
       dialog.classList.add('is-photo-dismissing');
       dialog.style.setProperty('--dismiss-x', `${dx}px`);
       dialog.style.setProperty('--dismiss-y', `${distance}px`);
-      dialog.style.setProperty('--dismiss-scale', String(reduced.matches ? 1 : 1 - progress * .18));
+      dialog.style.setProperty('--dismiss-scale', String(dismissScale));
       dialog.style.setProperty('--dismiss-backdrop', String(leaving ? 0 : 1 - progress * .9));
       dialog.style.setProperty('--dismiss-chrome', String(leaving ? 0 : 1 - clamp(progress * 2, 0, 1)));
       dialog.style.setProperty('--dismiss-image', leaving ? '0' : '1');
+      swipeRaster?.pose?.({ dx, dy: distance, dismissScale, dismissAlpha, gap: 16 });
     }
     function settleDismiss(action, cancelled) {
       const distance = Math.max(0, action.dy), elapsed = Math.max(1, performance.now() - action.time);
@@ -668,6 +682,7 @@
     }
     function closed() {
       cancelMorph();
+      setMotionBoost(false);
       swipeRaster?.clear();
       scale = 1; panX = panY = 0; viewer.dataset.zoomed = 'false';
       cancelTap();
@@ -809,10 +824,15 @@
       if (scale > 1 && !gesture.handle) { queueZoomGesture(); return; }
       if (gesture.dismiss) { dragDismiss(gesture.dx, gesture.dy); return; }
       if (gesture.axis === 'x' && !gesture.handle) {
+        setMotionBoost(true);
         finishPhotoReveal();
         const edge = gesture.dx > 0 ? current.index === 0 : current.index === current.photos.length-1;
-        queueSwipe(gesture.swipeOffset + gesture.dx * (edge ? .2 : 1), gesture.width);
+        const offset = gesture.swipeOffset + gesture.dx * (edge ? .2 : 1);
+        // Push immediately to the 120 Hz OffscreenCanvas worker without waiting on 60 Hz rAF.
+        swipeRaster?.pose?.({ dx: offset, dy: 0, dismissScale: 1, dismissAlpha: 1, gap: 16 });
+        queueSwipe(offset, gesture.width);
       } else if (gesture.axis === 'y' && current.photos.length) {
+        setMotionBoost(true);
         setChrome(true); queueReveal(gesture.startReveal - gesture.dy);
       }
     }
@@ -835,12 +855,12 @@
         return;
       }
       const action = gesture; gesture = null;
-      if (!action) return;
+      if (!action) { setMotionBoost(false); return; }
       if (!action.axis && locationVisualHeight !== null) {
-        animateLocation(); revealTo(locationOpen ? locationHeight : 0); return;
+        setMotionBoost(false); animateLocation(); revealTo(locationOpen ? locationHeight : 0); return;
       }
       if (!action.axis && action.swipeOffset) { settleSwipe(action.swipeOffset); return; }
-      if (scale > 1 && !action.handle) return;
+      if (scale > 1 && !action.handle) { setMotionBoost(false); return; }
       if (action.dismiss) { settleDismiss(action, cancelled); return; }
       if (action.axis === 'x' && !action.handle) {
         const delta = cancelled ? 0 : swipeStep(action.dx, performance.now()-action.time, stage.clientWidth, current.index, current.photos.length);
@@ -848,8 +868,11 @@
         if (delta) api.move(delta);
         settleSwipe(delta ? offset : action.swipeOffset + action.dx * (current.index === 0 && action.dx > 0 || current.index === current.photos.length - 1 && action.dx < 0 ? .2 : 1));
       } else if (action.axis === 'y') {
+        setMotionBoost(false);
         const target = cancelled ? locationOpen : action.dy < -35 ? true : action.dy > 35 ? false : reveal > locationHeight*.45;
         setLocation(target);
+      } else {
+        setMotionBoost(false);
       }
     }
     dialog.addEventListener('pointerdown', event => {

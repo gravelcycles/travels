@@ -1,0 +1,277 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import vm from 'node:vm';
+import { renderJourneyPage } from '../scripts/build-site.mjs';
+import { loadContent } from '../scripts/journey-content.mjs';
+import { createJourney } from '../scripts/create-journey.mjs';
+
+const repo = path.resolve(import.meta.dirname, '..');
+const read = file => fs.readFileSync(path.join(repo, file), 'utf8');
+
+function mockDom(reducedMotion = false) {
+  const created = [], appended = [], removed = [];
+  const makeNode = tag => {
+    const attrs = new Map(), listeners = new Map(), classes = new Set();
+    const node = {
+      tagName: tag.toUpperCase(),
+      id: '',
+      className: '',
+      hidden: false,
+      dataset: {},
+      children: [],
+      style: {
+        cssText: '',
+        _props: new Map(),
+        setProperty(k, v) { this._props.set(k, v); },
+        removeProperty(k) { this._props.delete(k); },
+        getPropertyValue(k) { return this._props.get(k) || ''; }
+      },
+      classList: {
+        add(...names) { names.forEach(n => classes.add(n)); },
+        remove(...names) { names.forEach(n => classes.delete(n)); },
+        contains: n => classes.has(n)
+      },
+      setAttribute(k, v) { attrs.set(k, String(v)); },
+      getAttribute(k) { return attrs.get(k) ?? null; },
+      append(...nodes) { this.children.push(...nodes); appended.push(...nodes); },
+      prepend(...nodes) { this.children.unshift(...nodes); appended.push(...nodes); },
+      remove() { removed.push(this); },
+      addEventListener(type, fn) { (listeners.get(type) || listeners.set(type, []).get(type)).push(fn); },
+      removeEventListener(type, fn) { listeners.set(type, (listeners.get(type) || []).filter(f => f !== fn)); },
+      emit(type, event = {}) { for (const fn of listeners.get(type) || []) fn(event); },
+      querySelectorAll: () => [],
+      getBoundingClientRect: () => ({ left: 0, top: 0, width: 320, height: 56 }),
+      scrollTo() {},
+      get offsetWidth() { return 20; },
+      set innerHTML(v) { this._html = v; if (v === '') this.children = []; },
+      get innerHTML() { return this._html || ''; }
+    };
+    created.push(node);
+    return node;
+  };
+  const body = makeNode('body');
+  const doc = {
+    documentElement: makeNode('html'),
+    body,
+    readyState: 'complete',
+    createElement: tag => makeNode(tag),
+    createElementNS: (_, tag) => makeNode(tag),
+    getElementById: id => created.find(n => n.id === id) || null,
+    querySelector: () => null,
+    addEventListener() {}
+  };
+  let nextTimer = 0;
+  const timers = new Map();
+  const env = {
+    document: doc,
+    devicePixelRatio: 2,
+    performance: { now: () => 1000 },
+    matchMedia: query => ({ matches: query.includes('reduced-motion') ? reducedMotion : false }),
+    requestAnimationFrame: cb => { const id = ++nextTimer; timers.set(id, cb); return id; },
+    cancelAnimationFrame: id => { timers.delete(id); },
+    setTimeout: (fn, ms) => { const id = ++nextTimer; timers.set(id, { fn, ms }); return id; },
+    clearTimeout: id => { timers.delete(id); },
+    addEventListener() {},
+    removeEventListener() {}
+  };
+  return { env, doc, created, appended, removed, timers, makeNode };
+}
+
+test('motion-120hz boost is ref-counted, cleans up at idle, and respects reduced motion', () => {
+  const { env, appended, removed } = mockDom(false);
+  vm.runInNewContext(read('dist/assets/motion-120hz.js'), { window: env });
+  const engine = env.JOURNEY_ATLAS_120HZ;
+  assert.equal(engine.activeBoosts(), 0);
+  const a = engine.acquireBoost();
+  const b = engine.acquireBoost();
+  assert.equal(engine.activeBoosts(), 2);
+  assert.ok(appended.some(node => node.dataset.promotionBooster === 'true'));
+  a();
+  assert.equal(engine.activeBoosts(), 1);
+  assert.equal(removed.length, 0);
+  b();
+  b();
+  assert.equal(engine.activeBoosts(), 0);
+  assert.ok(removed.some(node => node.dataset.promotionBooster === 'true'));
+
+  const reduced = mockDom(true);
+  vm.runInNewContext(read('dist/assets/motion-120hz.js'), { window: reduced.env });
+  const release = reduced.env.JOURNEY_ATLAS_120HZ.acquireBoost();
+  assert.equal(reduced.env.JOURNEY_ATLAS_120HZ.activeBoosts(), 0);
+  assert.equal(reduced.appended.length, 0);
+  release();
+});
+
+test('split-flap board parses routes, preserves European diacritics and settles cleanly', () => {
+  const { env, doc, makeNode, timers } = mockDom(false);
+  vm.runInNewContext(read('dist/assets/split-flap.js'), { window: env });
+  const api = env.JOURNEY_ATLAS_SPLIT_FLAP;
+  assert.deepEqual({ ...api.parseRoute('Sighișoara → Brașov') }, { kind: 'route', from: 'SIGHIȘOARA', to: 'BRAȘOV' });
+  assert.deepEqual({ ...api.parseRoute('Zürich -> Kraków') }, { kind: 'route', from: 'ZÜRICH', to: 'KRAKÓW' });
+  assert.deepEqual({ ...api.parseRoute('St. Moritz · day trip') }, { kind: 'single', from: 'ST. MORITZ · DAY TRIP', to: '' });
+
+  const host = makeNode('div');
+  host.ownerDocument = doc;
+  const board = api.create(host, { env });
+  board.show('Budapest → Timișoara', { phase: 'arrival', mode: 'Train', reducedMotion: true });
+  assert.equal(host.hidden, false);
+  assert.equal(host.dataset.tickerActive, 'true');
+  assert.equal(timers.size, 0, 'Reduced motion settles immediately with no flip timers');
+  const rail = host.children[0], track = host.children[1];
+  assert.match(rail.children[1].textContent, /EN ROUTE · TRAIN/);
+  assert.equal(track.children.length, 3, 'Origin group, arrow tile and destination group');
+  assert.equal(track.children[1].children[0].textContent, '→');
+  const destLetters = track.children[2].children.map(tile => tile.children[0].textContent).join('');
+  assert.equal(destLetters, 'TIMIȘOARA');
+
+  board.show('Milan → Bellagio', { phase: 'framing', mode: 'Train + Ferry', reducedMotion: false, force: true });
+  assert.ok(timers.size > 0, 'Animated arrival queues staggered mechanical tile flips');
+  board.clear();
+  assert.equal(timers.size, 0, 'Clearing cancels all pending flip timers');
+  assert.equal(host.hidden, true);
+});
+
+test('arrival-chapter upgrades route traces to 120 Hz OffscreenCanvas worker when supported', () => {
+  const workers = [], revoked = [], events = new Map();
+  let boosts = 0;
+  class Worker {
+    constructor() { this.messages = []; workers.push(this); }
+    postMessage(msg) { this.messages.push(msg); }
+    terminate() { this.terminated = true; }
+  }
+  const offscreen = { transferred: true };
+  const canvas = {
+    dataset: {},
+    setAttribute() {},
+    remove() { this.removed = true; },
+    transferControlToOffscreen() { return offscreen; }
+  };
+  const base = { clientWidth: 600, clientHeight: 400, after(node) { this.afterNode = node; } };
+  const map = {
+    getCanvas: () => base,
+    project: ([lng, lat]) => ({ x: lng * 10, y: lat * 10 }),
+    on: (name, fn) => events.set(name, fn),
+    off: name => events.delete(name)
+  };
+  const env = {
+    Worker, Blob,
+    URL: { createObjectURL: () => 'blob:trace', revokeObjectURL: u => revoked.push(u) },
+    JOURNEY_ATLAS_120HZ: { acquireBoost: () => { boosts++; return () => { boosts--; }; } },
+    document: { createElement: () => canvas },
+    devicePixelRatio: 2
+  };
+  vm.runInNewContext(read('dist/assets/arrival-chapter.js'), { window: env });
+  const plan = env.JOURNEY_ATLAS_ARRIVAL.plan([{ id: 'rail', geometry: [[10, 48], [11, 48]] }], s => s.geometry);
+  const drawing = env.JOURNEY_ATLAS_ARRIVAL.createDrawing({
+    map, plan, document: env.document, pixelRatio: () => 2,
+    styleForSegment: () => ({ color: '#006f92', width: 6, casing: '#fff', casingWidth: 10, dash: null })
+  });
+  assert.equal(canvas.dataset.traceRenderer, 'offscreen-120hz');
+  assert.equal(workers.length, 1);
+  assert.equal(boosts, 1);
+  assert.equal(workers[0].messages[0].type, 'init');
+  assert.equal(workers[0].messages[1].type, 'project');
+  drawing.draw(env.JOURNEY_ATLAS_ARRIVAL.frame(plan, 0.5, { drawLines: false }));
+  assert.equal(workers[0].messages.at(-1).type, 'sync');
+  assert.equal(workers[0].messages.at(-1).progress, 0.5);
+  drawing.destroy();
+  assert.equal(workers[0].terminated, true);
+  assert.equal(boosts, 0);
+  assert.equal(revoked.length, 1);
+  assert.equal(canvas.removed, true);
+});
+
+test('photo-swipe-raster uses single 120 Hz OffscreenCanvas compositor stage when transferControlToOffscreen exists', () => {
+  const workers = [], events = new Map();
+  class Worker {
+    constructor() { this.messages = []; workers.push(this); }
+    postMessage(msg) { this.messages.push(msg); }
+    terminate() { this.terminated = true; }
+  }
+  const stage = { dataset: {}, style: {} };
+  const frame = { children: [], append(n) { this.children.push(n); }, addEventListener(name, fn) { events.set(name, fn); } };
+  const canvases = [];
+  const env = {
+    location: { origin: 'https://example.test', href: 'https://example.test/trip', search: '' },
+    devicePixelRatio: 3,
+    HTMLCanvasElement: { prototype: { transferControlToOffscreen() {} } },
+    Blob, Worker, OffscreenCanvas: class {}, createImageBitmap() {},
+    URL: class extends URL { static createObjectURL() { return 'blob:stage'; } static revokeObjectURL() {} },
+    matchMedia: () => ({ matches: false }),
+    setTimeout: () => 1, clearTimeout() {},
+    addEventListener: (n, fn) => events.set(n, fn),
+    JOURNEY_ATLAS_AUTH: { imageBlob: () => ({ encoded: 'avif' }) },
+    document: {
+      createElement() {
+        const attrs = {};
+        const c = { hidden: true, dataset: {}, style: {}, setAttribute(k, v) { attrs[k] = v; }, getAttribute: k => attrs[k] ?? null, transferControlToOffscreen: () => ({ offscreen: true }), remove() {} };
+        canvases.push(c);
+        return c;
+      }
+    }
+  };
+  vm.runInNewContext(read('dist/assets/photo-swipe-raster.js'), { window: env });
+  const api = env.JourneyPhotoSwipeRaster.create({ stage, frame, enabled: () => true });
+  assert.equal(stage.dataset.swipeRenderer, 'offscreen-120hz');
+  assert.equal(canvases.length, 1);
+  assert.equal(workers.length, 1);
+  const img = { id: 'modal-photo', alt: 'Alps', src: 'blob:https://example.test/p0', currentSrc: '', hidden: false, complete: true, naturalWidth: 4000, naturalHeight: 3000, dataset: { photoState: 'ready', photoReveal: 'instant', privateSrc: 'p' }, style: {} };
+  api.register(img, 0);
+  api.resize(390, 666);
+  api.active(true);
+  const prep = workers[0].messages.find(m => m.type === 'prepare');
+  assert.ok(prep);
+  workers[0].onmessage({ data: { type: 'ready', slot: prep.slot, id: prep.id } });
+  assert.equal(canvases[0].hidden, false);
+  assert.equal(img.dataset.photoRasterVisible, 'true');
+  api.pose({ dx: -90, dy: 0, dismissScale: 1, dismissAlpha: 1, gap: 16 });
+  assert.equal(workers[0].messages.at(-1).type, 'pose');
+  assert.equal(workers[0].messages.at(-1).pose.dx, -90);
+  api.settle({ fromDx: -90, toDx: 0, duration: 220 });
+  assert.equal(workers[0].messages.at(-1).type, 'settle');
+  events.get('atlas-photos-locked')();
+  assert.equal(canvases[0].hidden, true);
+  assert.ok(workers[0].messages.some(m => m.type === 'clear'));
+  assert.equal(workers[0].messages.at(-1).type, 'discard');
+});
+
+test('liquid-glass initializes optical lens bars with WebGL worker or CSS fallback', () => {
+  const { env, doc, makeNode } = mockDom(false);
+  const bar = makeNode('nav');
+  bar.querySelectorAll = () => [];
+  doc.querySelector = sel => sel === '.mobile-nav' ? bar : null;
+  vm.runInNewContext(read('dist/assets/liquid-glass.js'), { window: env });
+  assert.equal(doc.documentElement.dataset.liquidGlass, 'on');
+  assert.ok(doc.getElementById('liquid-glass-svg-defs'));
+  assert.equal(bar.dataset.liquidLensBound, 'true');
+  assert.equal(bar.dataset.liquidLensRenderer, 'css-fallback');
+});
+
+test('120 Hz runtime, Liquid Glass and split-flap ticker inherit across reference, city, demo, catalog and fresh drafts', t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'atlas-liquid-contract-'));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  fs.cpSync(path.join(repo, 'content'), path.join(root, 'content'), { recursive: true });
+  const draft = createJourney(root, { title: 'Glass draft', slug: 'glass-draft', startDate: '2028-04-01', endDate: '2028-04-02', timeZone: 'Europe/Zurich' });
+  const { data } = loadContent(root, { includeDrafts: true });
+  const targets = [
+    data.journeys.find(j => j.id === 'switzerland-italy-family-2026'),
+    data.journeys.find(j => j.id === 'backpacking-europe-heading-east'),
+    data.journeys.find(j => j.kind === 'demo'),
+    data.journeys.find(j => j.id === draft.id)
+  ];
+  for (const journey of targets) {
+    const html = renderJourneyPage(root, journey, { preview: true });
+    assert.match(html, /id="arrival-ticker"/, `${journey.id}: split-flap ticker markup present`);
+    for (const asset of ['motion-120hz.js', 'split-flap.js', 'liquid-glass.js', 'liquid-glass.css']) {
+      assert.ok(html.includes(asset), `${journey.id}: loads ${asset}`);
+    }
+    assert.ok(html.indexOf('liquid-glass.css') < html.indexOf('feel.css'), `${journey.id}: feel.css remains last`);
+  }
+  const catalog = read('dist/index.html');
+  assert.match(catalog, /liquid-glass\.css\?v=/);
+  assert.match(catalog, /liquid-glass\.js\?v=/);
+  assert.match(catalog, /motion-120hz\.js\?v=/);
+});

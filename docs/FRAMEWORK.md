@@ -147,7 +147,10 @@ password system.
 | `dist/assets/replay-utils.js` | Automatic/curated timeline, route progress, pacing |
 | `dist/assets/photo-auth.js`, `workers/photo-auth/` | Shared protected-photo access, loading and caching; optional native-resolution AVIF for full loads with WebP fallback and unchanged authentication |
 | `dist/assets/catalog.js`, `dist/assets/styles.css` | Catalog behavior and shared visual styles |
-| `dist/assets/photo-swipe-raster.js` | Default mobile fitted-photo surfaces, serial worker preparation from authorized full bytes, three bounded physical-resolution canvases containing photo pixels only, bitmap adoption outside horizontal motion, native zoom/fallback and protected-pixel cleanup including unpresented bitmaps |
+| `dist/assets/motion-120hz.js` | Shared ref-counted iOS Safari ProMotion 120 Hz booster, phase-locked sampler and scroll/touch controller; idle-free and disabled under reduced motion |
+| `dist/assets/split-flap.js` | Solari-style mechanical split-flap `FROM → TO` departure board rendered inside `#arrival-ticker` during framing and arrival, with European diacritic support and instant reduced-motion settlement |
+| `dist/assets/liquid-glass.js`, `liquid-glass.css` | Shared full Liquid Glass optical material layer across catalog and journeys plus 120 Hz `OffscreenCanvas` WebGL rounded-pill refraction lens on `.mobile-nav` and `#day-navigator`, pointer-light specular tracking and CSS/2D fallbacks |
+| `dist/assets/photo-swipe-raster.js` | Default mobile fitted-photo surfaces, serial worker preparation from authorized full bytes, single 120 Hz `OffscreenCanvas` stage compositor where `transferControlToOffscreen` is supported (retaining three bounded physical-resolution slots and 3-canvas `bitmaprenderer` fallback), native zoom/fallback and protected-pixel cleanup |
 | `dist/assets/mobile-ux.js`, `dist/assets/mobile.css` | Shared mobile day navigation, full-viewport photo stage with overlay controls and single-tap chrome toggling, focal zoom through photo-zoom.js, continuous journey photo gestures with cache-ready neighbors and frame-paced swipe/pinch/pan transforms (final zoom sample flushed on release, pending work canceled on reset), including downward still-photo dismissal with cancellation/pinch arbitration, separate event jumps, event grids retained beneath fullscreen photos with one-level grid/photo history and scroll restoration, location panel, exact map-camera restoration on same-event Back/close and retained cross-event sidebar selection when dismissing Comments |
 | `dist/assets/community-client.js`, `photo-comments.js` / `.css`, `places-comments.css`, `places-panel.js` | Shared floating photo conversations and place reviews; immediate presentation, authorized memory caches and retry behavior; Places owns direct phone sheet resizing from its handle and list/detail header |
 | `dist/assets/comment-notifications.js`, `trip-notifications.js` / `.css` | Shared journey-scoped local read IDs, exact photo/trip counts, cached trip metadata and recent-feed presentation; no per-photo count requests or public comment text |
@@ -271,6 +274,36 @@ and public delivery. Physical iPhone/Safari device testing is not claimed.
 - **Extracted functions.** Several tests evaluate single functions cut from
   `app.js` (for example `renderDays`). Keep such a function self-contained;
   a helper declared beside it is not visible to those tests.
+
+## 120 Hz motion, Liquid Glass and split-flap ticker — 1 January 2027
+
+Contract for [O23](OWNER_DECISIONS.md#120-hz-ios-safari-motion-full-liquid-glass-and-split-flap-arrival-ticker--1-january-2027):
+
+- **`motion-120hz.js`** exposes `JOURNEY_ATLAS_120HZ` (`acquireBoost`,
+  `createSampler`, `createScrollController`, `supportsOffscreenCanvas`). Boosts
+  are strictly ref-counted to active gestures/animations and no-op under
+  `prefers-reduced-motion: reduce`.
+- **120 Hz `OffscreenCanvas` traces:** `arrival-chapter.js` (`createDrawing`)
+  transfers `<canvas class="arrival-trace">` to a lightweight worker running
+  8 ms interpolation ticks synced to the main-thread progress clock, falling
+  back automatically to synchronous 2D rendering when unavailable.
+- **120 Hz `OffscreenCanvas` photo stage:** `photo-swipe-raster.js` upgrades
+  to a single `.mobile-photo-stage-canvas` worker when
+  `HTMLCanvasElement.prototype.transferControlToOffscreen` exists, receiving
+  immediate swipe/dismiss poses and running 120 Hz settle curves while keeping
+  three bounded fitted slots, native zoom ownership, lock cleanup and the
+  3-canvas `bitmaprenderer` fallback.
+- **Split-flap ticker:** `split-flap.js` mounts inside `#arrival-ticker`
+  (sibling of `#arrival-title` in `journey.html`) during `framing` and
+  `arrival`; `#arrival-title` retains the accessible plain route string and
+  `renderArrivalChapter` remains self-contained by storing the controller on
+  `panel._arrivalTicker`.
+- **Full Liquid Glass:** `liquid-glass.css` loads immediately before `feel.css`
+  on both `journey.html` and `catalog.html`, keeping `feel.css` last and all
+  transitions token-based. `liquid-glass.js` runs an `OffscreenCanvas` WebGL
+  SDF pill lens with Fresnel specular rim, subtle chromatic bevel and spring
+  physics on `.mobile-nav` and `#day-navigator` (degrading cleanly to 2D/CSS
+  and disabling motion under reduced motion).
 
 ## Feel and finish — 11 November 2026
 

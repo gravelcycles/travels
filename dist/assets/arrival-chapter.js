@@ -111,14 +111,177 @@
     return { active, progress: amount, position: tip?.point, index: tip?.index, lines };
   }
 
+  // Inline 120 Hz OffscreenCanvas route-trace worker. Paints the growing route
+  // trail and orange tracking circle directly from a Worker so iOS Safari
+  // presents frames at ProMotion 120 Hz without waiting on the 60 Hz main pass.
+  function traceWorkerMain() {
+    let canvas = null, ctx = null, width = 0, height = 0, ratio = 1;
+    let trails = [], progress = 0, duration = 1500, syncTime = 0, running = false, timer = null, lastDrawn = -1;
+
+    function sampleTrail(trail, localProgress) {
+      const amount = Math.max(0, Math.min(1, localProgress));
+      const pts = trail.points;
+      if (!trail.distance || amount === 0) return { index: 1, point: pts[0] };
+      if (amount === 1) return { index: pts.length - 1, point: pts[pts.length - 1] };
+      const target = trail.distance * amount;
+      let low = 1, high = trail.distances.length - 1;
+      while (low < high) {
+        const mid = (low + high) >>> 1;
+        if (trail.distances[mid] < target) low = mid + 1; else high = mid;
+      }
+      const span = trail.distances[low] - trail.distances[low - 1];
+      const frac = span ? (target - trail.distances[low - 1]) / span : 0;
+      const offset = trail.offsets[low - 1] + (trail.offsets[low] - trail.offsets[low - 1]) * frac;
+      const index = Math.max(1, Math.min(pts.length - 1, Math.ceil(offset)));
+      const a = pts[index - 1], b = pts[index];
+      const f = offset - index + 1;
+      return { index, point: [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f] };
+    }
+
+    function render(value) {
+      if (!ctx || !trails.length) return;
+      const p = Math.max(0, Math.min(1, value));
+      if (Math.abs(p - lastDrawn) < 0.0002 && lastDrawn >= 0) return;
+      lastDrawn = p;
+      ctx.clearRect(0, 0, width, height);
+      const active = trails.find(t => p < t.end) || trails[trails.length - 1];
+      const local = t => t.end > t.start ? (p - t.start) / (t.end - t.start) : p >= t.end ? 1 : 0;
+      const tipSample = sampleTrail(active, local(active));
+      for (const trail of trails) {
+        if (p <= trail.start) continue;
+        const isActive = trail === active;
+        const endIndex = isActive ? tipSample.index - 1 : trail.points.length - 1;
+        ctx.beginPath();
+        ctx.moveTo(trail.points[0][0], trail.points[0][1]);
+        for (let i = 1; i <= endIndex; i++) ctx.lineTo(trail.points[i][0], trail.points[i][1]);
+        if (isActive) ctx.lineTo(tipSample.point[0], tipSample.point[1]);
+        const style = trail.style;
+        ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        if (style.casing) {
+          ctx.setLineDash([]); ctx.lineWidth = style.casingWidth;
+          ctx.strokeStyle = style.casing; ctx.globalAlpha = 0.96; ctx.stroke();
+        }
+        ctx.setLineDash((style.dash || []).map(v => v * style.width));
+        ctx.lineWidth = style.width; ctx.strokeStyle = style.color; ctx.globalAlpha = 1; ctx.stroke();
+      }
+      ctx.save();
+      ctx.setLineDash([]);
+      ctx.beginPath();
+      ctx.arc(tipSample.point[0], tipSample.point[1], 13, 0, Math.PI * 2);
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = '#d4512c';
+      ctx.shadowColor = '#203b4345';
+      ctx.shadowBlur = 8;
+      ctx.shadowOffsetY = 2;
+      ctx.fill();
+      ctx.shadowColor = 'transparent';
+      ctx.strokeStyle = '#fffdf7';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function tick() {
+      if (!running) return;
+      const now = self.performance ? self.performance.now() : Date.now();
+      const predicted = duration > 0 ? Math.min(1, progress + Math.max(0, now - syncTime) / duration) : progress;
+      render(predicted);
+      if (predicted < 1) timer = self.setTimeout(tick, 8);
+      else { running = false; timer = null; }
+    }
+
+    self.onmessage = ({ data }) => {
+      if (data.type === 'init') {
+        canvas = data.canvas;
+        ctx = canvas.getContext('2d');
+      } else if (data.type === 'project') {
+        width = data.width; height = data.height; ratio = data.ratio;
+        trails = data.trails; duration = data.duration || 1500;
+        if (canvas && ctx) {
+          canvas.width = Math.round(width * ratio);
+          canvas.height = Math.round(height * ratio);
+          ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+          lastDrawn = -1;
+          if (syncTime > 0) render(progress);
+        }
+      } else if (data.type === 'sync') {
+        progress = data.progress;
+        duration = data.duration || duration;
+        syncTime = self.performance ? self.performance.now() : Date.now();
+        render(progress);
+        if (progress < 1 && !running) {
+          running = true;
+          timer = self.setTimeout(tick, 8);
+        } else if (progress >= 1 && timer !== null) {
+          self.clearTimeout(timer); timer = null; running = false;
+        }
+      } else if (data.type === 'stop') {
+        running = false;
+        if (timer !== null) { self.clearTimeout(timer); timer = null; }
+      }
+    };
+  }
+
+  function createOffscreenDrawing({ canvas, map, plan, styleForSegment, pixelRatio, env = root }) {
+    if (typeof canvas.transferControlToOffscreen !== 'function' || typeof env.Worker !== 'function' || typeof env.Blob !== 'function' || typeof env.URL?.createObjectURL !== 'function') return null;
+    let worker = null, workerURL = '', offscreen = null, destroyed = false, lastProgress = -1;
+    let releaseBoost = null;
+    try {
+      offscreen = canvas.transferControlToOffscreen();
+      workerURL = env.URL.createObjectURL(new env.Blob([`(${traceWorkerMain.toString()})();`], { type: 'text/javascript' }));
+      worker = new env.Worker(workerURL);
+      worker.postMessage({ type: 'init', canvas: offscreen }, [offscreen]);
+      releaseBoost = env.JOURNEY_ATLAS_120HZ?.acquireBoost?.() || null;
+    } catch {
+      worker?.terminate();
+      if (workerURL) env.URL.revokeObjectURL(workerURL);
+      releaseBoost?.();
+      return null;
+    }
+    canvas.dataset.traceRenderer = 'offscreen-120hz';
+    function project() {
+      if (destroyed) return;
+      const base = map.getCanvas(), ratio = pixelRatio();
+      const trails = plan.legs.map(leg => ({
+        points: leg.coordinates.map(point => { const p = map.project(point); return [p.x, p.y]; }),
+        start: leg.start, end: leg.end, distance: leg.distance,
+        distances: leg.distances, offsets: leg.offsets,
+        style: styleForSegment(leg.segment)
+      }));
+      worker.postMessage({ type: 'project', width: base.clientWidth, height: base.clientHeight, ratio, trails, duration: plan.duration || 1500 });
+    }
+    project();
+    map.on('move', project); map.on('resize', project);
+    return {
+      draw(frame) {
+        if (destroyed || frame.progress === lastProgress) return;
+        lastProgress = frame.progress;
+        worker.postMessage({ type: 'sync', progress: frame.progress, duration: plan.duration || 1500 });
+      },
+      destroy() {
+        if (destroyed) return;
+        destroyed = true;
+        map.off('move', project); map.off('resize', project);
+        try { worker.postMessage({ type: 'stop' }); } catch { /* Worker may already be closing. */ }
+        worker.terminate();
+        if (workerURL) env.URL.revokeObjectURL(workerURL);
+        releaseBoost?.(); releaseBoost = null;
+        canvas.remove();
+      }
+    };
+  }
+
   // A cached canvas draws the route trail and tracking circle on every display frame.
-  // No GeoJSON serialization or map worker rebuilds.
+  // Uses a 120 Hz OffscreenCanvas worker when supported, falling back cleanly to 2D.
   function createDrawing({ map, plan, styleForSegment, document = root.document, Path = root.Path2D, pixelRatio = () => root.devicePixelRatio || 1 }) {
-    const canvas = document.createElement('canvas'), context = canvas.getContext('2d');
-    if (!context || !Path) return null;
+    const canvas = document.createElement('canvas');
     canvas.className = 'arrival-trace';
     canvas.setAttribute('role', 'img'); canvas.setAttribute('aria-label', 'Journey progress');
     map.getCanvas().after(canvas);
+    const offscreen = createOffscreenDrawing({ canvas, map, plan, styleForSegment, pixelRatio });
+    if (offscreen) return offscreen;
+    const context = canvas.getContext('2d');
+    if (!context || !Path) { canvas.remove(); return null; }
     let trails = [], width = 0, height = 0, lastFrame = null, destroyed = false;
     function paint(frame) {
       if (destroyed || !frame.position) return;

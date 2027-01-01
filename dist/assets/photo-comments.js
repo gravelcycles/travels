@@ -32,13 +32,14 @@
   // `vertical` ignores drags that travel further sideways than down (for a
   // surface whose content also swipes left and right).
   function bindDismissGesture(surface, heading, close, { isOpen = () => surface.open, property = '--comments-drag-y', vertical = false } = {}) {
-    let drag = null, suppressClick = false;
+    let drag = null, suppressClick = false, releaseBoost = null;
     function reset() {
-      if (!drag && !surface.dataset.dragging) return;
+      if (!drag && !surface.dataset.dragging) { releaseBoost?.(); releaseBoost = null; return; }
       const previous = drag; drag = null;
       suppressClick ||= Boolean(previous?.moved);
       delete surface.dataset.dragging;
       surface.style.removeProperty(property);
+      releaseBoost?.(); releaseBoost = null;
       if (previous?.capture.hasPointerCapture?.(previous.id)) previous.capture.releasePointerCapture(previous.id);
     }
     surface.addEventListener('pointerdown', event => {
@@ -53,7 +54,8 @@
       // Button capture preserves its native tap target while drag events still
       // bubble to the header, even if an initial sideways wobble leaves it.
       const capture = event.target.closest('button,a') || heading;
-      drag = { id: event.pointerId, x: event.clientX, y: event.clientY, distance: 0, active: false, moved: false, capture };
+      const now = () => root.performance?.now ? root.performance.now() : Date.now();
+      drag = { id: event.pointerId, x: event.clientX, y: event.clientY, time: now(), distance: 0, active: false, moved: false, capture };
       capture.setPointerCapture?.(event.pointerId);
     });
     heading.addEventListener('pointermove', event => {
@@ -65,6 +67,7 @@
         // the downward drag the traveler makes next.
         if (y < 8 || vertical && y <= Math.abs(event.clientX - drag.x)) return;
         drag.active = true; surface.dataset.dragging = 'true';
+        releaseBoost = root.JOURNEY_ATLAS_120HZ?.acquireBoost?.() || null;
       }
       event.preventDefault();
       drag.distance = Math.max(0, y);
@@ -73,11 +76,14 @@
     heading.addEventListener('pointerup', event => {
       if (!drag || event.pointerId !== drag.id) return;
       const threshold = Math.min(96, Math.max(64, surface.getBoundingClientRect().height * .16));
-      const shouldClose = drag.active && Math.max(0, event.clientY - drag.y) >= threshold;
+      const distance = Math.max(0, event.clientY - drag.y);
+      const elapsed = (root.performance?.now ? root.performance.now() : Date.now()) - drag.time;
+      const flick = elapsed >= 25 && distance >= 44 && distance / elapsed > .65;
+      const shouldClose = drag.active && (distance >= threshold || flick);
       suppressClick = drag.moved || Math.hypot(event.clientX - drag.x, event.clientY - drag.y) >= 8;
       // Keep a committed drag in place until history dismisses the surface.
       // Small or cancelled gestures return to their resting position via CSS.
-      if (shouldClose) { drag = null; close(); } else reset();
+      if (shouldClose) { drag = null; releaseBoost?.(); releaseBoost = null; close(); } else reset();
     });
     heading.addEventListener('pointercancel', reset);
     heading.addEventListener('lostpointercapture', () => { if (drag) reset(); });

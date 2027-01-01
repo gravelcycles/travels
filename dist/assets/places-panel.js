@@ -544,11 +544,12 @@
     });
     document.addEventListener('keydown', event => { if (event.key === 'Escape' && visible && !document.querySelector('dialog[open]')) { event.preventDefault(); selectedId ? $('#places-back-to-list').click() : close(); } });
     const handle = $('#places-sheet-toggle');
-    let sheetDrag = null, sheetDragFrame = 0, ignoreClick = false, sheetMapRequest = 0;
+    let sheetDrag = null, sheetDragFrame = 0, ignoreClick = false, sheetMapRequest = 0, releaseSheetBoost = null;
     function resetSheetDrag() {
       if (sheetDragFrame) cancelAnimationFrame(sheetDragFrame);
       sheetDragFrame = 0;
       const drag = sheetDrag; sheetDrag = null;
+      releaseSheetBoost?.(); releaseSheetBoost = null;
       if (drag?.surface.hasPointerCapture?.(drag.pointerId)) drag.surface.releasePointerCapture(drag.pointerId);
       panel.classList.remove('pp-sheet-dragging');
       panel.style?.removeProperty('--pp-sheet-drag-height');
@@ -579,7 +580,7 @@
       if (!drag || event.pointerId !== drag.pointerId) return;
       const dy = event.clientY - drag.y, dx = event.clientX - drag.x;
       if (!drag.moved && (Math.abs(dy) < 6 || Math.abs(dy) < Math.abs(dx))) return;
-      if (!drag.moved) { drag.moved = true; options.map()?.stop?.(); }
+      if (!drag.moved) { drag.moved = true; releaseSheetBoost = root.JOURNEY_ATLAS_120HZ?.acquireBoost?.() || null; options.map()?.stop?.(); }
       event.preventDefault();
       drag.height = Math.max(drag.min, Math.min(drag.max, drag.startHeight - dy));
       if (!sheetDragFrame) sheetDragFrame = requestAnimationFrame(paintSheetDrag);

@@ -1,0 +1,291 @@
+/* Full Liquid Glass optical material layer (1 January 2027 owner direction).
+   Loaded immediately before feel.css across catalog, real trips, demos and drafts.
+   Every transition uses the shared motion tokens, and hover rules stay inside
+   @media (hover: hover). */
+
+:root {
+  --glass-surface: linear-gradient(155deg, rgba(255, 253, 249, .76) 0%, rgba(244, 241, 234, .58) 100%);
+  --glass-surface-strong: linear-gradient(160deg, rgba(255, 253, 249, .84) 0%, rgba(244, 241, 234, .70) 100%);
+  --glass-dark: linear-gradient(155deg, rgba(24, 38, 43, .56) 0%, rgba(12, 22, 26, .42) 100%);
+  --glass-dark-strong: linear-gradient(160deg, rgba(20, 35, 40, .74) 0%, rgba(11, 22, 26, .62) 100%);
+  --glass-border: rgba(255, 255, 255, .64);
+  --glass-border-dark: rgba(255, 255, 255, .24);
+  --glass-rim: inset 0 1px 0 rgba(255, 255, 255, .86), inset 0 -1px 0 rgba(18, 43, 48, .08);
+  --glass-rim-dark: inset 0 1px 0 rgba(255, 255, 255, .38), inset 0 -1px 0 rgba(0, 0, 0, .28);
+  --glass-shadow: 0 12px 34px rgba(14, 34, 40, .16), 0 2px 6px rgba(14, 34, 40, .08);
+  --glass-shadow-dark: 0 10px 28px rgba(0, 0, 0, .38), 0 2px 6px rgba(0, 0, 0, .22);
+  --glass-blur: blur(22px) saturate(195%) brightness(1.04);
+  --glass-blur-dark: blur(24px) saturate(185%) brightness(1.06);
+}
+
+/* ---- Interactive 120 Hz WebGL Liquid Lens host -------------------------- */
+.mobile-nav.liquid-lens-host {
+  position: relative;
+}
+.liquid-lens-host {
+  overflow: hidden;
+  translate: var(--glass-pull-x, 0px) 0;
+  transition: translate var(--motion-base) var(--ease-out);
+}
+.liquid-lens-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  border-radius: inherit;
+}
+.liquid-lens-host > :not(.liquid-lens-canvas) {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---- Luminous Liquid Glass headers -------------------------------------- */
+.site-header {
+  background: linear-gradient(180deg, rgba(20, 49, 55, .82) 0%, rgba(15, 39, 44, .74) 100%);
+  -webkit-backdrop-filter: var(--glass-blur-dark);
+  backdrop-filter: var(--glass-blur-dark);
+  border-bottom: 1px solid rgba(255, 255, 255, .18);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, .10), 0 8px 24px rgba(9, 25, 29, .18);
+}
+
+/* ---- Floating Liquid Glass map chrome & overlays ------------------------ */
+.map-header {
+  background: var(--glass-surface-strong);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: var(--glass-rim), 0 4px 18px rgba(18, 43, 48, .08);
+}
+.day-navigator,
+.map-legend,
+.map-planning-filter,
+.arrival-chapter,
+.route-inspector,
+.map-place-card,
+.arrival-place-label,
+.map-status {
+  background:
+    radial-gradient(circle at var(--glass-x, 30%) var(--glass-y, 15%), rgba(255, 255, 255, .44) 0%, transparent 56%),
+    var(--glass-surface);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-rim), var(--glass-shadow);
+}
+.day-navigator {
+  border-radius: var(--radius-pill);
+  padding: 3px;
+}
+.map-legend,
+.map-planning-filter,
+.arrival-chapter,
+.route-inspector {
+  border-radius: 20px;
+}
+.arrival-place-label {
+  border-radius: 12px;
+}
+
+/* ---- Frosted glass action pills & sidebar controls ---------------------- */
+.map-actions button,
+.journal-day-nav button,
+.arrival-actions button,
+.trip-notifications-button {
+  background: linear-gradient(160deg, rgba(255, 255, 255, .72), rgba(242, 238, 229, .48));
+  -webkit-backdrop-filter: blur(14px) saturate(175%);
+  backdrop-filter: blur(14px) saturate(175%);
+  border-color: rgba(255, 255, 255, .74);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 2px 8px rgba(18, 43, 48, .09);
+}
+.site-header .trip-notifications-button {
+  background: rgba(255, 255, 255, .14);
+  border: 1px solid rgba(255, 255, 255, .26);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .34);
+}
+.arrival-actions button:last-child,
+#mobile-day-photos {
+  background: linear-gradient(160deg, rgba(24, 58, 65, .88), rgba(14, 37, 42, .84));
+  border-color: rgba(255, 255, 255, .26);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .30), 0 6px 18px rgba(12, 32, 38, .24);
+  color: #fffdf9;
+}
+@media (hover: hover) {
+  .map-actions button:hover:not(:disabled),
+  .journal-day-nav button:hover:not(:disabled),
+  .arrival-actions button:hover:not(:disabled) {
+    background: linear-gradient(160deg, rgba(255, 255, 255, .92), rgba(248, 245, 238, .76));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1), 0 6px 16px rgba(18, 43, 48, .14);
+  }
+  .arrival-actions button:last-child:hover:not(:disabled) {
+    background: linear-gradient(160deg, rgba(32, 72, 80, .94), rgba(18, 46, 52, .90));
+  }
+}
+
+/* ---- Liquid Glass sheets, dialogs & cards ------------------------------- */
+.notes-dialog,
+.share-link-dialog,
+.comments-dialog,
+.trip-notifications-dialog,
+.pp-reviews-dialog,
+.experience-unlock,
+.bubble-card {
+  background:
+    radial-gradient(circle at var(--glass-x, 50%) var(--glass-y, 0%), rgba(255, 255, 255, .42) 0%, transparent 58%),
+    var(--glass-surface-strong);
+  -webkit-backdrop-filter: blur(28px) saturate(195%) brightness(1.03);
+  backdrop-filter: blur(28px) saturate(195%) brightness(1.03);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-rim), 0 22px 58px rgba(12, 30, 36, .24);
+}
+.pp-panel {
+  background:
+    radial-gradient(circle at var(--glass-x, 50%) var(--glass-y, 0%), rgba(255, 255, 255, .36) 0%, transparent 52%),
+    var(--glass-surface-strong);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  backdrop-filter: blur(28px) saturate(190%);
+}
+.photo-location-panel {
+  background: var(--glass-surface-strong);
+  -webkit-backdrop-filter: blur(28px) saturate(195%);
+  backdrop-filter: blur(28px) saturate(195%);
+  border-top: 1px solid var(--glass-border);
+  box-shadow: var(--glass-rim), 0 -12px 34px rgba(0, 0, 0, .32);
+}
+
+/* ---- Catalog glass finish ----------------------------------------------- */
+.catalog-hero {
+  background:
+    radial-gradient(ellipse at 18% 0%, rgba(120, 206, 208, .28) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 100%, rgba(212, 81, 44, .22) 0%, transparent 52%),
+    linear-gradient(135deg, #133238 0%, #244f55 58%, #1d4046 100%);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, .20);
+}
+a.journey-card {
+  background:
+    radial-gradient(circle at var(--glass-x, 30%) var(--glass-y, 20%), rgba(255, 255, 255, .52) 0%, transparent 55%),
+    var(--glass-surface-strong);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  backdrop-filter: blur(18px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-rim), var(--glass-shadow);
+}
+@media (hover: hover) {
+  a.journey-card:hover {
+    box-shadow: var(--glass-rim), 0 18px 42px rgba(14, 34, 40, .20);
+  }
+}
+
+/* ---- Fullscreen photo viewer: smoked optical Liquid Glass controls ------ */
+.photo-viewer .photo-close,
+.photo-viewer .open-photo-comments,
+.photo-viewer #mobile-share-photo,
+.photo-viewer .photo-nav {
+  background: var(--glass-dark);
+  -webkit-backdrop-filter: var(--glass-blur-dark);
+  backdrop-filter: var(--glass-blur-dark);
+  border: 1px solid var(--glass-border-dark);
+  box-shadow: var(--glass-rim-dark), var(--glass-shadow-dark);
+  color: #fff;
+}
+.photo-viewer .photo-nav {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  align-self: center;
+  justify-self: center;
+}
+@media (min-width: 901px) {
+  .photo-viewer .photo-nav .ui-icon { width: 26px; height: 26px; }
+}
+
+/* ---- Phone Liquid Glass shell, floating stop sheet & floating glass nav - */
+@media (max-width: 900px) {
+  .mobile-header {
+    background: var(--glass-surface-strong);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+    border-bottom: 1px solid var(--glass-border);
+    box-shadow: var(--glass-rim), 0 6px 22px rgba(18, 43, 48, .10);
+  }
+  .mobile-day-summary {
+    background:
+      radial-gradient(circle at 50% 0%, rgba(255, 255, 255, .62) 0%, transparent 65%),
+      var(--glass-surface-strong);
+    -webkit-backdrop-filter: blur(26px) saturate(195%);
+    backdrop-filter: blur(26px) saturate(195%);
+    border-top: 1px solid var(--glass-border);
+    box-shadow: var(--glass-rim), 0 -10px 30px rgba(16, 40, 46, .16);
+  }
+  .mobile-nav {
+    background: var(--glass-surface-strong);
+    -webkit-backdrop-filter: blur(26px) saturate(205%) brightness(1.05);
+    backdrop-filter: blur(26px) saturate(205%) brightness(1.05);
+    border-top: 1px solid var(--glass-border);
+    box-shadow: var(--glass-rim), 0 -6px 24px rgba(16, 40, 46, .12);
+  }
+  .mobile-nav button:first-child,
+  .mobile-nav button:last-child {
+    background: rgba(255, 255, 255, .44);
+    border: 1px solid rgba(255, 255, 255, .66);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 2px 6px rgba(16, 40, 46, .08);
+  }
+  #mobile-day-details,
+  #mobile-day-places {
+    background: rgba(255, 255, 255, .52);
+    border: 1px solid rgba(255, 255, 255, .74);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 2px 8px rgba(16, 40, 46, .08);
+  }
+  .photo-viewer .mobile-photo-header {
+    background: linear-gradient(180deg, rgba(9, 17, 19, .62) 0%, rgba(9, 17, 19, .24) 75%, transparent 100%);
+    -webkit-backdrop-filter: blur(18px) saturate(165%);
+    backdrop-filter: blur(18px) saturate(165%);
+  }
+  .photo-viewer .mobile-photo-footer {
+    background: linear-gradient(0deg, rgba(9, 17, 19, .68) 0%, rgba(9, 17, 19, .28) 78%, transparent 100%);
+    -webkit-backdrop-filter: blur(18px) saturate(165%);
+    backdrop-filter: blur(18px) saturate(165%);
+  }
+  .photo-viewer[data-zoomed="true"] .mobile-photo-header,
+  .photo-viewer[data-zoomed="true"] .mobile-photo-footer {
+    background: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .photo-viewer .mobile-photo-header button,
+  .photo-viewer .mobile-photo-event-nav button,
+  .photo-viewer #mobile-photo-location,
+  .photo-viewer .photo-close,
+  .photo-viewer #mobile-share-photo,
+  .photo-viewer .open-photo-comments,
+  .photo-viewer #mobile-photo-prev,
+  .photo-viewer #mobile-photo-next {
+    background: var(--glass-dark);
+    -webkit-backdrop-filter: var(--glass-blur-dark);
+    backdrop-filter: var(--glass-blur-dark);
+    border: 1px solid var(--glass-border-dark);
+    box-shadow: var(--glass-rim-dark), var(--glass-shadow-dark);
+    color: #fff;
+  }
+  .photo-viewer #mobile-photo-prev,
+  .photo-viewer #mobile-photo-next {
+    background: linear-gradient(155deg, rgba(255, 255, 255, .28), rgba(255, 255, 255, .14));
+    border-color: rgba(255, 255, 255, .44);
+    color: #fff;
+  }
+  .photo-viewer #mobile-photo-prev:active:not(:disabled),
+  .photo-viewer #mobile-photo-next:active:not(:disabled) {
+    background: linear-gradient(155deg, rgba(255, 255, 255, .46), rgba(255, 255, 255, .28));
+  }
+  .pp-panel {
+    border: 1px solid var(--glass-border);
+    border-bottom: 0;
+    box-shadow: var(--glass-rim), 0 -10px 36px rgba(14, 34, 40, .20);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .liquid-lens-canvas { display: none !important; }
+  .liquid-lens-host { translate: none !important; }
+}

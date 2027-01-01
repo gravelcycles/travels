@@ -23,7 +23,14 @@ Contextual Places appears only when this event has places. There is no second
 resting arrival card repeating the same city.
 
 The route trail and a plain orange tracking circle share a lightweight canvas
-and update on every display frame, with no 30 Hz limit. The circle has a white
+and update on every display frame, with no 30 Hz limit. When
+`transferControlToOffscreen` is supported, `createDrawing` transfers the trace
+canvas to a 120 Hz worker synchronized to the main-thread clock while holding a
+ref-counted ProMotion boost (`motion-120hz.js`), falling back cleanly to 2D
+canvas rendering otherwise. During framing and arrival, `#arrival-ticker`
+displays a vintage Solari-style mechanical split-flap `FROM → TO` departure
+board (`split-flap.js`) while `#arrival-title` retains the accessible route
+string; reduced motion settles the board immediately with no tile flipping. The circle has a white
 rim and no arrow or symbol inside. Route projection and path prefixes
 are cached; playback does not rebuild GeoJSON or send work to the map's route
 workers. The overlay respects train/bus/TBD styling and display pixel density,

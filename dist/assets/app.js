@@ -1084,6 +1084,7 @@
 
   function cancelArrival() {
     cancelOpeningRoute();
+    $('#arrival-chapter')?._arrivalTicker?.clear();
     restoreArrivalLine(); arrivalChapter?.cancel(); arrivalPlan = null;
   }
 
@@ -1097,12 +1098,23 @@
     panel.hidden = mapScope !== 'day' || phase === 'idle';
     panel.dataset.phase = phase;
     summary.dataset.arrivalTraveling = String(!panel.hidden && ['framing','arrival'].includes(phase));
-    if (panel.hidden) return;
+    if (panel.hidden) { delete panel.dataset.tickerVisible; panel._arrivalTicker?.clear(); return; }
     const name = destinationForDay(day)?.name || day.title;
     const traveling = ['framing','arrival'].includes(phase);
     if (phase === 'framing') $('#arrival-progress').style.transform = 'scaleX(0)';
     $('#arrival-eyebrow').textContent = traveling ? `Getting here · ${modeLabel(day)}` : `${day.date || 'City chapter'}${day.planningStatus === 'tbd' ? ' · TBD' : ''}`;
     $('#arrival-title').textContent = traveling ? routeLabel(day) : phase === 'explore' ? `Explore ${name}` : `In ${name}`;
+    const tickerEl = $('#arrival-ticker');
+    if (tickerEl && window.JOURNEY_ATLAS_SPLIT_FLAP) {
+      if (!panel._arrivalTicker) panel._arrivalTicker = window.JOURNEY_ATLAS_SPLIT_FLAP.create(tickerEl);
+      if (traveling) {
+        panel.dataset.tickerVisible = 'true';
+        panel._arrivalTicker.show(routeLabel(day), { phase, mode: modeLabel(day), reducedMotion: prefersReducedMotion() });
+      } else {
+        delete panel.dataset.tickerVisible;
+        panel._arrivalTicker.clear();
+      }
+    }
     $('#arrival-replay').hidden = traveling || !segmentsForDay(day).length;
     $('#arrival-city').textContent = traveling ? 'Skip to city' : phase === 'explore' ? 'Back to city' : photosForDay(day.id).length ? `${photosForDay(day.id).some(mediaUtils.isVideo) ? 'Photos & videos' : 'Photos'} · ${photosForDay(day.id).length}` : day.text?.trim() ? 'Read story' : `View ${eventWord()}`;
   }

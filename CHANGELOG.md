@@ -1,5 +1,28 @@
 # Changelog
 
+## 1 January 2027 — 120 Hz iOS Safari motion, full Liquid Glass and split-flap arrival ticker
+
+- Added shared `motion-120hz.js` (ref-counted ProMotion 120 Hz booster,
+  phase-locked sampler and scroll/touch controller), upgraded opening/arrival
+  route traces (`arrival-chapter.js`) and the mobile fullscreen photo stage
+  (`photo-swipe-raster.js` + `mobile-ux.js`) to 120 Hz `OffscreenCanvas`
+  workers where supported with automatic 2D/native fallbacks, and added 120 Hz
+  drag boost + velocity-aware sheet dismiss (`photo-comments.js`,
+  `places-panel.js`).
+- Added full Liquid Glass styling (`liquid-glass.css`, `feel.css`) and a
+  120 Hz `OffscreenCanvas` WebGL optical pill lens (`liquid-glass.js`) on
+  `.mobile-nav` and `#day-navigator` across all journeys, demos, catalog and
+  fresh drafts, explicitly superseding O22's solid-controls constraint per
+  owner direction ([O23](docs/OWNER_DECISIONS.md#120-hz-ios-safari-motion-full-liquid-glass-and-split-flap-arrival-ticker--1-january-2027)).
+- Added a Solari-style mechanical split-flap `FROM → TO` departure board
+  (`split-flap.js`, `arrival-chapter.css`, `#arrival-ticker`) during framing
+  and arrival animations with European diacritic support and instant
+  reduced-motion settlement.
+- Updated `docs/OWNER_DECISIONS.md`, `docs/FRAMEWORK.md`, `docs/FEATURES.md`,
+  `docs/ARRIVAL_CITY_DEMO.md`, `WIP.md` and added
+  `test/motion-liquid-splitflap.test.mjs` (all 981 tests and production build
+  pass).
+
 ## 1 January 2027 — Approved 40 GB R2 video budget
 
 - Raised the shared video publisher's account-wide preflight from 9 GB to

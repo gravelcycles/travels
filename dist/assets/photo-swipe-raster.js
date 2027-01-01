@@ -2,6 +2,9 @@
   'use strict';
   // Prepared fitted surfaces for the shared mobile viewer. Full sources,
   // access and zoom remain owned by the existing image elements and loader.
+  // When transferControlToOffscreen is supported, composites all 3 slots on a
+  // single 120 Hz OffscreenCanvas stage worker to bypass iOS Safari's 60 Hz
+  // main-thread render pass during swipes, settles and downward dismiss drags.
   function rasterWorker() {
     let pending = [], working = false;
     self.onmessage = event => {
@@ -46,25 +49,222 @@
     }
   }
 
+  function stageCompositorWorker() {
+    let canvas = null, ctx = null, stageW = 0, stageH = 0, dpr = 1;
+    let pending = [], working = false;
+    const bitmaps = new Map();
+    let pose = { dx: 0, dy: 0, dismissScale: 1, dismissAlpha: 1, fitY: 0, fitScale: 1, gap: 16, width: 0, items: [] };
+    let settle = null, settleTimer = null;
+
+    function drawStage() {
+      if (!ctx || !stageW || !stageH) return;
+      ctx.save();
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.scale(dpr, dpr);
+      const alpha = pose.dismissAlpha ?? 1;
+      if (alpha <= 0.001) { ctx.restore(); return; }
+      ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+      const cx = stageW / 2, cy = stageH / 2;
+      const items = pose.items || [];
+      for (const item of items) {
+        const entry = bitmaps.get(item.slot);
+        if (!entry || entry.id !== item.id || !entry.bitmap) continue;
+        const w = entry.cssW, h = entry.cssH;
+        const tx = item.delta === 0 ? pose.dx : pose.dx + item.delta * (stageW + (pose.gap || 16));
+        const ty = (item.fitY || 0) + (item.delta === 0 ? (pose.dy || 0) : 0);
+        const s = (item.fitScale || 1) * (item.delta === 0 ? (pose.dismissScale || 1) : 1);
+        ctx.save();
+        ctx.translate(cx + tx, cy + ty);
+        ctx.scale(s, s);
+        ctx.drawImage(entry.bitmap, -w / 2, -h / 2, w, h);
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+
+    function stopSettle() {
+      if (settleTimer !== null) { self.clearTimeout(settleTimer); settleTimer = null; }
+      settle = null;
+    }
+
+    function tickSettle() {
+      if (!settle) { settleTimer = null; return; }
+      const now = self.performance ? self.performance.now() : Date.now();
+      const t = Math.max(0, Math.min(1, (now - settle.start) / settle.duration));
+      // Smooth spring-like ease-out matching cubic-bezier(.22,.68,.25,1)
+      const eased = 1 - Math.pow(1 - t, 3);
+      pose.dx = settle.fromDx + (settle.toDx - settle.fromDx) * eased;
+      pose.dy = settle.fromDy + (settle.toDy - settle.fromDy) * eased;
+      pose.dismissScale = settle.fromScale + (settle.toScale - settle.fromScale) * eased;
+      pose.dismissAlpha = settle.fromAlpha + (settle.toAlpha - settle.fromAlpha) * eased;
+      drawStage();
+      if (t < 1) settleTimer = self.setTimeout(tickSettle, 8);
+      else { stopSettle(); }
+    }
+
+    async function runJobs() {
+      if (working) return;
+      working = true;
+      while (pending.length) {
+        const job = pending.shift();
+        let source, surface, step = 'fetch';
+        try {
+          let blob = job.blob;
+          if (!blob) {
+            const response = await fetch(job.src);
+            if (!response.ok) throw Error('Image unavailable');
+            blob = await response.blob();
+          }
+          step = 'decode';
+          source = await createImageBitmap(blob);
+          step = 'surface';
+          surface = new OffscreenCanvas(job.width, job.height);
+          const context = surface.getContext('2d');
+          if (!context) throw Error('Raster context unavailable');
+          context.imageSmoothingEnabled = true; context.imageSmoothingQuality = 'high';
+          step = 'draw';
+          context.drawImage(source, 0, 0, job.width, job.height);
+          source.close(); source = null;
+          step = 'transfer';
+          const bitmap = surface.transferToImageBitmap();
+          const prev = bitmaps.get(job.slot);
+          if (prev?.bitmap) prev.bitmap.close();
+          bitmaps.set(job.slot, { id: job.id, bitmap, cssW: job.cssW, cssH: job.cssH });
+          self.postMessage({ type: 'ready', slot: job.slot, id: job.id });
+          drawStage();
+        } catch {
+          self.postMessage({ type: 'error', slot: job.slot, id: job.id, error: step });
+        } finally {
+          source?.close();
+          if (surface) surface.width = surface.height = 0;
+        }
+      }
+      working = false;
+    }
+
+    self.onmessage = ({ data }) => {
+      if (data.type === 'init') {
+        canvas = data.canvas;
+        ctx = canvas.getContext('2d');
+      } else if (data.type === 'resize') {
+        stageW = data.width; stageH = data.height; dpr = data.dpr || 1;
+        if (canvas) {
+          canvas.width = Math.max(1, Math.round(stageW * dpr));
+          canvas.height = Math.max(1, Math.round(stageH * dpr));
+        }
+        drawStage();
+      } else if (data.type === 'prepare') {
+        pending = pending.filter(item => item.slot !== data.slot);
+        pending.push(data);
+        runJobs();
+      } else if (data.type === 'discard') {
+        pending = pending.filter(item => item.slot !== data.slot);
+        const old = bitmaps.get(data.slot);
+        if (old?.bitmap) old.bitmap.close();
+        bitmaps.delete(data.slot);
+        drawStage();
+      } else if (data.type === 'pose') {
+        stopSettle();
+        pose = { ...pose, ...data.pose };
+        drawStage();
+      } else if (data.type === 'settle') {
+        stopSettle();
+        if (data.items) pose.items = data.items;
+        settle = {
+          start: self.performance ? self.performance.now() : Date.now(),
+          duration: Math.max(16, data.duration || 220),
+          fromDx: data.fromDx ?? pose.dx, toDx: data.toDx ?? 0,
+          fromDy: data.fromDy ?? pose.dy, toDy: data.toDy ?? 0,
+          fromScale: data.fromScale ?? pose.dismissScale, toScale: data.toScale ?? 1,
+          fromAlpha: data.fromAlpha ?? pose.dismissAlpha, toAlpha: data.toAlpha ?? 1
+        };
+        tickSettle();
+      } else if (data.type === 'clear') {
+        stopSettle();
+        pending = [];
+        for (const entry of bitmaps.values()) entry.bitmap?.close();
+        bitmaps.clear();
+        if (ctx && canvas) {
+          ctx.setTransform(1, 0, 0, 1, 0, 0);
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+    };
+  }
+
   function create({stage, frame, enabled, preview = () => '', moving = () => false}, env = root) {
     if (!env.Worker || !env.OffscreenCanvas || !env.createImageBitmap) {
       stage.dataset.swipeRenderer = 'unsupported'; return null;
     }
     const slots = new Map();
     const reduced = env.matchMedia?.('(prefers-reduced-motion: reduce)') || {matches:false};
-    let worker = null, workerURL = '', serial = 0, width = 0, height = 0, active = false, blocked = false;
+    let worker = null, workerURL = '', serial = 0, width = 0, height = 0, cssW = 0, cssH = 0, active = false, blocked = false;
+    let stageCanvas = null, stageOffscreenMode = false, lastPose = null;
+
+    // Upgrade to a single 120 Hz OffscreenCanvas compositor stage when supported
+    // by the real browser DOM, while preserving the 3-canvas bitmaprenderer path
+    // for fallback environments and existing unit tests.
+    function tryInitOffscreenStage() {
+      if (stageCanvas) return stageOffscreenMode;
+      if (typeof env.HTMLCanvasElement?.prototype?.transferControlToOffscreen !== 'function') return false;
+      const probe = env.document.createElement('canvas');
+      if (typeof probe.transferControlToOffscreen !== 'function') { probe.remove?.(); return false; }
+      try {
+        const offscreen = probe.transferControlToOffscreen();
+        workerURL = env.URL.createObjectURL(new env.Blob([`(${stageCompositorWorker.toString()})();`], {type:'text/javascript'}));
+        worker = new env.Worker(workerURL);
+        probe.className = 'mobile-photo-stage-canvas';
+        probe.hidden = true;
+        probe.setAttribute('role', 'img');
+        probe.setAttribute('aria-hidden', 'true');
+        frame.append(probe);
+        stageCanvas = probe;
+        stageOffscreenMode = true;
+        stage.dataset.swipeRenderer = 'offscreen-120hz';
+        worker.postMessage({ type: 'init', canvas: offscreen }, [offscreen]);
+        worker.onmessage = ({ data }) => {
+          const slot = [...slots.values()].find(item => item.slot === data.slot);
+          if (!slot || data.id !== slot.id || !enabled()) return;
+          env.clearTimeout(slot.timer); slot.timer = null;
+          if (data.type === 'error') { stage.dataset.swipeRasterError = data.error; slot.failed = true; slot.ready = false; sync(); return; }
+          if (data.type === 'ready') { slot.ready = true; sync(); }
+        };
+        worker.onerror = () => {
+          stopWorker(); stageOffscreenMode = false;
+          stageCanvas?.remove(); stageCanvas = null;
+          for (const slot of slots.values()) discard(slot);
+          sync();
+        };
+        return true;
+      } catch {
+        worker?.terminate(); worker = null;
+        if (workerURL) { env.URL.revokeObjectURL(workerURL); workerURL = ''; }
+        probe.remove?.();
+        return false;
+      }
+    }
+
     stage.dataset.swipeRenderer = 'prepared';
+    tryInitOffscreenStage();
+
     function discard(slot) {
       env.clearTimeout(slot.timer); slot.timer = null;
       slot.bitmap?.close(); slot.bitmap = null;
       slot.id = ++serial; slot.key = ''; slot.src = ''; slot.ready = false;
-      slot.canvas.width = slot.canvas.height = 0;
-      slot.canvas.hidden = true;
-      slot.canvas.style.backgroundImage = '';
-      slot.canvas.style.backgroundSize = '';
-      delete slot.canvas.dataset.photoRasterPreview;
+      if (stageOffscreenMode && worker) {
+        try { worker.postMessage({ type: 'discard', slot: slot.slot }); } catch { /* ignore */ }
+      }
+      if (slot.canvas) {
+        slot.canvas.width = slot.canvas.height = 0;
+        slot.canvas.hidden = true;
+        slot.canvas.style.backgroundImage = '';
+        slot.canvas.style.backgroundSize = '';
+        delete slot.canvas.dataset.photoRasterPreview;
+      }
       delete slot.image.dataset.photoRasterVisible;
     }
+
     function present(slot) {
       const bitmap = slot.bitmap;
       slot.bitmap = null;
@@ -74,9 +274,53 @@
         slot.ready = true;
       } catch { bitmap.close(); slot.failed = true; slot.ready = false; }
     }
+
+    function buildPoseItems() {
+      const items = [];
+      for (const slot of slots.values()) {
+        const { image } = slot;
+        if (!slot.ready || slot.src !== image.src || image.hidden || image.dataset.photoState !== 'ready') continue;
+        const delta = image.id === 'modal-photo' ? 0 : (slot.delta || 0);
+        const fitY = parseFloat(stage.style.getPropertyValue?.('--photo-fit-y') || stage.style['--photo-fit-y'] || '0') || 0;
+        const fitScale = parseFloat(stage.style.getPropertyValue?.('--photo-fit-scale') || stage.style['--photo-fit-scale'] || '1') || 1;
+        items.push({ slot: slot.slot, id: slot.id, delta, fitY, fitScale });
+      }
+      return items;
+    }
+
     function sync() {
       let ready = 0;
       const canUpdate = active && enabled() && !moving();
+      if (stageOffscreenMode && stageCanvas) {
+        let anyVisible = false, mainVisible = false, mainLabel = 'Photograph';
+        for (const slot of slots.values()) {
+          const { image } = slot;
+          const revealDone = reduced.matches || image.id !== 'modal-photo' || image.dataset.photoReveal === 'instant' || slot.revealedSrc === image.src;
+          const canPresent = !slot.initial || slot.presented || !moving();
+          const visible = active && enabled() && canPresent && slot.src === image.src && !image.hidden &&
+            image.dataset.photoState === 'ready' && slot.ready && revealDone;
+          ready += Number(slot.ready);
+          if (visible) {
+            slot.presented = true;
+            anyVisible = true;
+            if (image.id === 'modal-photo') { mainVisible = true; mainLabel = image.alt || 'Photograph'; }
+            if (image.dataset.photoRasterVisible !== 'true') image.dataset.photoRasterVisible = 'true';
+          } else if (image.dataset.photoRasterVisible) {
+            delete image.dataset.photoRasterVisible;
+          }
+        }
+        const showStage = anyVisible && mainVisible;
+        if (stageCanvas.hidden === showStage) stageCanvas.hidden = !showStage;
+        stageCanvas.setAttribute('aria-hidden', String(!showStage));
+        if (showStage) stageCanvas.setAttribute('aria-label', mainLabel);
+        if (showStage && worker) {
+          const items = buildPoseItems();
+          worker.postMessage({ type: 'pose', pose: { ...(lastPose || { dx: 0, dy: 0, dismissScale: 1, dismissAlpha: 1, gap: 16 }), items } });
+        }
+        if (stage.dataset.swipeRasterReady !== String(ready)) stage.dataset.swipeRasterReady = String(ready);
+        return;
+      }
+
       for (const slot of slots.values()) {
         const {image, canvas} = slot;
         // Keep bitmap adoption and its first paint out of horizontal motion.
@@ -114,11 +358,17 @@
       }
       if (stage.dataset.swipeRasterReady !== String(ready)) stage.dataset.swipeRasterReady = String(ready);
     }
+
     function stopWorker() {
+      if (stageOffscreenMode) {
+        if (worker) { try { worker.postMessage({ type: 'clear' }); } catch { /* ignore */ } }
+        return;
+      }
       worker?.terminate(); worker = null;
       if (workerURL) env.URL.revokeObjectURL(workerURL);
       workerURL = '';
     }
+
     function ensureWorker() {
       if (worker) return worker;
       try {
@@ -136,8 +386,13 @@
         return worker;
       } catch { stopWorker(); return null; }
     }
-    function register(image) {
+
+    function register(image, delta = 0) {
       if (slots.has(image) || slots.size >= 3) return;
+      if (stageOffscreenMode) {
+        slots.set(image, {image, canvas:null, context:null, slot:slots.size, delta, id:0, key:'', ready:false});
+        return;
+      }
       const canvas = env.document.createElement('canvas');
       const context = canvas.getContext('bitmaprenderer');
       if (!context) { stage.dataset.swipeRenderer = 'unsupported'; return; }
@@ -145,8 +400,15 @@
       canvas.setAttribute('role', 'img');
       canvas.setAttribute('aria-hidden', 'true'); canvas.width = canvas.height = 0;
       frame.append(canvas);
-      slots.set(image, {image, canvas, context, slot:slots.size, id:0, key:'', ready:false});
+      slots.set(image, {image, canvas, context, slot:slots.size, delta, id:0, key:'', ready:false});
     }
+
+    function setRoles(mainImage, prevImage, nextImage) {
+      for (const slot of slots.values()) {
+        slot.delta = slot.image === mainImage ? 0 : slot.image === prevImage ? -1 : slot.image === nextImage ? 1 : 0;
+      }
+    }
+
     function prepare(image) {
       const slot = slots.get(image);
       if (!slot) return;
@@ -175,9 +437,13 @@
       // Allocate only the photo's fitted pixels. Letterboxing belongs to the
       // frame, not to three mostly transparent, full-viewport GPU surfaces.
       const fittedWidth = image.naturalWidth * fit, fittedHeight = image.naturalHeight * fit;
+      const ratio = env.devicePixelRatio || 1;
       slot.width = Math.ceil(fittedWidth); slot.height = Math.ceil(fittedHeight);
-      slot.canvas.style.width = `${fittedWidth / (env.devicePixelRatio || 1)}px`;
-      slot.canvas.style.height = `${fittedHeight / (env.devicePixelRatio || 1)}px`;
+      slot.cssW = fittedWidth / ratio; slot.cssH = fittedHeight / ratio;
+      if (slot.canvas) {
+        slot.canvas.style.width = `${slot.cssW}px`;
+        slot.canvas.style.height = `${slot.cssH}px`;
+      }
       slot.previewSize = '100% 100%';
       const blob = env.JOURNEY_ATLAS_AUTH?.imageBlob?.(image);
       // Protected sources are reused from their live authorized binding. No
@@ -186,7 +452,11 @@
       const target = ensureWorker();
       try {
         if (!target) throw Error('Preparation unavailable');
-        target.postMessage({slot:slot.slot, id:slot.id, src:blob ? undefined : src, blob, width:slot.width, height:slot.height});
+        if (stageOffscreenMode) {
+          target.postMessage({ type: 'prepare', slot: slot.slot, id: slot.id, src: blob ? undefined : src, blob, width: slot.width, height: slot.height, cssW: slot.cssW, cssH: slot.cssH });
+        } else {
+          target.postMessage({slot:slot.slot, id:slot.id, src:blob ? undefined : src, blob, width:slot.width, height:slot.height});
+        }
         const id = slot.id;
         slot.timer = env.setTimeout(() => {
           if (id !== slot.id) return;
@@ -198,13 +468,16 @@
         }, 3000);
       } catch { slot.failed = true; }
     }
+
     function prepareAll() {
       const images = [...slots.keys()];
       for (const image of [...images.filter(image => image.id !== 'modal-photo'), ...images.filter(image => image.id === 'modal-photo')]) prepare(image);
       sync();
     }
+
     function resize(cssWidth, cssHeight) {
       const ratio = env.devicePixelRatio || 1;
+      cssW = cssWidth; cssH = cssHeight;
       let nextWidth = Math.ceil(cssWidth * ratio), nextHeight = Math.ceil(cssHeight * ratio);
       // At most three physical-resolution surfaces, <=48 MB in RGBA storage.
       // Larger viewports retain full images rather than reducing display detail.
@@ -213,20 +486,37 @@
         stopWorker(); width = nextWidth; height = nextHeight;
         for (const slot of slots.values()) discard(slot);
       }
+      if (stageOffscreenMode && worker && cssWidth > 0 && cssHeight > 0) {
+        worker.postMessage({ type: 'resize', width: cssWidth, height: cssHeight, dpr: ratio });
+      }
       prepareAll();
     }
+
+    function pose(next) {
+      lastPose = { dx: 0, dy: 0, dismissScale: 1, dismissAlpha: 1, gap: 16, ...next };
+      if (!stageOffscreenMode || !worker || !active || !enabled() || !stageCanvas || stageCanvas.hidden) return;
+      worker.postMessage({ type: 'pose', pose: { ...lastPose, items: buildPoseItems() } });
+    }
+
+    function settle(options) {
+      if (!stageOffscreenMode || !worker || !active || !enabled() || !stageCanvas || stageCanvas.hidden) return;
+      worker.postMessage({ type: 'settle', ...options, items: buildPoseItems() });
+    }
+
     function clear() {
-      active = false; blocked = false; stopWorker();
+      active = false; blocked = false; lastPose = null; stopWorker();
       for (const slot of slots.values()) { discard(slot); slot.revealedSrc = ''; }
+      if (stageCanvas) stageCanvas.hidden = true;
       sync();
     }
+
     frame.addEventListener('atlas-photo-state', event => { prepare(event.target); sync(); }, true);
     frame.addEventListener('animationend', event => {
       const slot = slots.get(event.target);
       if (slot && event.animationName === 'photo-resolve') { slot.revealedSrc = event.target.src; prepareAll(); }
     });
     env.addEventListener('atlas-photos-locked', clear);
-    return {register, prepareAll, resize, sync, clear, active(value) { active = value; sync(); }};
+    return {register, setRoles, prepareAll, resize, sync, pose, settle, clear, active(value) { active = value; sync(); }};
   }
   root.JourneyPhotoSwipeRaster = {create};
 })(typeof window === 'undefined' ? globalThis : window);

@@ -170,6 +170,18 @@ uses the existing album-order overrides, with no shared renderer change.
 | Update checkpoints and message drafts | Agent-operated live-site baseline, stable-ID new-trip/photo counts by city/stop, compact manual WhatsApp text, trip-specific frozen drafts and acknowledgments, per-trip status and recoverable local history | Select a trip when multiple are published; combined `--all` is explicit. Sharing one trip leaves others pending and preserves the original baseline. Demos/drafts/local-only/trashed photos excluded. Prepare/copy never acknowledges or sends. No Studio UI or provider integration | update-inventory, update-public-snapshot, update-announcements; [workflow](UPDATE_ANNOUNCEMENTS.md) |
 | Reproducible delivery | Validated generation, cache-busted assets, Pages CI, bounded orphan-deployment recovery/retry and public verification | Reviewed published sources; no private originals/network fetch needed for site build; GitHub service failures remain visible | build-site, Pages workflow, recover-pages |
 
+The **1 January 2027 120 Hz, Liquid Glass and split-flap pass**
+([O23](OWNER_DECISIONS.md#120-hz-ios-safari-motion-full-liquid-glass-and-split-flap-arrival-ticker--1-january-2027))
+applies across every atlas, demo, catalog and fresh draft: route traces
+(opening 3 s and arrival 1.5 s) and the mobile fullscreen photo stage upgrade
+to 120 Hz `OffscreenCanvas` workers where supported (with automatic 2D/native
+fallback), bottom sheet drags acquire the ref-counted ProMotion boost and
+velocity-aware dismiss, full Liquid Glass frosted surfaces and an interactive
+120 Hz WebGL pill lens wrap headers, floating map chrome, fullscreen photo
+controls, sheets, dialogs and catalog cards, and the day/stop arrival card
+displays a Solari-style mechanical split-flap `FROM → TO` departure board
+while traveling (settling immediately under reduced motion).
+
 The **11 November feel and finish pass** ([O22](OWNER_DECISIONS.md#feel-and-finish--11-november-2026))
 applies to every atlas, demo and draft through shared `feel.css` and tokens:
 controls dip when pressed; hover styling is limited to hovering pointers;

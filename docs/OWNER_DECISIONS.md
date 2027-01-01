@@ -27,6 +27,48 @@ permission to erase it. An agent suggestion, passing test or prototype is not an
 owner decision. Resolve apparent conflicts from dated evidence and record which
 choice supersedes which; ask only if a consequential ambiguity remains.
 
+## 120 Hz iOS Safari motion, full Liquid Glass and split-flap arrival ticker — 1 January 2027
+
+**O23 · 120 Hz ProMotion pipeline, full Liquid Glass and split-flap departure board.**
+After reviewing the iOS Safari 120 Hz `OffscreenCanvas` / scroll-controller /
+Liquid Glass techniques, the owner explicitly directed: “hmm let's try it all.
+let's try full liquid glass as well. even if it conflicts against ‘OWNER
+DECIOSNS’” and “in the day animation thingy, let's include a train ticker style
+a -> b animation a swell (the old style letterboard thingy).” This applies to
+shared code across every atlas, demo, catalog and fresh draft.
+
+Supersessions and preserved boundaries:
+
+- **Full Liquid Glass supersedes** O22's solid full-screen photo controls and
+  the 16 October “never translucent” / no-glass-button constraint across
+  headers, floating map chrome, fullscreen photo controls, sheets, dialogs and
+  catalog cards. Controls keep readable contrast, 44 px phone targets, ≥12 px
+  text, hover-only pointer states (`@media (hover: hover)`) and keyboard focus.
+- **120 Hz ProMotion pipeline:** ref-counted booster (`motion-120hz.js`) runs
+  only during active animations/drags and never while idle; route traces
+  (`arrival-chapter.js` / `opening-route.js`), the mobile fullscreen photo
+  stage (`photo-swipe-raster.js` + `mobile-ux.js`) and floating navigation
+  lenses (`liquid-glass.js`) use worker `OffscreenCanvas` presentation where
+  supported, with automatic 2D/CSS/native fallback and unchanged privacy,
+  48 MB raster bounds and `prefers-reduced-motion: reduce` support.
+- **Split-flap arrival ticker (`split-flap.js`):** during framing and arrival
+  in `#arrival-chapter`, sighted visitors see a Solari-style mechanical
+  `FROM → TO` departure board with European diacritic support (`Ș`, `Ț`, `Ó`,
+  `Ü`, etc.) and 3D hinged tile flips, while `#arrival-title` retains the
+  accessible text and reduced motion settles immediately without flipping.
+  Resting city states return to normal copy; Replay arrival plays the ticker
+  again.
+
+Acceptance: check desktop and 390 × 844 phone across Switzerland–Italy, Heading
+East, a demo, the catalog and a fresh draft — Liquid Glass surfaces and
+floating lens bars render cleanly without blocking clicks or console errors;
+selecting a stop triggers the split-flap `FROM → TO` board and `OffscreenCanvas`
+route trace; fullscreen photo controls stay legible over bright/dark photos;
+reduced motion removes flipping/shader motion; all unit/contract tests pass.
+Physical ProMotion iPhone 120 Hz cadence requires on-device Safari testing
+after publication and is not certified by desktop headless checks. Contract:
+[FRAMEWORK](FRAMEWORK.md#120-hz-motion-liquid-glass-and-split-flap-ticker--1-january-2027).
+
 ## Feel and finish — 11 November 2026
 
 **O22 · Feel and finish.** The owner asked “how can we level up the ui? … tryna
