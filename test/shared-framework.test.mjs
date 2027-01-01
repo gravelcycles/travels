@@ -1017,7 +1017,9 @@ test('timestamped video placement inherits real, demo and independently populate
   const removedClipId='backpacking-europe-heading-east-video-6652cc4e8af2dd47f003';
   assert.equal(heading.videos.find(video=>video.id===removedClipId).hidden,true,'The removed 32-second clip stays recoverable in source');
   assert.ok(!media.ordered.some(item=>item.id===removedClipId),'The removed clip is absent from the reader');
-  assert.equal(vienna[0].mediaType,'video');assert.equal(media.ordered.length,214);
+  assert.equal(vienna[0].mediaType,'video');
+  const expectedHeadingIds=[...heading.photos,...heading.videos.filter(video=>!video.hidden)].map(item=>item.id).sort();
+  assert.deepEqual(media.ordered.map(item=>item.id).sort(),expectedHeadingIds,'Every non-trashed still and non-hidden clip remains in the source preview as batches grow');
   assert.deepEqual(heading,before);
   const family=data.journeys.find(j=>j.id==='switzerland-italy-family-2026');
   family.photos=family.photos.map(photo=>globalThis.JOURNEY_ATLAS_UTILS.resolvePhoto(photo,overrides.photos[photo.id])).filter(photo=>!photo.trashed);

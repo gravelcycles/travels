@@ -1,5 +1,32 @@
 # Changelog
 
+## 1 January 2027 — Heading East photos verified for release; clips held
+
+- Finished the four full-resolution Quick Look RAWs and added the owner's
+  3 December Budapest photo to the original Budapest album, with its real date.
+  The remaining 17 later stills/five clips stay excluded. All 81 new stills are
+  privately uploaded and checksum/MIME verified, preserving earlier edits,
+  Trash and relative orders. Ten prepared clips remain local: the account-wide
+  storage preflight exceeds the existing 9 GB ceiling, so no clip upload occurred.
+- All 975 tests, build, private-publisher dry runs and desktop/phone preview
+  and actual Worker runtime checks pass. Cloudflare browser consent completed;
+  matching gateway indexes are deployed and Pages publication is next. Current scope/evidence live in the
+  [trip record](docs/HEADING_EAST.md#final-photo-batch--31-december-2026) and [WIP](WIP.md#heading-east-final-photo-batch--31-december-2026).
+- Documented the reduced-scope device authorization in
+  [Cloudflare setup](CLOUDFLARE_SETUP.md#renewing-the-existing-wrangler-authorization).
+
+## 31 December 2026 — Heading East media prepared locally; publication blocked
+
+- Incrementally prepared 76 stills and ten clips from the final Heading East
+  folder, preserving existing photos, edits, Trash and relative album orders.
+  All additions remain local; no new media is uploaded or live.
+- Recorded four RAW conversion holds, 23 files awaiting a later-December destination,
+  local verification, and service/environment blockers in
+  [the trip record](docs/HEADING_EAST.md#final-photo-batch--31-december-2026)
+  and [WIP](WIP.md#heading-east-final-photo-batch--31-december-2026).
+- Made the mixed-media regression compare source membership as batches grow,
+  retaining the existing placement and preservation assertions.
+
 ## 1 December 2026 — Solid brown bus routes
 
 - Bus routes and their legend/stop-row samples use a continuous warm-brown

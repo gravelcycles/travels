@@ -8581,5 +8581,3079 @@
     "assetStatus": "published",
     "protected": true,
     "sourceHash": "6d238f9b0292a3896d881cc9cda70e1f5f2eb79c24616d6d8cc1c1b18c159d78"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-1578d1451caa2f992c93",
+    "dayId": "backpacking-europe-heading-east-warsaw-stay",
+    "src": "/private-photos/assets/v1/c3e0227ce206894a42d941948a1785d9fa5cb6812788aeba5fedc98752788e48.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/6d070415a4924737fc128cef51bfeb079eea657acf5e702af6bb5c5545fb8bfa.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/bc78546c7f9f0f13e4eb37e0eadda2b7ba531f8d25923aa3e93c90af2b2bbf0e.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/c3e0227ce206894a42d941948a1785d9fa5cb6812788aeba5fedc98752788e48.webp",
+        "width": 2048
+      }
+    ],
+    "width": 2048,
+    "height": 1536,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/7ac9841fa52862afe8684717c2cf8cfafb452e7e8f44f264dc98c484b01e0f91.avif",
+      "width": 2048,
+      "height": 1536,
+      "bytes": 214704,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAACQBQCdASogABgAPwlsrlCrpiQit/qoAXAhCWIAuzlAAJh03drWt1p+bamdQPCOCC4sPUCaQAD9IQg9bDXWRL5V75HZ4YUfhir9ky21Gp+wHwaw1lnchbuLoiT+JYACguZxLprIgzndRsbqQowKgIERhaagxjedwHk8xOKHVCRumoX74ibwAA==",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Warsaw",
+    "sourceFilename": "IMG_3928.HEIC",
+    "takenAt": "2026-11-02 · 19:27",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "1578d1451caa2f992c93892025ecdd3d055f0c4ccbdf9d608c641467dafc976d"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-ea4e63dbef74bc5e503e",
+    "dayId": "backpacking-europe-heading-east-krakow-stay",
+    "src": "/private-photos/assets/v1/b875eb534efd02026b5dbca03588a86b99002b5ccc0d266bd56393edec12a7bf.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/aeeddf2f64b533dbe69701f4f3310d8d6c87bb724c3c0dfc4dfd01dca47a87ff.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/201504a8f9e18f75f2ea0504b054f6e75f73660fb75437d5809a76b7325d5fac.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/b875eb534efd02026b5dbca03588a86b99002b5ccc0d266bd56393edec12a7bf.webp",
+        "width": 2400
+      }
+    ],
+    "width": 2400,
+    "height": 3200,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/84d9467066a82ac6eacdf6afe9e404790926ebda3955f323b697afbbf94d9ce8.avif",
+      "width": 3024,
+      "height": 4032,
+      "bytes": 757636,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRs4AAABXRUJQVlA4IMIAAACwBgCdASogACsAPwFwq1CrJyQiurZoAWAgCUAXYAohjDQSDHvrEpTKnGVkKc4HON61FlfWHGGMSJNrnY6OAAD+m7nW1i8q6lY32WorQtOVvr06BQx46uT5bZEJM2T1DXxg6NOSRkgmbm8IkzQQBoIHTb6OQ786H9RaUu2aP66K7moe5VMKMb5IDpF2vasbCd5HLDV6DWy4h8b9vpvIHK7z7XJ7gkcfLpzlFsROVcuJe9FditY1oRos4YQWZC5h9AAAAA==",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Kraków",
+    "sourceFilename": "IMG_4023.HEIC",
+    "takenAt": "2026-11-01 · 18:01",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "ea4e63dbef74bc5e503e1b23a2f94a703037cb8decc38015489dc4f8ae790ee5"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-bbad925550ac2ffb6141",
+    "dayId": "backpacking-europe-heading-east-warsaw-stay",
+    "src": "/private-photos/assets/v1/9d3151d3c06d90797ab29427f742d25a64566370ecf34e72e7a160f6200758cd.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/f2c3583224ab0e26896500e0778073dacedce9e95dbb6009995b5a25c503e7a8.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/a59079f944656caa478f29d0b74c8377ef3b56d77cf5e64757824d827fb60fb6.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/9d3151d3c06d90797ab29427f742d25a64566370ecf34e72e7a160f6200758cd.webp",
+        "width": 2400
+      }
+    ],
+    "width": 2400,
+    "height": 3200,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/424f949ea0799d6bf7d4cf2986c8ea2a1abc8d0fea09660513e991b7725c66b1.avif",
+      "width": 3024,
+      "height": 4032,
+      "bytes": 938637,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAAAQBgCdASogACsAPwVqr1CrpiSisA1RcCCJZQC7ACLBeEWCcziTPbiQXi7vtfQ4ya5vzKzXZH93IsAA/nmhz90RK3D6c36yM61jtGoHgSiNizCrgQAz36bW9ozntEBGSxW6q7pmR5C4TGrdZp4HEOWYq0Ojl8rttBxEixyeak02vr8Cc1xlMm/SsnR2PAAA",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Warsaw",
+    "sourceFilename": "IMG_4029.HEIC",
+    "takenAt": "2026-11-03 · 15:05",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "bbad925550ac2ffb614164321db8588da2569c304c814809495c6204bb428116"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-b24941d742fdec199040",
+    "dayId": "backpacking-europe-heading-east-warsaw-stay",
+    "src": "/private-photos/assets/v1/6bd3389cd2180b722a1718c529b4d3c4e788e18f4808bcb43669463b64308066.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/82ffa7c96317d7825d1d7ccbd08571af67d472cd46b79f342e823d527e9d49da.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/027b85811bf34fd792dd2c788e0ecd808ddc90b2223bca59486ca4dd776a8932.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/6bd3389cd2180b722a1718c529b4d3c4e788e18f4808bcb43669463b64308066.webp",
+        "width": 2400
+      }
+    ],
+    "width": 2400,
+    "height": 3200,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/7aaed340230e62b2c05b6b6e075b18e7a02a70b0430828a7663c79fa11864889.avif",
+      "width": 3024,
+      "height": 4032,
+      "bytes": 1341869,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRrwAAABXRUJQVlA4ILAAAABwBgCdASogACsAPxl2s1OspqQisBVaqZAjCWYAyNR1SkInmYPK/LREkmAeQwb1VPRZeuo1cjeZevKr1AAA/u7Yw6CRyf/ZE7oGTPVoM5MZOkExymKPPS300tGVsFLHFC7NnCpO9SJptgEMNCOkj7bymmLl5c0wbKv4j/9E/v6UxAgakok4bMeHKDT2DTeSJf+X0mh2I6nsYCuXjNGAk3U1R1DHFqpyTyzoUMIk+mAAAA==",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Warsaw",
+    "sourceFilename": "IMG_4038.HEIC",
+    "takenAt": "2026-11-03 · 20:31",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "b24941d742fdec199040bbe74eb132cda66e06f2a38859e74f0720018e5c6995"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-23380fc62226d0e0eede",
+    "dayId": "backpacking-europe-heading-east-warsaw-stay",
+    "src": "/private-photos/assets/v1/f11f04201d1334f9e997558c6e7207f2e20c3d98ec3e01b25b021d2117188282.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/804258aeae8b26a1f0a2002080146875693fdea4c32485c80ba2800783369bfc.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/a07a8e93aed99c1c42c4aa45469dbaee395bc4733328e46acf04f54794635142.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/f11f04201d1334f9e997558c6e7207f2e20c3d98ec3e01b25b021d2117188282.webp",
+        "width": 2400
+      }
+    ],
+    "width": 2400,
+    "height": 3200,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/7d81b8533e0e0fb4f23ecfa060627ee23c2ac54e2b3d3e021857915a89651c81.avif",
+      "width": 3024,
+      "height": 4032,
+      "bytes": 983133,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAADQBgCdASogACsAPxl+tlMsqCUiqrgMAZAjCWMAwzRBrLwdBOpywDElz6Wu4VbRhtnYBXJGiTpU0e636smCDMAA/nGZkVyBo/Ks5SHnNxaojzCjIAR/F8eK94tSYdnhqNTztPvh2zkfOvxrm7eKKumPpamAxec5lKu9X+rP4PfoIrSvSle+YFja4mfzUtA2QvEZZ703KfOhcdhe1cGKeXRWn9oskm7ZyICGucGWnHvoQLwAAAA=",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Warsaw",
+    "sourceFilename": "IMG_4049.HEIC",
+    "takenAt": "2026-11-04 · 22:08",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "23380fc62226d0e0eedee8963a3caf5031669f3f4afc539fabf93301c09a5add"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-6b865e59c01f9130137d",
+    "dayId": "backpacking-europe-heading-east-warsaw-stay",
+    "src": "/private-photos/assets/v1/2dd02db20a8bffab552ab7f005711869a3bc7378fe4d23c0e5a562887dcb5b98.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/85302588dd1a3fac3c204da4b8f492fdfbf7eec8f672982ac239756e87a2e08d.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/9904165159a9b64c6ca86d335eaed79fb561afa3260fa854e617b37579b915e3.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/2dd02db20a8bffab552ab7f005711869a3bc7378fe4d23c0e5a562887dcb5b98.webp",
+        "width": 2400
+      }
+    ],
+    "width": 2400,
+    "height": 3200,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/fc4e7c45cf5a8a5180466fbb3f336081a7b3ddbb95b3742c90681c2ff8a99808.avif",
+      "width": 3024,
+      "height": 4032,
+      "bytes": 1057294,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAACQBgCdASogACsAPwVsrVCrpiSiurZoAXAgiWMAyFxHoBzTvugffKMNMv/nEmknmiWyA8f7SSfv8WigcYAAAP7qkuyJPn3Xzl7hTotiLQM1gqyPKV4Sh3YOLsgCiO4Vd8D6r++6wRP/aYGs30/j8ElqaAyJp4nTSinNqYtvDExoNyz22pHWMA4kn3fzmci1gbZx3pPvnWKgdWUWTpqCk4XBoqBl82gOQAA=",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Warsaw",
+    "sourceFilename": "IMG_4052.HEIC",
+    "takenAt": "2026-11-04 · 22:12",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "6b865e59c01f9130137d16f2934b04052d086159015604f221d6c07537fcdd3f"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-0af99ae97009d96ae7d3",
+    "dayId": "backpacking-europe-heading-east-warsaw-stay",
+    "src": "/private-photos/assets/v1/ac7d6c2d62fbaead5637ae9e5f305cecb83750dd3c36c140456b0d624a3fc0e4.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/75846862a61a5cf616d7240f4b37d005982792f6c698fcbd2196f21580f3590c.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/45fbe919cbc089488c4a3e805fe4250d676ee850429d43cf5b60cc7d0606823f.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/ac7d6c2d62fbaead5637ae9e5f305cecb83750dd3c36c140456b0d624a3fc0e4.webp",
+        "width": 2400
+      }
+    ],
+    "width": 2400,
+    "height": 3200,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/35494cb39f79b00bd2d286d1167c9a4766c7b23a2651f71d71a9f19e920832de.avif",
+      "width": 3024,
+      "height": 4032,
+      "bytes": 806511,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRsoAAABXRUJQVlA4IL4AAACQBgCdASogACsAPxF4rlCsJ6QisAqpgCIJagCsMzyBlnVAVCStDF3BhSCiLmeUzOnLO/Z4VhqOPS01xfWoAOAhMNA+kTlK60f4VResNMGtStSHxwgwRh8wtV572SAy++sYlBdYLbnpUNOZudXzALynCSQ2mY45dc/Y9/v1c3dZbAkCoCtS5tv25ctj9qDhzQIZAvHpj33iJ7IpaDhOCxorq4FYcOjIHg9AY0xA+5Tmvy+PTTsoKOe9QuD4gAAA",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Warsaw",
+    "sourceFilename": "IMG_4056.HEIC",
+    "takenAt": "2026-11-05 · 11:41",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "0af99ae97009d96ae7d3979e612c9d28e4c567b33c870fd280e7295312d89e09"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-14c35a6d3995da60037d",
+    "dayId": "backpacking-europe-heading-east-warsaw-stay",
+    "src": "/private-photos/assets/v1/64a284d21749e0c8698654571250a63c6b80f1a89b54d947bea6a8cf4c1f7919.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/86518ff4ea4c9be5768be1bd50ff2eafaf5c9769ac7197ae2359c2ad0f509ba6.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/21d5073265d1fff41a33e7dbe0f2e3e3a59c50545a136b2745b937b47417a4d4.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/64a284d21749e0c8698654571250a63c6b80f1a89b54d947bea6a8cf4c1f7919.webp",
+        "width": 3024
+      }
+    ],
+    "width": 3024,
+    "height": 3024,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/3ddef625be281ab5ace88b5ea1741cda6f40dda42a4ed8e6ba40093ed1afe269.avif",
+      "width": 3024,
+      "height": 3024,
+      "bytes": 545838,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAACwBQCdASogACAAPxF2rlCsJ6QisAwBgCIJYgCdAFhmlyNAubdXgCR5AJPx5BJiayLik5daHVAA/p3OrCvqCoJ1/Kg06CZK0+b9Xm/oB58qVjUG/ZSFyPBfp9TdZV4cNlILrY7jtGVScB0XAJSyU8BFW1x+yvs+9SA6AAJmMe6Wz3AT6nP6c6HP5Ek7wq8AAAA=",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Warsaw",
+    "sourceFilename": "IMG_4060.heic",
+    "takenAt": "2026-11-05 · 13:42",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "14c35a6d3995da60037d5f767f1c341827a7f4b33ee392f1577839baf6b911fa"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-a5eb1d6d198e73cf13c9",
+    "dayId": "backpacking-europe-heading-east-warsaw-stay",
+    "src": "/private-photos/assets/v1/e9887dccf6ee2397cb077568cdc2be4a60086f3d986f8f00179c7cb7487f50b1.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/707241a88bd7f6a7a6bb66b402cc374903b2964151d62bd3154b7b9bc4211ea7.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/212cf782b4eeffd9f6ddc80a6d07934b33537c2700be3b964ef03552ee55871f.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/e9887dccf6ee2397cb077568cdc2be4a60086f3d986f8f00179c7cb7487f50b1.webp",
+        "width": 2400
+      }
+    ],
+    "width": 2400,
+    "height": 3200,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/6e9a2778825785ae565de495c5eb792bd667f65c04351ae3feaad38cc33ab2fb.avif",
+      "width": 3024,
+      "height": 4032,
+      "bytes": 1209392,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRuwAAABXRUJQVlA4IOAAAAAwBwCdASogACsAPxl2r1CspyQisBVdUZAjCWgAuzmNuiHssUr6rDz6H56CM9wX/HilRNWwoybsF9dIqI3OCKuGdAAA/vLcLiUuTkU3NBNIOsz3v0WjiECAtm5IjtDivPKGJzgbqrvETQSYJdSPHvXQAXlNwVugnTStc7Dq0Ts6l77GYCPQfMDn0/4pUmIXv37r2H8bJuAOgcuHszpnJ9wOOay9tcRcaiCLPO8abID+7v7k1B5q6xEIWhEdXink7bPswcVlnzAU//TOsL9/csbk2BINhGOkg2uCH7iXe2AAAA==",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Warsaw",
+    "sourceFilename": "IMG_4062.HEIC",
+    "takenAt": "2026-11-05 · 15:48",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "a5eb1d6d198e73cf13c9f096d4f348b484b20b3d61d935b2da35bccbb8d48830"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-7fa94ed20dbeac01d8f4",
+    "dayId": "backpacking-europe-heading-east-warsaw-stay",
+    "src": "/private-photos/assets/v1/3a6ea1a9cf9cfb2e100c991c548a89f00de908b8830a6d5c6b6ec4338cd4d49f.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/caaa85114f066c0780609834d410962ac56eb9ec0f056b3a6be8ae9bd77e57f6.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/e5b4c09febfc897a885271e414debdf7e60701595ce9e692edacbeb8fd886e04.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/3a6ea1a9cf9cfb2e100c991c548a89f00de908b8830a6d5c6b6ec4338cd4d49f.webp",
+        "width": 2400
+      }
+    ],
+    "width": 2400,
+    "height": 3200,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/8b9f1d16dae9a498e771609d9a8b6c0a255084ecf1c89ad3e8d27b92b6266540.avif",
+      "width": 3024,
+      "height": 4032,
+      "bytes": 751614,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAACQBQCdASogACsAPvlcqFCqpKQiurzIAVAfCWUA0JBt0XIqxvQniL6gDEc0qAZm1YIUTWQdwAD+9S785jHV1D4dFKZa7AMjFqHUn7KjZBUvQqij/ZFcjz4kfvtZZDhgBK/imZyrsgM+RpLsRR1Cn7AA",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Warsaw",
+    "sourceFilename": "IMG_4065.HEIC",
+    "takenAt": "2026-11-05 · 17:55",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "7fa94ed20dbeac01d8f493da2a7e2c983b30e133cd080d375b2ca084f1864c73"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-6cc2e50cbd4f15e5edc9",
+    "dayId": "backpacking-europe-heading-east-warsaw-stay",
+    "src": "/private-photos/assets/v1/2e33aaae7d8b4a75edf1a0e01a7c661e80c8c5e4ae2a9cc6256f39fd84335c4a.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/73eb86863bcee827be9cd02615af380d0764dd017b3aa2d59d781e8d062134cb.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/b13393d36744ba1ebe587c12d671bf80b3770278d73a4b2e19916effa31d267f.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/2e33aaae7d8b4a75edf1a0e01a7c661e80c8c5e4ae2a9cc6256f39fd84335c4a.webp",
+        "width": 2400
+      }
+    ],
+    "width": 2400,
+    "height": 3200,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/cfb15c2cae881e129589e98c03e6eda85d89ee576f9695af2ed0e50dd2e51680.avif",
+      "width": 3024,
+      "height": 4032,
+      "bytes": 1303508,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRsgAAABXRUJQVlA4ILwAAACQBgCdASogACsAPxF2sFCsJ6SitVgIAYAiCWUAyJhFHoyf3KxVHvam28MebqNMMOv+zucr0ykyBmlqFo3gAP7uh5614trOHNFLh9sFWwgPxWZvtXfHiyFRNhgoMStAyzDSZ1IWPG/FIYtNbuSubH3es+rkQ4vyAhuwdk+pYSmsFFk1gvWuPoqy4WGNdEf8OFub1sKV+TFfYfOR9NDtoBFc8PPvA5M4kn8TOB05NpRzobJkHS5aRw52tUAAAA==",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Warsaw",
+    "sourceFilename": "IMG_4066.HEIC",
+    "takenAt": "2026-11-05 · 17:59",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "6cc2e50cbd4f15e5edc994d5e9dbe8411c837b9a3d78cae472ff15b771cb0e6b"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-d37dd639c151201d6883",
+    "dayId": "backpacking-europe-heading-east-krakow-stay",
+    "src": "/private-photos/assets/v1/72899d2d834f809ca1b74b078135bbdf550929d87e7e1157ffb527612ad20e5a.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/da8ece42c5e679105931401ac3084180761ad3b1b669b1f4bcec8205594b63d8.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/fedd199631f02b7ee3509c8479afdc1f71fd7edf2221990e17ef366325e9348c.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/72899d2d834f809ca1b74b078135bbdf550929d87e7e1157ffb527612ad20e5a.webp",
+        "width": 2400
+      }
+    ],
+    "width": 2400,
+    "height": 3200,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/8671e1188e9e51e3ffdc015695db6ef28214dbbe38dc8006251882116d084c5a.avif",
+      "width": 3024,
+      "height": 4032,
+      "bytes": 470459,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRt4AAABXRUJQVlA4INIAAABwBgCdASogACsAPxmAtFQsqCSjKqgBkCMJZACsM6HJVRHKiFC2PPA/jRUtACJLrvT7L5vuuGUrgmXjHzAA/uyK0v8Q+4grp6hYpdVHGbS88YS4iCGUb67tdL8qLYRPpkAN5gDPlx+hEINso54UHxx10BW9acGYDS33yRZX6J2zqa6BaBAbK1Vnpxajcb2q0cMl+uMd/bvqdjRh502lRJMCVuhlyO4Xj477Fye624Ll6m6m1PnYVXTTyth4nB2SXbp8AjMPe83Kprk2KjNo4CQAAAA=",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Kraków",
+    "sourceFilename": "IMG_4071.HEIC",
+    "takenAt": "2026-11-06 · 10:33",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "d37dd639c151201d68830ff524953ffaa4de5fd1c9c69af5653f03b7354c9ef4"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-0fd1bffad01bc982e56d",
+    "dayId": "backpacking-europe-heading-east-krakow-stay",
+    "src": "/private-photos/assets/v1/bfb259493d46205b887dd0207383ae505737dc8c131eb339a2835f8dd7027ee9.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/8e7b6f3bd93a7c6929232047dbc61d07d98100daf145e27fcb76b4c063e9f2f8.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/5d876f1c2119880a28457749aa01bf8010fda3b33b1918181660056ed8c6b2ad.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/bfb259493d46205b887dd0207383ae505737dc8c131eb339a2835f8dd7027ee9.webp",
+        "width": 2400
+      }
+    ],
+    "width": 2400,
+    "height": 3200,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/4e8c45c2298aa37a83053ead8bc99b6f164a7656230a3bf39d400fed448affe2.avif",
+      "width": 4284,
+      "height": 5712,
+      "bytes": 1409765,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRuQAAABXRUJQVlA4INgAAADwBgCdASogACsAPxmAtlSsqCSjJWzJkCMJYgCyzDOkgrXsIjfxyV1rVfL9TJjvSphpvQu4WRNMnG7bAuf76o0AAP7v15VXvMBHm5XrDO2P23QdzYIB+cSIOQC3yg/sr+rIqtmLfPdZezvDSxZKPmT7O2lmLHl+z40j6g/KFuMX170QjqKNyLEz/Z8vrTNL7rYiqtxB79VauZzPwY4vEM6Se1c7if7ZRF2KRUC4op81FhQ8IpkQfFXtSzp1PWkLBT9VTvnAEwIBI+Em6UC6skGgiJDO4Onl8AA=",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Kraków",
+    "sourceFilename": "IMG_4082_Original.jpg",
+    "takenAt": "2026-11-06 · 15:00",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "0fd1bffad01bc982e56d0d0d48a0f55de0324baa8904d7fa47be50e7f1635a5b"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-a6021a8ae7c68eb8f364",
+    "dayId": "backpacking-europe-heading-east-krakow-stay",
+    "src": "/private-photos/assets/v1/5c9fed7ba1cdb0faf4e4bf9fb677c6bd005c0e68b77c2ae5ae14c35c1691a351.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/f2ac8c8be4bc4a8cd4f86633041cf70b3efc0deb53a913f909c3b58c861eedb9.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/005684ce8a0db8c5cfa27aaa7dfb920589198412a914501207bef6a9528b3316.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/5c9fed7ba1cdb0faf4e4bf9fb677c6bd005c0e68b77c2ae5ae14c35c1691a351.webp",
+        "width": 3200
+      }
+    ],
+    "width": 3200,
+    "height": 2400,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/c9f714895721d6a871a8e128a375c69544ecdc1b9515203479a4e61786cd93ef.avif",
+      "width": 4032,
+      "height": 3024,
+      "bytes": 1308113,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAACQBACdASogABgAPxmEulYsqKWjqAgBkCMJZQDO7A9oSaOcDENDMzrXjIPlxwAA/uv/RRYzXhJF74X0xVpMdonXWpUwjxvByRS0pL0doDkkFgfl+hFCaufOlid86Hi4U9lztEZfrqEBHPVh/AAAAA==",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Kraków",
+    "sourceFilename": "IMG_4084.HEIC",
+    "takenAt": "2026-11-06 · 20:53",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "a6021a8ae7c68eb8f364748684fc6cc775d48c564833a6ea4772b8693099cd59"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-f4f8ff72448fca5aa993",
+    "dayId": "backpacking-europe-heading-east-krakow-stay",
+    "src": "/private-photos/assets/v1/7f4ecfeb1354186d75fa4def72696f17bd924fca81bac0d5ce938f5d34a76db6.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/7e813dcec13c2387918daf2e816a482f2e660652c27e401df47d0303013d7d29.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/3a259c0b51f5328680d9eff314f3e0df41ccc5197040b6d71dc2cb5d7c8b01cf.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/7f4ecfeb1354186d75fa4def72696f17bd924fca81bac0d5ce938f5d34a76db6.webp",
+        "width": 2316
+      }
+    ],
+    "width": 2316,
+    "height": 3088,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/2b49c940341a3f14c39e1c41dafb83c3df6ccb555012812ce09420169ea2f500.avif",
+      "width": 2316,
+      "height": 3088,
+      "bytes": 553070,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRuIAAABXRUJQVlA4INYAAADQBwCdASogACsAPxl8rlKsp6OisBVaqZAjCWIAgn0VL4X6J0sY9/PsCahCy42KDzqAtexjpFr98EZfrF1uMEiMtpReZmkksAD+9axOyVzHmR6dP5Oh64mN1ZrJknEAHdfgHBjFWnKlpXdHlKxAI8dyWceiaLlHhh/CwMGtusSoxZhAuW8wgzEZ2VvhIusKUbuv0dlLm7bOOo/G2lx9jEOaBJM/2qhWLiapK5HExnL6Y12cU53qq4peUsxlu5ukXL6oXPxqC+fCjX7umWQ6fKo7NzbfIAAA",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Kraków",
+    "sourceFilename": "IMG_4089_Original.jpg",
+    "takenAt": "2026-11-06 · 21:03",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "f4f8ff72448fca5aa9931afd0f6a77800bc73fb89fc6125c9c7ade1de3125d4a"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-b2b8f923c1608cfc4ff7",
+    "dayId": "backpacking-europe-heading-east-krakow-stay",
+    "src": "/private-photos/assets/v1/8d2b6b6c8febecee9ecb4ef55a78fc302e7f2116589a13f8b5673ed236a969da.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/e39c33a6f7919a2b1a2c6b7672ea1fc2f01e668448e784fa23f778ec97fd4ae5.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/6bbb48d9b9f072b466dbd50239998482f0d0645b728e3913f5fbb7f66d25b386.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/8d2b6b6c8febecee9ecb4ef55a78fc302e7f2116589a13f8b5673ed236a969da.webp",
+        "width": 2400
+      }
+    ],
+    "width": 2400,
+    "height": 3200,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/6a92ca625519055e9aa431bb1369b7fe7ae60f39f99307ee2fda9b387259411c.avif",
+      "width": 4284,
+      "height": 5712,
+      "bytes": 621725,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAABwBQCdASogACsAPwFqrFCrJiSiurmYAWAgCWVn5F0wKEh3hZUWpsAApE17DC5GzOy2QERQAP7jJegS5m+JMYe/qG/VVh/dQqJImNgcWNZ4MqAHPQpNH6yLvLY2qwjiaEGB0tDGNx372gJrQre3zsG/QgbPLhf/XNDnKZlEbWUi9Cm2D0SeRlXKdB0AAA==",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Kraków",
+    "sourceFilename": "IMG_4091_Original.jpg",
+    "takenAt": "2026-11-06 · 21:03",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "b2b8f923c1608cfc4ff723f6fbfe5e9b58d8ec664327cdbfcee046f4b252e7d3"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-9692a3b5309b7b0e2787",
+    "dayId": "backpacking-europe-heading-east-krakow-stay",
+    "src": "/private-photos/assets/v1/963e9cfb3902e8b2f693f504a3844676e3026ca13b66b63e66b78b5a720a0205.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/5175af815d516d991017031e0e799eb555f75f692738bdc8c069342f0736647a.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/5fd572d431002f0d6381ae60dacb81f1d3d5441b47c84cf23caf31e5387708b7.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/963e9cfb3902e8b2f693f504a3844676e3026ca13b66b63e66b78b5a720a0205.webp",
+        "width": 2400
+      }
+    ],
+    "width": 2400,
+    "height": 3200,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/3ba68e7cbab207f1d25205e53a529e0990f8619f738bc1ef6f753c00d469c30c.avif",
+      "width": 3024,
+      "height": 4032,
+      "bytes": 738774,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAADQBgCdASogACsAPxlwr1CspiQisBqtUZAjCWUAw+tT3K9q937Cq/mc0b6Msrgbw7D9qwEEd/yjoVolYO+JnAAA/XUe4SxwaIFXu9xauPP2itcYgCbBFRt401d+B9gpIYBLX/ClyLsy+WWf6TnM43XvqWn0rGR2zLRTBN8Ug9oz6E+k9KQVEhPCIPerVeAv8lBKFq/BkOIAAA==",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Kraków",
+    "sourceFilename": "IMG_4096.HEIC",
+    "takenAt": "2026-11-06 · 22:02",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "9692a3b5309b7b0e278773159dc622387e332450c7727328ecfd94d22b5e6cb7"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-31a42fc6271ee2382ab8",
+    "dayId": "backpacking-europe-heading-east-krakow-stay",
+    "src": "/private-photos/assets/v1/953df2bba08a31181a91595cf7f67e43973cf1c9bd99ed4c26ebd70316faf2ba.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/4c8532e7d03f7d4ce7a02a12ac2ac8bb02cff852c642732cf5ef4a259c357636.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/27834ead6ceb0d4935035fa9140f096a33ceb88710fd24d3d04625a67e337e5a.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/953df2bba08a31181a91595cf7f67e43973cf1c9bd99ed4c26ebd70316faf2ba.webp",
+        "width": 3200
+      }
+    ],
+    "width": 3200,
+    "height": 2400,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/fb065bd44393b08dd6dd238e0550f45a1b37cd9284f7fc6769087f9cb9e28517.avif",
+      "width": 4032,
+      "height": 3024,
+      "bytes": 1115423,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADwAwCdASogABgAPxl6slCsqCSisAgBkCMJZQDO7BIs3pgxH544k4sAAP6T/j1no9L8wnBl1Side18R6loUVMsgtEWxMl9KYiRIpyzydrqh9CB9tzIyhNnrNBlMEr/3UOm/bl+7j9XAAA==",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Kraków",
+    "sourceFilename": "IMG_4099.HEIC",
+    "takenAt": "2026-11-06 · 22:09",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "31a42fc6271ee2382ab8726d0320a29ab8b4687532841d920c1f7508cfb178c3"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-5b85f6959cfdf087ba51",
+    "dayId": "backpacking-europe-heading-east-krakow-stay",
+    "src": "/private-photos/assets/v1/5501f0e3b83537056a16f39a98db5479d51186f0b571dcd842627a9702832d37.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/1ae3bab79d53df8375a98dd84cd1541d486fded3f7b8a06be17f88c690821994.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/bbcf9a1c233e74009b5533daf8fba4514a89d2d86ad279510f3341767f5e66e2.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/5501f0e3b83537056a16f39a98db5479d51186f0b571dcd842627a9702832d37.webp",
+        "width": 3200
+      }
+    ],
+    "width": 3200,
+    "height": 1544,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/eb9a283d837ec54cb9553b029011aee68fbb4b260a0ed7e89e2c43fc0de9cca1.avif",
+      "width": 8168,
+      "height": 3942,
+      "bytes": 944004,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADQAwCdASogAA8APxl2slCspySisAgBkCMJbACdMoAKRlraoe74FvgA/vxVD7N3SEAlmG9eS+ZvS30OvzJdsfopq5VRcxbCZt3cWWDmggg0AAAA",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Kraków",
+    "sourceFilename": "IMG_4099_Original.jpg",
+    "takenAt": "2026-11-06 · 23:58",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "5b85f6959cfdf087ba5194ce15ce0fd7ce23655b37816502e5f8df4d3c5c4ad4"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-9fa01c2ae11238c8e955",
+    "dayId": "backpacking-europe-heading-east-krakow-stay",
+    "src": "/private-photos/assets/v1/9d6b9b1637caa183b4ef0a5a16ae72e37e228317d76f2aa63b739782f7fab0e1.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/db4841be33d75a461264426c71f5e1d80012ad94d2641626cbcff27579131007.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/69a7242ec892c339fbfe4e9fd689b0cc7d3e8fff51ef3f63c10dcde0ed230daf.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/9d6b9b1637caa183b4ef0a5a16ae72e37e228317d76f2aa63b739782f7fab0e1.webp",
+        "width": 2400
+      }
+    ],
+    "width": 2400,
+    "height": 3200,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/329bb51eebfe6a3205361b57735f06f971f59e7d68f9d217c43de1189132ea4e.avif",
+      "width": 3024,
+      "height": 4032,
+      "bytes": 863808,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAAAQBgCdASogACsAPxl6slIsp6SiqrgN+ZAjCWMAvgwEJFLHQ6W/6h0YnxnjoVfg9dnDGDQaYdTQj4AA9OuCzXvp1ewz1EE9xAwu2EQN02ebgcOqQOaljZ7qcQXJYd9mehnSaDalN6rADL5nlFjlKE4Z1q7RU4WOjeTSWI82DzHdY5k8LxqZPzSjnhrB5Qq7MgOFsjWkMwTuqsSG/Mkx9c2gAYAAAA==",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Kraków",
+    "sourceFilename": "IMG_4114.HEIC",
+    "takenAt": "2026-11-07 · 15:14",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "9fa01c2ae11238c8e9551d0fc6c8e5583902d4a3a9128ed1f81335cd3d2f7a12"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-72f3e921528d777a7187",
+    "dayId": "backpacking-europe-heading-east-krakow-stay",
+    "src": "/private-photos/assets/v1/f78d1a72b0985edcd8a670e5e98e2f218c001d5d840b0ea1b528072c0b99dfa6.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/97c97c73715b1a20620d664b9244228d7e267b194132c9fc10fa9016015c2bc0.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/ffe99c63d03bd5ebbff9d753d4da40e5f1d36c13ba60c771a5d150a3eb96ee3a.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/f78d1a72b0985edcd8a670e5e98e2f218c001d5d840b0ea1b528072c0b99dfa6.webp",
+        "width": 3200
+      }
+    ],
+    "width": 3200,
+    "height": 2400,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/5cabe1916d53eb7569ebcac45e71683614bf54db06274fda6a3b4ddefe6f320e.avif",
+      "width": 4032,
+      "height": 3024,
+      "bytes": 1032873,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAAAwBQCdASogABgAPxl0tVOspiSisBgIAZAjCWUAuDAKF0zJZeCpHLITT8ZaIQu89BEVhAD+LWlABCIFOVSZVQaKg/tvfbxBZfA41zsYOLuXbdtoMcRXFe3zLSrjJx+KXKslVtqfaD+ZHgoAAp4vawsEdoAAAA==",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Kraków",
+    "sourceFilename": "IMG_4115.HEIC",
+    "takenAt": "2026-11-07 · 15:14",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "72f3e921528d777a7187926acf3f0f2e78a98dc71347aa2d27ff1fb61fc36905"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-ba5465832a6f4c5946b4",
+    "dayId": "backpacking-europe-heading-east-krakow-stay",
+    "src": "/private-photos/assets/v1/974f59f71e0818063059310c84d3551f6bbc11a1ed578bdc0b32e4fe94bb6ecf.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/efa504b2cc9143a970ee46e9435cc8533a4f17b7b176156ef7e55f8b7879b97b.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/944d73f8ea62f6eb4ad7b481004cd458d6af5ef0d32916003c467d9f6b242b20.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/974f59f71e0818063059310c84d3551f6bbc11a1ed578bdc0b32e4fe94bb6ecf.webp",
+        "width": 2400
+      }
+    ],
+    "width": 2400,
+    "height": 3200,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/b335b4e4491108ab619a05aead25b57b99715dc532278004634134de9f18f9ac.avif",
+      "width": 3024,
+      "height": 4032,
+      "bytes": 777360,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAADQBgCdASogACsAPvlorVCqpiSitUwBUB8JQBfPgUlJY72ISPvCK7DyoHWXUToULIzrj+NobIsJqRNPf8yB+IAA/uvjkL/e5adxBzNHiM1540cJNsmLYfSzBlNhUX2Tw8RYvfXItrq+LqpV0Fk5vpkYjkjoSAHSevvb4Bq31yGsTQQD2z9INc/bOJW2w0M06zM9Jz28J2tlfOtBu1SM7DccS3fIbx6GRnpBRwAA",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Kraków",
+    "sourceFilename": "IMG_4118.HEIC",
+    "takenAt": "2026-11-07 · 19:53",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "ba5465832a6f4c5946b4ce33806c66b3abccd38922fdad3e30dea1c807cb5bc6"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-17d21a07fd094b2cf5d2",
+    "dayId": "backpacking-europe-heading-east-krakow-stay",
+    "src": "/private-photos/assets/v1/ad54bf2ca9e0f067884cfe4a078513f2fad3839ca3f87a46222e54bbc997fb51.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/8c142b534918d92f9adcbb4e82f69ec12fccdd69413c69dcbf3f2f673c8797f6.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/2731a0583abcdc9e309ac5ba2c7645b1413102597cb6ffdf5ed7e2a451cf532e.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/ad54bf2ca9e0f067884cfe4a078513f2fad3839ca3f87a46222e54bbc997fb51.webp",
+        "width": 2400
+      }
+    ],
+    "width": 2400,
+    "height": 3200,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/16300cf13d45366b2c9ea02d209fe3e191e6f5b155ab9ee7767f8cb77aca1e2e.avif",
+      "width": 3024,
+      "height": 4032,
+      "bytes": 772646,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAABwBQCdASogACsAPxl8t1WspyUjKrgKAZAjCWMAuZhowUT1KjBU6dIvAMoSLXq9sRezmQdAAP4TqIFI4QTDZ7vctFIj8iC9EqAoVfnW2S6xNsDueFCArO0he1ccpkBIxcmLmbLIRW3joX0i4NcQuSr5rIIZRvBEHRKwAA==",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Kraków",
+    "sourceFilename": "IMG_4122.HEIC",
+    "takenAt": "2026-11-08 · 20:57",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "17d21a07fd094b2cf5d2b2928fc55a4cfd881e0d04284885dd6166a40230aeb9"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-6d378fafd52170fdb911",
+    "dayId": "backpacking-europe-heading-east-krakow-stay",
+    "src": "/private-photos/assets/v1/722a410fcc8fc14c6bec6087612c8ed1c262ba450d1bb6dfd1fc413828a92455.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/7fb655a9717142c373e58a5e0dcd871adcb6892b5432ffb8c3cfed4de37d6013.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/4ba42077bea1bc4f6e281965932eda75b6d7bead55013df60b45ca5d12e7c0e1.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/722a410fcc8fc14c6bec6087612c8ed1c262ba450d1bb6dfd1fc413828a92455.webp",
+        "width": 3200
+      }
+    ],
+    "width": 3200,
+    "height": 2400,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/e69b4d29f78d0abca66a9c5d60a48bc2341c15a22f7b538483152bee16587fe3.avif",
+      "width": 4032,
+      "height": 3024,
+      "bytes": 705356,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAACQBACdASogABgAPxmAtFKsqKUisBgIAZAjCUAWnQEd/mfoKOz6zQ5g0oxUjwAA+dXXxw1TkEetr0G5Cvuk9Lf+Ngcaws/xeY3VgEsBbopGHtYoKBT4Eu069wtiKW6Yhrnnex04nIZJLVajcKJ8mkAA",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Kraków",
+    "sourceFilename": "IMG_4127.HEIC",
+    "takenAt": "2026-11-09 · 14:36",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "6d378fafd52170fdb9118b598d9d1625254ee231c9062a67ee17e215fea0acdc"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-e16764b740d761c24c7a",
+    "dayId": "backpacking-europe-heading-east-krakow-stay",
+    "src": "/private-photos/assets/v1/255ca680925ec4e277455a1b7d8b36dfeee7263ea230811ba18851be80b21e5e.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/2baa8753d3d244a680cd9bd8c1f66900e383f417d572eabcbdfa9ca55646a4ca.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/f6c3b22a5ca205b2b54f063e8e158f81a0c44761255129b952f6d6b21f1101c4.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/255ca680925ec4e277455a1b7d8b36dfeee7263ea230811ba18851be80b21e5e.webp",
+        "width": 2400
+      }
+    ],
+    "width": 2400,
+    "height": 3200,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/038ff4e413e0174036d3a64d76766602d0c3b42f08404bfff45ce541c4c951e1.avif",
+      "width": 3024,
+      "height": 4032,
+      "bytes": 1442679,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRrwAAABXRUJQVlA4ILAAAACQBgCdASogACsAPxFyrlCsJqQisBqtUYAiCUAWxqmBAqSX7bA8HWc8ofQzF7NQ2qWkKy1magj3hAJAvCkAAPryMlNkPOqLMnxaA638McorpFbQiwhpwSOLHG/AzHUc8czoRG2jTIUXGBuJgqLNx90Q7h1MeveGWQGVTFStFoJfO3bjFC0xfmhA6llXFglZ7x+ZnFGRqsRCWmMgO4nMjfYpRNrpV7SFEWgw/+uqY7WAAA==",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Kraków",
+    "sourceFilename": "IMG_4134.HEIC",
+    "takenAt": "2026-11-09 · 19:53",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "e16764b740d761c24c7af42566a9ddd613c969093b60317d45bf8049f2ebd81b"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-84caad46dd59fad119f9",
+    "dayId": "backpacking-europe-heading-east-krakow-stay",
+    "src": "/private-photos/assets/v1/d37cb4bc2b09d10cf0a08b51c6ad3d607ad57d47b058bb3c6398705e2526b629.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/7d2b901e8c19d6ca57b377b352bce3c99677dc4ec97ae3637f462bfa2897fddb.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/0e8261726ebbab874d267699f7bbc40e3b4aeb2625cd3156c4eaf0eea585b5a0.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/d37cb4bc2b09d10cf0a08b51c6ad3d607ad57d47b058bb3c6398705e2526b629.webp",
+        "width": 3200
+      }
+    ],
+    "width": 3200,
+    "height": 2400,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/02cde08e882437bc4b9abe129b929fc80c3638ff07ccb874c88fec462409ea61.avif",
+      "width": 4032,
+      "height": 3024,
+      "bytes": 680376,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAACQBACdASogABgAPv1srFCrJiSit+gBYB+JQBfnBkoOHbBJjTDUkN3DViX+huAA/vDRIprhYkRUPhPwJJDDivpBSCm5xW4mhGd4UK8le56TndnED4X6yyZTZgfAHp8/zZITwYcfyqAAAA==",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Kraków",
+    "sourceFilename": "IMG_4136.HEIC",
+    "takenAt": "2026-11-09 · 21:41",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "84caad46dd59fad119f996dfbfc2aad1c956b6895e0fa008b8816995f29e59a4"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-217e684adc31773006a8",
+    "dayId": "backpacking-europe-heading-east-zakopane-stay",
+    "src": "/private-photos/assets/v1/9bc3bcb3f634c37a4db310061a5dbc955791058dbae5f6b266ff3f295bb65782.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/2c3ff15233588914cf797b14e064ae9aeb7d51c0bce7ebbf5e3cc3625ca11155.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/12239f261c2ec57c791b1469cbb68fa65920533f388b8ed3d389092d1099577b.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/9bc3bcb3f634c37a4db310061a5dbc955791058dbae5f6b266ff3f295bb65782.webp",
+        "width": 3200
+      }
+    ],
+    "width": 3200,
+    "height": 2400,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/9a33a3d03736ba070ec08f415d73690e2c7597ca64348cec77215a917a20b015.avif",
+      "width": 4032,
+      "height": 3024,
+      "bytes": 1019570,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAABwBACdASogABgAPvloqlCqpiQit+gBUB8JQBlABkhXUEEYbetU+pBmJblv0AD+8p76f3W3JsYriHCnL+DQtbN0pJl4W0QZVVRYWYgm368Ac1rGD/6JL50U27tvd4yXXObGlNqQtimj7FSnQt24+vXFH0cAGuZYAAA=",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Zakopane",
+    "sourceFilename": "IMG_4144.HEIC",
+    "takenAt": "2026-11-10 · 17:23",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "217e684adc31773006a8cbc2c97a8b9e7ddbe3d09aaf59c29a7b9fe35a659e9e"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-9466e4f47bde34263b09",
+    "dayId": "backpacking-europe-heading-east-zakopane-stay",
+    "src": "/private-photos/assets/v1/f69f43b665095ce80eca0911847b5e2a87ba1917ec0d43a6deb8954d6ff6cfd2.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/582895dbaa2b7302318471f5ec7933dc5105d44090412fec89ef8de466c9b8e1.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/659ae3a70d7d891a295ec381fa900011c5359beaf023887b2d6e895200d61079.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/f69f43b665095ce80eca0911847b5e2a87ba1917ec0d43a6deb8954d6ff6cfd2.webp",
+        "width": 2400
+      }
+    ],
+    "width": 2400,
+    "height": 3200,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/6b239f6813e313ed6a285bcdf9e5b701f45ffb725c586172aa77ac84ecc2eef5.avif",
+      "width": 3024,
+      "height": 4032,
+      "bytes": 2049169,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAACwBQCdASogACsAPxl0sVQspiQjMBVaqZAjCUAYG4FcP4zTmPFlumLWd44YnXJP1CjxbWk9igAA/ovV/HD/BSatm7iLvEvI80+ALHZeWQ6klVjN5/nZ1vkIJWNQPuJklDmkZBcOuK5SSoRMZwDR76REdqAY8Wen69yzuAVn0L8jxCj9sZuCrOIrg7T2kEHVhinIBHV5uJPtRuXPv2ynb1DeZA/tjCAAAAA=",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Zakopane",
+    "sourceFilename": "IMG_4145.HEIC",
+    "takenAt": "2026-11-11 · 13:08",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "9466e4f47bde34263b09c9dd2866eef6d0d27de5d5de99c0974096d5c035956d"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-bbcfcaddd18eb3b169d3",
+    "dayId": "backpacking-europe-heading-east-zakopane-stay",
+    "src": "/private-photos/assets/v1/fb1b8ff61059dc3b0a2d9cf8fa1ddb679884e3b88f30a0244a340bb35bbd8d64.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/1e0cf8ddf5bb68a59996526fbbb91d74a055aa31e7bc5562a8c9e7e55bb3f3fb.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/20f5db03b1f148cf71f0c38178723e815cafae87442fe909dd285c4e7757fb11.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/fb1b8ff61059dc3b0a2d9cf8fa1ddb679884e3b88f30a0244a340bb35bbd8d64.webp",
+        "width": 3200
+      }
+    ],
+    "width": 3200,
+    "height": 2400,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/33bdefae6006d8dee90d91288e558cce1084e9da41381f134c8a1ddee559d038.avif",
+      "width": 4032,
+      "height": 3024,
+      "bytes": 911498,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAABwBQCdASogABgAPxl8sVOsp6QiqA1RkCMJYwDKAEKQpDa35cNoFLHoAIVrXfbkva8FZl04AP7cu4y+qB72XdrDgUkV8gpCr9F19u07DEYAPe9LaX4cvW5VXJtb6JpB59rZaVp4x43VKDnXrrTBkdmiFXQ9xIZtf6+IGjVk5j8h7dimaG5LmsH9hiAAAA==",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Zakopane",
+    "sourceFilename": "IMG_4151.HEIC",
+    "takenAt": "2026-11-12 · 10:50",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "bbcfcaddd18eb3b169d3b04c911479e5c3ec1dea44fdbfcdc889dbb29660bab8"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-7cd7af386dd9a8aa39fb",
+    "dayId": "backpacking-europe-heading-east-krakow-stay",
+    "src": "/private-photos/assets/v1/03e3d8a13f234ae0920213413874c873946fcebffd6090fa803fad169e4c3141.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/59d49c285739b20151b68cd63d6f3c99e3624d7316f5c0d386544acdca8c9a30.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/2327b52de37f60972fdb539ab4512570045e1fbd91b2af28150d2a59ca3dec8b.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/03e3d8a13f234ae0920213413874c873946fcebffd6090fa803fad169e4c3141.webp",
+        "width": 2316
+      }
+    ],
+    "width": 2316,
+    "height": 3088,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/e69290ddd8fc57a107e337fd8f512bb0d177984f275592f5b5c7a94d3c49f51e.avif",
+      "width": 2316,
+      "height": 3088,
+      "bytes": 917016,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRvAAAABXRUJQVlA4IOQAAADwBgCdASogACsAPxl4slGspySitVQIAZAjCUAW33YXsOmN+W6/yl1Gs3Fis1TQeu82qLWlKCBp1C56LtWRGIzAAP64VxDIqH6khSaBUHZbvAFmnP+33rRvWIjaG9gYppYa4ykPXvBkiIEtZm2H0eR6fNGAZPk03oaCFUI2BhLajUrhWyiHS3Fi5OlchNlWi10Y5TrdkjGZwkkB3/HS1iJ3sdQ+yy45Q8HSWasdNWlEtz1mMT94i8hAmLtsPr8oE524mvC54sjWp0DK3u12/Llg2SAZW8RldPn3wJmi35gsqbMPgAA=",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Kraków",
+    "sourceFilename": "IMG_4158_Original.jpg",
+    "takenAt": "2026-11-10 · 11:06",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "7cd7af386dd9a8aa39fba022e9f2dd66a2dfdd7c5caf038202b4b8baad523193"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-db6f0d165e0608d916b7",
+    "dayId": "backpacking-europe-heading-east-zakopane-stay",
+    "src": "/private-photos/assets/v1/de144692c681484e835145fbd62da7cb9c27247dcda94c6102483e1bcb7fe837.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/3cb633d7c316b2a7fbbb27e560a8f2d4b3dadd6700dcd36be3c2cacace37c98e.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/c0ab240093b7561336469cecd0216a78cfe7a482e6390a52ee7b2f072b257d10.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/de144692c681484e835145fbd62da7cb9c27247dcda94c6102483e1bcb7fe837.webp",
+        "width": 3200
+      }
+    ],
+    "width": 3200,
+    "height": 2400,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/c69fc1f7dbc751acf0e880a9917063442d7383405a67b416481633c62ede04f9.avif",
+      "width": 4032,
+      "height": 3024,
+      "bytes": 868264,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAADQAwCdASogABgAPxmCuFYsqCUjqAgBkCMJQBadBDfib5of1+qsFIAA/eA/Ryi/9DtxeZaC90sIJ26BweVf3Z81Ga8PL9lcyUVWgsiXyXDHyBaIS7xXD0AkQLWRAAAA",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Zakopane",
+    "sourceFilename": "IMG_4173.HEIC",
+    "takenAt": "2026-11-12 · 15:57",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "db6f0d165e0608d916b736e84f96d06392b2895417ebdfb937c03b97047fec24"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-0373464b091fbdafb99d",
+    "dayId": "backpacking-europe-heading-east-zakopane-stay",
+    "src": "/private-photos/assets/v1/356726cb13489d9ebfd7c831253691b8707554e858f278f0f80d494a8eab063e.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/643dde7609df5f8e435dc1952e920008f1ee7569683e382b916d7469f430fbf4.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/716e979d0a89ff6c2c60db3cfcc0bf74d76af60efdf0fd4739a8fa4e8fa9bc61.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/356726cb13489d9ebfd7c831253691b8707554e858f278f0f80d494a8eab063e.webp",
+        "width": 2400
+      }
+    ],
+    "width": 2400,
+    "height": 3200,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/ee6a48753032e86b4da81c1844953f871527062f42cc708830db2e4d82152cfd.avif",
+      "width": 3024,
+      "height": 4032,
+      "bytes": 817001,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAABwBgCdASogACsAPxlyrVGspiOisBqqqZAjCWUAx+RNKnlkph3wPGgrLP9zkfgv8QL1lo6V1BQ89wNgz4AA/ugnRorlrNAxWlqz9H9htJUFlcnZxEWm9vBKrouj6MwPhfxW1vJkIeX6WiUct0DYXrHL5PCl1olrJTiF5raPKZRBHIayv4eWGgOvWEm9QHCDgroZxhJI9GQ5DftGkNMA3F/gAAA=",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Zakopane",
+    "sourceFilename": "IMG_4180.HEIC",
+    "takenAt": "2026-11-13 · 07:13",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "0373464b091fbdafb99d8db22267742378482f1dfc88f0525e18c780d0da591f"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-6a182d756c24d6d66e41",
+    "dayId": "backpacking-europe-heading-east-bratislava-stay",
+    "src": "/private-photos/assets/v1/b398af5b948007b83faac772fad01b7796f9000407718dae20b49c6235e37d0d.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/176f5fd569036c1c7aa0c4b33a40173b66daa17e21106ca96047e577c45dfff3.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/3743c9ac7f288c2748a20639919b013c0c700fb5129f42f7b64505a8224d0475.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/b398af5b948007b83faac772fad01b7796f9000407718dae20b49c6235e37d0d.webp",
+        "width": 2160
+      }
+    ],
+    "width": 2160,
+    "height": 2880,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/030a5e73e4c6762748c0cfc28616dcb9c199a13074ecf05943e1b3adf21479b2.avif",
+      "width": 2160,
+      "height": 2880,
+      "bytes": 494788,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAABQBgCdASogACsAPxl2tVMspqUisBVaqZAjCWIAt+uwCnNHla8yxtNoQOuu2LrYuNRWIVhVxlzGW6B4AADsImOVyc1bJbWOl3QO4yfnCpdAjjXkOcolK1X7SUqwMA0sNV3qyP6FF4oTqE1frXkaYnAE54QcpcZ1b4I3yWxuaj+aCKH8RbRcjGJ+WxQAAA==",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Bratislava",
+    "sourceFilename": "IMG_4222 2.HEIC",
+    "takenAt": "2026-11-14 · 08:46",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "6a182d756c24d6d66e4161c13a062d92cfa091b8b94cd9235428fc242f490e95"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-7711eba3b5fbec92a0d5",
+    "dayId": "backpacking-europe-heading-east-bratislava-stay",
+    "src": "/private-photos/assets/v1/8aac13d2b01cf2b01850347e30e58d75c8a45e5c471e3c5ed54805e968df4a3d.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/27b4fff4cfb00adefb1f54ceb6e3fa0e8b191a60363248b45ff66017180eee78.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/ed361ff60173d58d4af1af76a9583ed7580248c2f6f9018ee1203fb0c4f33dd3.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/8aac13d2b01cf2b01850347e30e58d75c8a45e5c471e3c5ed54805e968df4a3d.webp",
+        "width": 2400
+      }
+    ],
+    "width": 2400,
+    "height": 3200,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/66171b02add0ab92492fdabf1826fcc01daad23d23cbd7d325bd8dd385c1971c.avif",
+      "width": 3024,
+      "height": 4032,
+      "bytes": 607519,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAACQBQCdASogACsAPwl0rVCrpyQitVv4AXAhCWMAvGgbGS3bafh+HPaHv0R1f1iNkAIGKuhBAAD+4047WW0yLMlVZ3tqImA6+pZwqOX/XPQCbuy8hOuc0VF6SYsAxCkug95XOPDMEXdNtjMuwbhaIcMX//hndOam49+AAA==",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Bratislava",
+    "sourceFilename": "IMG_4224 2.jpg",
+    "takenAt": "2026-11-14 · 08:50",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "7711eba3b5fbec92a0d568f5d1969a76d08ad7b8f9a08b03e79e56e6713f4a1c"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-789c6d02e2a41e1ba040",
+    "dayId": "backpacking-europe-heading-east-bratislava-stay",
+    "src": "/private-photos/assets/v1/7123b2fa3a5b6e80e8492af1204e2ec448db9fe54e53b145d89debcc3b212d4a.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/7384551c42107eb784e6b9aa68219c29ae9daf7b35c18e0a3e6dabbcb66580d5.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/9e17561e06646bedc73e68e156594bf058d554db42b39512a4ecc391e06ea13b.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/7123b2fa3a5b6e80e8492af1204e2ec448db9fe54e53b145d89debcc3b212d4a.webp",
+        "width": 2160
+      }
+    ],
+    "width": 2160,
+    "height": 2880,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/da955f88098380d5445b02e4c08d63c642d607a363fe7f0288642b4793df1050.avif",
+      "width": 2160,
+      "height": 2880,
+      "bytes": 85169,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAADQBACdASogACsAPwFqp1CrJigitUwBYCAJZwDLaCwTvtNx8GUo1NXTxL8QO6XCgAD+7pFLxWOzSPcVw6j3bVSwir69PSDFxNeC0CehcNz/43XQFdvh8zcqC4W73l9zP/nInY6sNo6PL24M71A2IAAA",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Bratislava",
+    "sourceFilename": "IMG_4280.HEIC",
+    "takenAt": "2026-11-14 · 13:17",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "789c6d02e2a41e1ba040ce4be5808631c360be364cee9c1a7550586ed2ef5abc"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-626e5d44980679882d2b",
+    "dayId": "backpacking-europe-heading-east-bratislava-stay",
+    "src": "/private-photos/assets/v1/e5dd16d84d52ecef572b252b7e9755f5ab4c3fa7e06274c82a07ef352805d73d.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/8a9775d11720855ddab69e176fa36f6e536798431460a8f35187ae0cd7b3a74f.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/cfdb0c0bddf66a2cbb04a79367c19b3389cb54f456bf2289e2f6741d43187293.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/e5dd16d84d52ecef572b252b7e9755f5ab4c3fa7e06274c82a07ef352805d73d.webp",
+        "width": 3200
+      }
+    ],
+    "width": 3200,
+    "height": 2400,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/8a5358acf31e25ebf606df58c3ce90f5ea08100ae41dd4a680f94db3ac816fde.avif",
+      "width": 4032,
+      "height": 3024,
+      "bytes": 275938,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAABwBACdASogABgAPwVurFCrpqQit/qoAXAgiWMAwNwh2lV2Kb1BJIaoV3kyAAD+8NWuORrvK97as+lt4RNP2y8rg8N8qhZRjmpVKy12tbyLpHJVcAA=",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Bratislava",
+    "sourceFilename": "IMG_4282.jpg",
+    "takenAt": "2026-11-14 · 13:18",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "626e5d44980679882d2ba1e7c5736d95ff977b42030ddc7fc67411df5dbbce65"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-78793cc8c68907814972",
+    "dayId": "backpacking-europe-heading-east-bratislava-stay",
+    "src": "/private-photos/assets/v1/b2fa3dca5bf3e36a8ebfe8cfa06a8f10c6fedce2c9f8dc7caf67fe414c8eb7ec.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/f847cc9ec117882dcb018ec745edf1154dd6e3258ccd3e38465bbf5da7870f3a.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/1a7688d7f3e2d343c61541256c6984f74a98aa32f40eac20c236de70d9a1541d.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/b2fa3dca5bf3e36a8ebfe8cfa06a8f10c6fedce2c9f8dc7caf67fe414c8eb7ec.webp",
+        "width": 2880
+      }
+    ],
+    "width": 2880,
+    "height": 2160,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/a945d59ae9f7df5b8103b828acbbec410caf2a40c4baf31ec1e60983b6b275ac.avif",
+      "width": 2880,
+      "height": 2160,
+      "bytes": 373234,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAAAwBACdASogABgAPw1ysFCsJySisAwBgCGJQBXDgsjCSS8J/kOShSU90sAA/Rv2yN2RkTteALQFQDiWMeYwVDI+MtSgR1utRzutRB11kwGxsdpHsroxdb2UiGvUT/68t+gi25cExcAAAA==",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Bratislava",
+    "sourceFilename": "IMG_4284.HEIC",
+    "takenAt": "2026-11-14 · 13:30",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "78793cc8c6890781497278e16ff95ed54fab522b91d662bb648b6c216f22984d"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-fbe5064abfa0b8297e80",
+    "dayId": "backpacking-europe-heading-east-budapest-stay",
+    "src": "/private-photos/assets/v1/6f2dbba8b6615c80a86f6109979c5d82444e4b09aabd994153f7a12dbfe579dc.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/2118b7b8fd83eb38c3c0a745bce4493fc04a9b3891ab826f85ec91109086af48.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/dd43fac12914c019f9a796c30ba4e1261ec6372a567544b9e2c0627ba41a7125.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/6f2dbba8b6615c80a86f6109979c5d82444e4b09aabd994153f7a12dbfe579dc.webp",
+        "width": 2400
+      }
+    ],
+    "width": 2400,
+    "height": 3200,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/f226f590681cd675dbcbdb9c4fc6f257422d8cfd95910b055defffba5ee86f4d.avif",
+      "width": 3024,
+      "height": 4032,
+      "bytes": 1245703,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAADQBgCdASogACsAPxl+uVSsqCYjKrgKAZAjCUAY5g0bmAcrKDQ0na/DFYUIjaa2jAgja8MMSnmJy0S3Yv7dYFgA/vnBonm7QpYB+tVdCeeHFcOWd6eMjmEFdCcAgOEg2jnTQ7e/A5T9nYEBDq3Bput5E/yMfFMQ/lvf7mhjjE6ynE59VbFvCnOcHoCMwmAMP2iqZEmiBO/wGcl1YDNwAA==",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Budapest",
+    "sourceFilename": "IMG_4312.HEIC",
+    "takenAt": "2026-11-14 · 18:52",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "fbe5064abfa0b8297e80ff501e77b533483e70ec003864cb462739a6f93d2265"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-2825e0c2b4c03024c2ba",
+    "dayId": "backpacking-europe-heading-east-bratislava-stay",
+    "src": "/private-photos/assets/v1/f04fd6439444310a9fbf56ec26b83e6df7ae77c36b970c708f130c1d97da155f.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/83677336ada099c1089c5504434c60b556e35eb8408de8b6ff939a8792f2db3a.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/93b2af65e2ad2289eb210ad68df92fe4eca0a870e9968d315c97572760fa3e12.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/f04fd6439444310a9fbf56ec26b83e6df7ae77c36b970c708f130c1d97da155f.webp",
+        "width": 2160
+      }
+    ],
+    "width": 2160,
+    "height": 2880,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/99bfe3588195dc19a9171209a8632b82c7344cca4b4bc940da69903f5d0fbd4b.avif",
+      "width": 2160,
+      "height": 2880,
+      "bytes": 241659,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAAAQBgCdASogACsAPvlgqVCqpSQiurzIAVAfCWUAAHogFopoxgaUQBWeemgg5uoZoIWZWyJwCcvNKogA/u503oeJl23jwCqoVxAMKsXuATkStCWr0W4bndHrhODf+eLh+Z+oT/suW2BQAn+JoAA=",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Bratislava",
+    "sourceFilename": "IMG_4327.heic",
+    "takenAt": "2026-11-14 · 12:48",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "2825e0c2b4c03024c2baebb236ed205b6404b9674ccc312e2918e5c8dccedd59"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-70522d5ac5568a08063f",
+    "dayId": "backpacking-europe-heading-east-budapest-stay",
+    "src": "/private-photos/assets/v1/6908f759e2ebcaa2ed073c7a3b8f3777b2cae394d1929e7bd8cf2e61b904cf98.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/81dfa99398daa070d3c71329b639758c5f15009258421d36cbb800401a0c0168.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/5bf73e762f73c4b5810d355e2843e9c0374d6f9caa56741c0191cb7e1179e013.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/6908f759e2ebcaa2ed073c7a3b8f3777b2cae394d1929e7bd8cf2e61b904cf98.webp",
+        "width": 2400
+      }
+    ],
+    "width": 2400,
+    "height": 3200,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/288e4c82c78bf75e6fc4aa1d58b18b8c8706d7eb433ea6b54efc5e721f0929bf.avif",
+      "width": 3024,
+      "height": 4032,
+      "bytes": 526548,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRuoAAABXRUJQVlA4IN4AAAAwBwCdASogACsAPw14rVCsKCQitVv4AYAhiWoArDm/pXAl3QiDKT0dQfsBCr5u5JQHDW8UMori33ZRgRaD1McdSUAA/uxRuIHI09Rc9GUluLmpr8gC0jxLo/J9GOqkM9NB2ToKe2dMzG90rw3KTBfH7jTup4PSrdTnDV3iM+rbu+37P/cC5IZgvTuhO9zzgtjXL84Ny328mUPZA06e3QjsUd84XFNKBv1KoqLFZX1Wa3YO0kgIQXk+2MQZFxTyOYwZSEZTzfXkWYZ85RFLQ7f16tnoei5Jd8eu5+oAAAA=",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Budapest",
+    "sourceFilename": "IMG_4334.jpg",
+    "takenAt": "2026-11-15 · 13:21",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "70522d5ac5568a08063f4907e793dc7c662c277f287d8261fd31b3579a329025"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-540c7d6869de54b38e39",
+    "dayId": "backpacking-europe-heading-east-budapest-stay",
+    "src": "/private-photos/assets/v1/ea40fa0c82f9c94c27d0a8dc6a5a4594224296572ccb3dbc3bd90e6efce6e84e.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/f002ec5fcdc29c10003393756d3ee3fdfe0d1b935cf31e53897aceb298de4525.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/19a80e8eed7831e41c5858528d98d02e6a66f14963ee594af5ee790cd1de9010.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/ea40fa0c82f9c94c27d0a8dc6a5a4594224296572ccb3dbc3bd90e6efce6e84e.webp",
+        "width": 2400
+      }
+    ],
+    "width": 2400,
+    "height": 3200,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/4abb972a1076c884619170304c0ef97c39a58a83a1db6ac7dbc9eb58bb87d1d5.avif",
+      "width": 3024,
+      "height": 4032,
+      "bytes": 971607,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRtQAAABXRUJQVlA4IMgAAACQBwCdASogACsAPxl2t1IspyWisBVaqZAjCWYArk9zDANORPxFAoYfa8oXuXSBJs2mAZcWiIwbXDkQiCuBV4onGemBV8AA0563YIZhxZh3GVQ5wnxJ+nrdcks7PquQLg1UyIIwdvxnSXrDR6twHtc4SxvYlsUFAIIrINpcvLdVkhTY+ND92ZRM3sz1C8YLCg5lUfgBDPOvjVTjS+7ArNwFA9qX0HrsIUiUG5WtSoaNYuvV7S3RmaN6Flpgy4z8LV8BzHKqR4kgAA==",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Budapest",
+    "sourceFilename": "IMG_4336.HEIC",
+    "takenAt": "2026-11-15 · 13:24",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "540c7d6869de54b38e39af74b7172b8c6c2916725b0a9a95015a421a15121ae0"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-fbfbdc49375a63c555f8",
+    "dayId": "backpacking-europe-heading-east-budapest-stay",
+    "src": "/private-photos/assets/v1/94310a12eb5822ad138f78808e7995420bd57e17b37e868d669b3faee290d125.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/117ab1ca5142e830966dc426c823046992c86e762edc3ab5422cb9fa290a8d36.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/624201a2b4c8fd7d07e23d9a8c9aee05d0d275de20f2ab7a88dc91dbeb7c296a.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/94310a12eb5822ad138f78808e7995420bd57e17b37e868d669b3faee290d125.webp",
+        "width": 2400
+      }
+    ],
+    "width": 2400,
+    "height": 3200,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/0c9be6cffa7fe140b9a22e5f00351f44d5b9f6686e24a119bb0ad33749491a8b.avif",
+      "width": 3024,
+      "height": 4032,
+      "bytes": 741445,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAABQBQCdASogACsAPw1yqVCsJyOitVgMAYAhiUAV4YmwUPPK97M4IubToXZJ1i/FEM6d8AAA/uHbiJ4m7Dug+LlOaESiRCK7HdRD122JGxZgiF6qdq83PDQfB2T9EjGnlPgVtfdKmy+ICovHs0xwKGh/y4AAAA==",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Budapest",
+    "sourceFilename": "IMG_4354.jpg",
+    "takenAt": "2026-11-17 · 16:17",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "fbfbdc49375a63c555f82796d25ca6be2e067f40b978409d3a39e56d22db557a"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-20dd60b801a0f843cb1a",
+    "dayId": "backpacking-europe-heading-east-krakow-stay",
+    "src": "/private-photos/assets/v1/58157bbf0572f3febf633b8089c372afca7379a568d66d896adf3ce8713789b1.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/3955c53911bfe9a5b39e9d92eaa42f3c7293e2f8d523d77a9aed2a73621b3331.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/160dcefadf1ea99a4d7b6ac9ffb14c37322ae607679d44e925f73c56bd4998ec.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/58157bbf0572f3febf633b8089c372afca7379a568d66d896adf3ce8713789b1.webp",
+        "width": 1600
+      }
+    ],
+    "width": 1600,
+    "height": 1200,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/65b789efe02906fdef9a569fb339025cc41117973c7507cb63ee67f35a73b1bf.avif",
+      "width": 1600,
+      "height": 1200,
+      "bytes": 274186,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAADwBACdASogABgAPxl2tFOspqSisBgIAZAjCWIAvzgpdHpZfSf1k53jpcHv/VZYV0AA/lMN60CFVOzzNb2I+NGODDYiENooRg8/9cwgjhY3/93JaOoI7lp528Sq4lHSE1laCcZ1OwMFmEDCKL8LDW0rozGeOuMcuVcTnusEbmAAAA==",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Kraków",
+    "sourceFilename": "IMG_4357.HEIC",
+    "takenAt": "2026-11-12 · 14:36",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "20dd60b801a0f843cb1ae3b9356c0b3bfa5e1867a2c2e703770e24ac7abf1b63"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-ed878647aaaf2ee624eb",
+    "dayId": "backpacking-europe-heading-east-krakow-stay",
+    "src": "/private-photos/assets/v1/42aa8568e1bc99a81a660db3a6bf133d2c6a11a559b3931c8b5695ca5d0cc910.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/f5c9310b37e9a55511f12f1efde740d86bd07f72dd31701b037602f84f83e716.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/4a5d1400b0ef6ff93363a10da7390106d00881771fa52dac68f730ea75ae3c4a.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/42aa8568e1bc99a81a660db3a6bf133d2c6a11a559b3931c8b5695ca5d0cc910.webp",
+        "width": 1600
+      }
+    ],
+    "width": 1600,
+    "height": 1200,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/5c6eefaa97123dde18b621369e395cac08fd9fa7cbc4db49444d5f6b69df8ded.avif",
+      "width": 1600,
+      "height": 1200,
+      "bytes": 282151,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAABQBQCdASogABgAPw1usVCsJqUisAwBgCGJZgDE2BelZhj76AvHzemdqJ2ifG2C9vbuPWAAynfX/1NHStYJHhoypX3yv6682V5atbb8KYBatFIdR0xMGnJAg2HvGVz8qLR5F6faN+b/BcaIvcKF//tDmBl1IXjIdRVCzbmgAAA=",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Kraków",
+    "sourceFilename": "IMG_4358.HEIC",
+    "takenAt": "2026-11-12 · 14:39",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "ed878647aaaf2ee624eb44c1861fad95f01c170f27d4f99e2efe889046abd2c6"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-b2e84dc4ebc74f6ad8b6",
+    "dayId": "backpacking-europe-heading-east-bratislava-stay",
+    "src": "/private-photos/assets/v1/74a67189eecb5a48e3c3c64db6e043745a66554c6a5e327f7c35af4386928c53.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/5c34f71598c657173dd75a55366ffdfb0c82cce09750d200286bf3bca7b9b31c.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/f2227879bd94b2a49d24a0b8baa60c2679a60f7f78fc9e7488fff4c9e1a1a7c9.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/74a67189eecb5a48e3c3c64db6e043745a66554c6a5e327f7c35af4386928c53.webp",
+        "width": 2160
+      }
+    ],
+    "width": 2160,
+    "height": 2880,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/73add740728726c614ae4233b8b4390ec6668c3716a344e6eaa5f4d4821f8fbf.avif",
+      "width": 2160,
+      "height": 2880,
+      "bytes": 394190,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAABQBgCdASogACsAPxl4s1Esp6SiqrgN+ZAjCWMAw6wEetuLMaC98ym+VLi8yLKMUveD+zdiDHByVNz4AAD+gdUD2bgKMBK0DLjVyKn/xeSbUac1wIN1pjwXzBf+T1cWjE2UEbwf2IisPAuGJkbhwJS2MMzR2HIH6WnpyJZvzRF2kz1+rkaIwdG3zBDdWhiC0yEBLesENGQAQBOme4AAAA==",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Bratislava",
+    "sourceFilename": "IMG_4360.HEIC",
+    "takenAt": "2026-11-14 · 11:50",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "b2e84dc4ebc74f6ad8b66c129583d33ab1dc2d4e5a0504fc2544a636e7d1b495"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-ace9bc6b94bf74b94235",
+    "dayId": "backpacking-europe-heading-east-bratislava-stay",
+    "src": "/private-photos/assets/v1/c98060c750f3c2e5a5b533322189731e1acaea5fa9316ab6ec511e5ad496ca9d.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/c6573292735d4c7c39c1ff4b56414906b7a8d1e24b3264639e47dbaba4442ced.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/5d7368263883faf669ca995fd77fd5a33b82e660ee363ce95b9bfd3f8ca05ead.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/c98060c750f3c2e5a5b533322189731e1acaea5fa9316ab6ec511e5ad496ca9d.webp",
+        "width": 2160
+      }
+    ],
+    "width": 2160,
+    "height": 2880,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/1bebcfaa5cb66458a105e0b8b6d3bc5ce85963a9eaec5e0514f73cf75057da50.avif",
+      "width": 2160,
+      "height": 2880,
+      "bytes": 438688,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAADQBgCdASogACsAPxl8tFQsp6SjMBVYAZAjCUAXqwXNrNRH5V4GXW1OSIx/cADzAuUwrY+G2j8AweMEJNzrigAA/uMhJsfgBWCxbsZ87v768t/n64P8l19JgTaJs2ls3pJsNE6+y2lhbLrk5mOAVWMyOQ8bV+VKqDI4JD6K1Nz5pAgNoTB+N6XTEiBm1hqAJRilWpv3nC5ABS9GnxTv7IYf8TI3B6Lq2KFggAAA",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Bratislava",
+    "sourceFilename": "IMG_4361.HEIC",
+    "takenAt": "2026-11-14 · 11:51",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "ace9bc6b94bf74b942352bc16a1f2efce2cc1383d8800e095ac2ce3287092024"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-57c1c57376c2cd4bf408",
+    "dayId": "backpacking-europe-heading-east-budapest-stay",
+    "src": "/private-photos/assets/v1/bd1d525e38c6450c6fa215408a94046f5aba878aab289d8db533803ace6a607e.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/2c22ecf0cdfa6313614004e17e3ae5d05053e2a9395f68b3a0e03deb6f698bc6.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/1419ac5b73df0aaa8cdb53ddc402718d927b8c75500b784cabbe397fd57e8e34.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/bd1d525e38c6450c6fa215408a94046f5aba878aab289d8db533803ace6a607e.webp",
+        "width": 2880
+      }
+    ],
+    "width": 2880,
+    "height": 2160,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/b23e270f56dcaad29859fef9d191f088625d796946ffde61cce5b5cfbee3f10e.avif",
+      "width": 2880,
+      "height": 2160,
+      "bytes": 242393,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAAAwBQCdASogABgAPxl2sFCspySisAgBkCMJYwDDNCHfs/Sk0a7YJ64acdGTkF2ds35PAAD+wwoj3tEbfAR+nIfoebi0yK07YWhKv4Av8X7BDE+6e+4YABjZn/OBGDaeStv5vWkfHw3OhOcegfkAAA==",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Budapest",
+    "sourceFilename": "IMG_4365.HEIC",
+    "takenAt": "2026-11-16 · 16:11",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "57c1c57376c2cd4bf408ad4da459ac1afaf35423562a976b59f5b82152862062"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-2cf49d641f3b12be728f",
+    "dayId": "backpacking-europe-heading-east-budapest-stay",
+    "src": "/private-photos/assets/v1/abd3a5033f098a6ac4e1dbbec5858a0cdb6a729198bf596386aff8b6ab1229c4.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/8ddb10e27f611d686812c829c34900b44976ac17c9e8c3d44ea65dbc980d2035.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/ddcdc6904fdf88185481da9a58d47e7098b29eb564a42b163308b4b83a4b51e1.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/abd3a5033f098a6ac4e1dbbec5858a0cdb6a729198bf596386aff8b6ab1229c4.webp",
+        "width": 2400
+      }
+    ],
+    "width": 2400,
+    "height": 3200,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/69429627a1668ffbefc3e1b9fff55147a49cd585ca3257c48368303f749a9484.avif",
+      "width": 3024,
+      "height": 4032,
+      "bytes": 965867,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRrwAAABXRUJQVlA4ILAAAABQBgCdASogACsAPxl6rlMsp6OiqqwBkCMJagCnR7AGMOQ2Ngp1Ld9CX3seOo65fvPEypf8ia26taeUIAD8QmK7ppD2FxX3fVfth5+vWT3MVKZZxBjFuSPaL4uKiiXIVIpKWTXySgldZMVOn3kZI36mNPr43lUUUeyWk3HINQOnOKq54OlwBHe9F0vkGU5ypSUGdgGR5n22035NmgaXSh/rm1AQ/zdbzsXx2tAyEAAAAA==",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Budapest",
+    "sourceFilename": "IMG_4394.jpg",
+    "takenAt": "2026-11-18 · 15:04",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "2cf49d641f3b12be728fd8304e6b28d41b3d282e47f47d4532f7cc483c9c0236"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-74a5502276d213200e6a",
+    "dayId": "backpacking-europe-heading-east-oradea-stay",
+    "src": "/private-photos/assets/v1/20cf7309fdde23c0f05e69e0b4f9797d40fa3a2f5cfb4b660b80382897195860.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/1500cff5d0cacc45593a550738723e6e5022b505ef87f7def9de9fd25daea8d7.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/4adb96c7646c89b23e0d82c13e24855d454de7358ecb6d89002a249f2840f671.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/20cf7309fdde23c0f05e69e0b4f9797d40fa3a2f5cfb4b660b80382897195860.webp",
+        "width": 2880
+      }
+    ],
+    "width": 2880,
+    "height": 2160,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/554d00cb262556ba0a90dba852cb4137047754437b295053515ff46eb0a8a0c5.avif",
+      "width": 2880,
+      "height": 2160,
+      "bytes": 337762,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAACwBACdASogABgAPxl6s1CsqCSisAgBkCMJYwCsABMr+j5OWpOVJXSM9I691cAAAMpvZOMZhJgF7xJEJoBrEbak4v120+5vReW15JxgA2B1F2BkaXsauy+Nvyx5grJcBtWkb768CIyeOlH2lAAAAA==",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Oradea",
+    "sourceFilename": "IMG_4598.HEIC",
+    "takenAt": "2026-11-20 · 15:57",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "74a5502276d213200e6a73276957681d3b3e290d3d980cd26a29ca614f86c01c"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-afe3bd7b6d204cf10d3d",
+    "dayId": "backpacking-europe-heading-east-oradea-stay",
+    "src": "/private-photos/assets/v1/089855f22a8ac449f0218cf35358d58a1a117ab991dfe77e1125d847a405cb8f.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/2d471e94af62339a04ea2d4a275fb0a3265d7c47fe2730be41e72038d364e349.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/4e607c9b5333a6868b697072b53892b5130d547197f282cdeb39f9e2c1422f9c.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/089855f22a8ac449f0218cf35358d58a1a117ab991dfe77e1125d847a405cb8f.webp",
+        "width": 2880
+      }
+    ],
+    "width": 2880,
+    "height": 2160,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/cf05125287e340294b2c108ba114190d4491084b962b25a6ad464ebc16cc5fcb.avif",
+      "width": 2880,
+      "height": 2160,
+      "bytes": 389217,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAADwBACdASogABgAPxmEtlWsqKSjKAqpkCMJZQC84GlfvC3JL9t3Il7nXZxvxMLKpkAA/vfkRsrx1BZJEPPRLuCWlZWfs5nZSDsbmSTf+Sr1ba8aVSrZKm43GYgW0WFIZ+82sLO40xiFBdAA",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Oradea",
+    "sourceFilename": "IMG_4602.HEIC",
+    "takenAt": "2026-11-21 · 11:11",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "afe3bd7b6d204cf10d3db9236593bca60f23e5a19fca039f19608101fc12e67a"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-b1e8c4cee7cb291c6562",
+    "dayId": "backpacking-europe-heading-east-budapest-stay",
+    "src": "/private-photos/assets/v1/9a02642208c3c65308907b878c88e9ac5e55e696e868e9ba58113625f693093b.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/37d31d00e79ee55fde035b5668d68dbbef490b3f8753ea2e0e794049baf93f3b.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/dd7135db44f98ad028e5727d1e96834e7e40780c7a52312c2c52ec1c948b22fd.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/9a02642208c3c65308907b878c88e9ac5e55e696e868e9ba58113625f693093b.webp",
+        "width": 2880
+      }
+    ],
+    "width": 2880,
+    "height": 2160,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/a29ef800ee0c79e0dca8736b8855268b92d7c8c58df995b446d27415da6c5260.avif",
+      "width": 2880,
+      "height": 2160,
+      "bytes": 268117,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAADQBACdASogABgAPxl6s1Ksp6SisBgIAZAjCWcAvsANxjGiDmaOuM3eByx/kNMwAAD+jHq2jimDrNaw5QHisnTBGU4/+Wh2jRfpWs0Tk6DUmvz2S76MplOMq/A4kNGn27mqQAAA",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Budapest",
+    "sourceFilename": "IMG_4606.HEIC",
+    "takenAt": "2026-11-16 · 15:25",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "b1e8c4cee7cb291c6562834650f584c799c6db2d8b3aa3ee7d0eab1b3fb85f20"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-745a0a7f4f87567dd837",
+    "dayId": "backpacking-europe-heading-east-budapest-stay",
+    "src": "/private-photos/assets/v1/1bf7d6ad4d127acd588f2b570d4849638845cf4c3d103cd7ad6d2841e3388dc1.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/13cd9a0497e14528f32b977c792bd592d3366a499f82c9684a76fb9809b95f6e.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/58f52b10e1392f5874ce53cf9a5d6fb3a0db3c4381a0f5165d9f3de2c879556f.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/1bf7d6ad4d127acd588f2b570d4849638845cf4c3d103cd7ad6d2841e3388dc1.webp",
+        "width": 2160
+      }
+    ],
+    "width": 2160,
+    "height": 2880,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/42a8c8ae25ffe2eac8c37e4ce831c3c77eb393637a5a37045b42218e19d5d7ba.avif",
+      "width": 2160,
+      "height": 2880,
+      "bytes": 164683,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAABwBQCdASogACsAPvluqVCqpyQiurmYAVAfCWUAw3BdbNEWPVguFK6BPZ5UN6cUOoeYGaRAAP7Dd745dGo6G33u499ZBqxGVP8dU6DmTbXN0Tvp85kGC3yaqOL/0f9x98bpm8djf52cIWmrUzaZvDUcE3jB0QA9I9W0Ao3POXILtMcCr0cOI0nPuAAAAA==",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Budapest",
+    "sourceFilename": "IMG_4607.HEIC",
+    "takenAt": "2026-11-16 · 16:12",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "745a0a7f4f87567dd837fad4a45805e6acc83ed99c9a1944880d57ef43cc8e62"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-ee5a0680df908e1d744b",
+    "dayId": "backpacking-europe-heading-east-budapest-stay",
+    "src": "/private-photos/assets/v1/53e2563752556dff127c34f9d0963c708e3d57e10cec58c3859fcf420bcdc89b.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/4c6095cb109c4f38e548202ed3d6415092f2ec4689c71a466202fc85676bf936.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/3ffd6f19e4b3a7f2b095628e87886b77f812770409b53821da802fde6e20c4ed.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/53e2563752556dff127c34f9d0963c708e3d57e10cec58c3859fcf420bcdc89b.webp",
+        "width": 2160
+      }
+    ],
+    "width": 2160,
+    "height": 2880,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/d4b7ad52f18b481f31cdc84c79457b4a8264b8dc901126239251c1b9172eff93.avif",
+      "width": 2160,
+      "height": 2880,
+      "bytes": 133888,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAADQBgCdASogACsAPxF6r1CsKKQitVgIAYAiCWMAyUx1LXwMmSVYCNxaq9nWfGtHOyX7+AuFEdKO004/qgRVoAAA/vymPPKD3AEniLCOAq4DclvdS0xkud/S2KVdAAIGzArkxddAuFJdEjp8N4FBr9Lb9B2+vBHIqYxf6gP2WrBxiDSW3hvZxdHX/XVy/mgLl7QVT5t89968OB8I5RkzRDTk4tQo+sAA",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Budapest",
+    "sourceFilename": "IMG_4608.HEIC",
+    "takenAt": "2026-11-17 · 14:48",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "ee5a0680df908e1d744b677588fcb2183736c2dd7536cc37426b7592a6c223b4"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-6baa0081f02a57aca4a8",
+    "dayId": "backpacking-europe-heading-east-budapest-stay",
+    "src": "/private-photos/assets/v1/87135263a77a36119c9c320e938422986cb5e68ea3aece69e234ba7feb0a2d66.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/ff9509b8c3b94ceb9eb9b86eace640e7def9f41769e202cf7571ea62225c02b5.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/5969a35b0dc2462f2b26346c74cb43516d31a02dbb2c9d8e38305882c6e0dbe0.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/87135263a77a36119c9c320e938422986cb5e68ea3aece69e234ba7feb0a2d66.webp",
+        "width": 2160
+      }
+    ],
+    "width": 2160,
+    "height": 2880,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/ba070bd4dc2d37f1887bd1a0a2ce4d10e84d18151392a94ce7b4682df706bba2.avif",
+      "width": 2160,
+      "height": 2880,
+      "bytes": 447069,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRrwAAABXRUJQVlA4ILAAAABwBgCdASogACsAPxFys1CsJqUisAqpgCIJYwCkgB6KDQ0iWsZzdzXXbW+GCQSXHYkfSDyAHk9y9mINZcAA/rve9S+GIIDGCrvdoFCpRyfm9gjReoD83wJKIKI5shOOYZjhlZmgNTJhhLRQyfLn3JoE539Uhmi1u0r6U4LBnyEAYRaTWKCy/giE6XPXf56V4wBQkgCp5zpFQ0uKyrXtdoQ+rQ/cBMGboT+SvuRM6FcwAA==",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Budapest",
+    "sourceFilename": "IMG_4609.HEIC",
+    "takenAt": "2026-11-18 · 14:45",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "6baa0081f02a57aca4a878b4e1744c335b0b3ec9af13c26819b2809962817e2f"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-a1e506d0fc76386286a9",
+    "dayId": "backpacking-europe-heading-east-sighisoara-stay",
+    "src": "/private-photos/assets/v1/490e6770d1930db68ed4e60af6ba68cf151d48696ec9727ad8028fcadc631868.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/8df5afad2429f85f0db74c9e0d34d7b758fc4b4dd067bea8bac4401f3841a48d.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/32b147829c984fa3135476086758b535609f638acf1383dc4c8253c838b20189.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/490e6770d1930db68ed4e60af6ba68cf151d48696ec9727ad8028fcadc631868.webp",
+        "width": 2400
+      }
+    ],
+    "width": 2400,
+    "height": 3200,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/3fb2bc842f7f0aee07ea7f5cf5a79cf03e7bf7d47e980c10ff416e0e9f0e07ae.avif",
+      "width": 3024,
+      "height": 4032,
+      "bytes": 1657318,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRsQAAABXRUJQVlA4ILgAAACQBgCdASogACsAPw14qVCsKCOitVQMAYAhiWYArk9yQ7ibiTXJMtTj/tQRN/KBSoqVJax2vKLG5cumfjAAAP6KAf1Z6GVH+fNjojLnjKHw//LSoYxAHf9ojwgf9aD5IiDI+DNV7FZ0EfY9OCZ0ujjz3/qxHxAKTNWPz2c+xz1XH9N8Bk/PY5jbi/HsAnA4RRW2KC4NgwL8XktOpaCF17eL/Yf+ukqrmu/8GPyFEKnL30C9Q8R2IAAA",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Sighișoara",
+    "sourceFilename": "IMG_4637.HEIC",
+    "takenAt": "2026-11-25 · 13:38",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "a1e506d0fc76386286a955b3a3aa7dd9cd6e3784b6fb80e27fffa1719d453147"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-cdd665639a4516761356",
+    "dayId": "backpacking-europe-heading-east-sighisoara-stay",
+    "src": "/private-photos/assets/v1/0c509737a26332be1c0cac5f38de13f77f740d6aa59bbf92aab4fbf2d1687a32.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/c1bd99389ca8ca53b5613742f5db57ff4c1711bd27415ae41e8ccc6adfdbb408.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/9feece4cea6c23956219e74d76e103a5a464c7ef51fb1b84a27ef00bd0b961db.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/0c509737a26332be1c0cac5f38de13f77f740d6aa59bbf92aab4fbf2d1687a32.webp",
+        "width": 2160
+      }
+    ],
+    "width": 2160,
+    "height": 2880,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/5ca99fabefe604148fba28c1e455b59e40069d494228edf59d865ff51ff8a5ab.avif",
+      "width": 2160,
+      "height": 2880,
+      "bytes": 252000,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAAAwBgCdASogACsAPxl2sVCspySisBVdUZAjCUAWcANBH9PZ491/YuLBubmpwnsbA2tAZiLTXH0fMXGAALntQacqEzmMuSKo78CStWboIxQz95mUjWjPpm8aJMCEPKX0CGplliAnPB6qOPdydRNHZGFvQbAYlpIdXevPMhp6/5ywy7LXljhGzJgNPgtD5VGpj253B+KDT15BVv3IRnuqEk9QzAAAAA==",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Sighișoara",
+    "sourceFilename": "IMG_4638.HEIC",
+    "takenAt": "2026-11-25 · 14:53",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "cdd665639a4516761356200aaa8d6c385d86c67da934add2229a83b201b65227"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-78dc9636f72389b6b6d3",
+    "dayId": "backpacking-europe-heading-east-sighisoara-stay",
+    "src": "/private-photos/assets/v1/ca563d7ac728f7be80dc429e6dd2181dbbcfa4bfc709124d586ab441bb31cb45.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/6fa5a0154a0197b45f8055ba43fe8732686cbe22fb571a973e2da98bfd3589de.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/2f5df3c7f4c4b0be552af23aab57a14ede565de2203c6d99b2e4b58d9a361c1a.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/ca563d7ac728f7be80dc429e6dd2181dbbcfa4bfc709124d586ab441bb31cb45.webp",
+        "width": 3200
+      }
+    ],
+    "width": 3200,
+    "height": 2400,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/ee7fbc7b86c7c6b494817f471fb67cfe4afde10a898bace0a1f107a42b5535bb.avif",
+      "width": 4032,
+      "height": 3024,
+      "bytes": 454819,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAAAQBACdASogABgAPw12rVCsJ6QisAwBgCGJYwC90AvkKFEfQU5j0jRRAADmrvSd903Zlw+3EQATq8d2V4cXbo/jMIGHCHT9MfjkNT7KSQUHc76iTDBYcTm424YRk65xQCY1+G4VNEAAAA==",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Sighișoara",
+    "sourceFilename": "IMG_4643.HEIC",
+    "takenAt": "2026-11-26 · 06:05",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "78dc9636f72389b6b6d3a2d5b959e5cb337211ef4a6ec9aa9bc0231c13c204a1"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-46b3659793602b1c2b39",
+    "dayId": "backpacking-europe-heading-east-sighisoara-stay",
+    "src": "/private-photos/assets/v1/46189cf106244760272e09357c88d78c80ad2f06f0461fa0c8e8440a39e732f2.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/bf0a62616851097fe8cbfdace8d3a7b550bd8b1fd578eb7a478313e513098bb1.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/c913984b18f814012280d59e5c39b533b9b2510dde3b153518c48bccd9c238d9.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/46189cf106244760272e09357c88d78c80ad2f06f0461fa0c8e8440a39e732f2.webp",
+        "width": 2400
+      }
+    ],
+    "width": 2400,
+    "height": 3200,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/c6b435c6364813f0f8a1053af441805105f8ac50e349b911f18bfc64451d9778.avif",
+      "width": 3024,
+      "height": 4032,
+      "bytes": 880593,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRtgAAABXRUJQVlA4IMwAAACQBgCdASogACsAPxl4sVGspySiqqwBkCMJQBl89WBZ/46e4y6Nm12ZtEBGSs9RbLYjRaj7N6PM88oSa/9gAP7liBxTAbOPiLW7Cr/ptjfNPsO6A/EbdyGxZjhCUQzbx8tT1/xa2FpThQ0/khKfcdrkA7aRuf/C0tl0ScruL4HeJg2V93fpIoo9Nqo9lH91i492WeLEgec0AOdwdz9Jh7LqaUjHlNnMzw/PslhcZ/g0PDpMHg+YvC02DM4uqmADyT9SF2qkH/An65N3AAA=",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Sighișoara",
+    "sourceFilename": "IMG_4645.HEIC",
+    "takenAt": "2026-11-26 · 06:28",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "46b3659793602b1c2b3961e094d9c9117a6bf0007fc4945799060fef9cc49b11"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-c74b203ff33d3bebb445",
+    "dayId": "backpacking-europe-heading-east-brasov-stay",
+    "src": "/private-photos/assets/v1/324e7a54241fbd80b249837998269e69bd552e65899f002a8367d3b0ea6077d0.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/5e64f435df5be6ddd796b8fd5abd102574c2a44c800f2590e5e3353b74195a2e.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/324e7a54241fbd80b249837998269e69bd552e65899f002a8367d3b0ea6077d0.webp",
+        "width": 1170
+      }
+    ],
+    "width": 1170,
+    "height": 2532,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/7aa344b913ce316bcceabe3b4d4e9afc4f95027f446062c407a261319768cd11.avif",
+      "width": 1170,
+      "height": 2532,
+      "bytes": 73854,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRuYAAABXRUJQVlA4INoAAAAQCACdASogAEUAPxmAtlQsqCSjJmwBkCMJZQDMHDgBqFAMnNF3lO8EAX2mPKdf5to9VDb6NRWJNbdqfiWMHmte6OTRVXp2fnIkAP7zu2t74riFLzZxCDB0kKXxf0wicIa2PjmQmYE7WTQIbaX8W6Z5QPzTXz+2cZ/+TwI5+Ejp26pSQDJ/GwbZx/kFCvRDzwtGZNF9eKSSxkNmSj7nPeFc6zki8EKuRbrgUOuEjisppe5gRY4uiYoo9xoRFSOs2td1dtwPij2iZBgDYZFFxmpYFaU2CwYPgm0AAA==",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Brașov",
+    "sourceFilename": "IMG_4650.PNG",
+    "takenAt": "2026-11-26 · 11:22",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "c74b203ff33d3bebb445d74a8bab6088412b9e65c575b65031b2f0df46a568bd"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-6ce7d66d975bdef97864",
+    "dayId": "backpacking-europe-heading-east-brasov-stay",
+    "src": "/private-photos/assets/v1/01b41fbf82bfbe9d58ba6dac99d069bf72513766732150a6ab9c424ff878d877.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/2175eeb18cab827e4e92f2de997800a458facd66b0288c8b1495b4bd61033e0e.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/cf06b3a8c21ec45b9c82a725bbb4effa85ec08f8b675cddbede3568e49d516ce.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/01b41fbf82bfbe9d58ba6dac99d069bf72513766732150a6ab9c424ff878d877.webp",
+        "width": 2400
+      }
+    ],
+    "width": 2400,
+    "height": 3200,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/d7630585bf874b6692f83cb3ced09f509db2832a31bc46a3d3d9acaf94dfef47.avif",
+      "width": 3024,
+      "height": 4032,
+      "bytes": 1350831,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAACwBACdASogACsAPxl6t1SspyUjMBVYAZAjCWNijwASWTyhm7c55pWLlKL/jWqAAP7hoNgF7MW2X+RHFcf4Mtt7D5/cn8QwUnGTlCnXjkj3XCkqgvBMha2aIigD33NUyEBeGyQaQzfz28ltTtk3EHWbEcOM4M1h0J1frz95aH5VLaRIBzOErmAA",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Brașov",
+    "sourceFilename": "IMG_4653.HEIC",
+    "takenAt": "2026-11-27 · 11:38",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "6ce7d66d975bdef97864a9254bb2f14e14b7aa2780dca54ffe36a1a5e4513ab5"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-80f05f43d77bb0d2fe17",
+    "dayId": "backpacking-europe-heading-east-budapest-stay",
+    "src": "/private-photos/assets/v1/9852ef9f4cf013d74bd1a642f101211c7aed2f16f63439964426ad43b28bb275.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/78d132070b2dd153c9600bf5656f26779d402de8acf96a9128340baebe9656c8.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/301359156f56cbd49cead80aa3d15fdfcd0b1fb59e2eeee03f9a04b673023f92.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/9852ef9f4cf013d74bd1a642f101211c7aed2f16f63439964426ad43b28bb275.webp",
+        "width": 2400
+      }
+    ],
+    "width": 2400,
+    "height": 3200,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/cc7a062402b60c8a39b1b41d51bce6328546d2c95de1ff4e746cf611eb83439c.avif",
+      "width": 3024,
+      "height": 4032,
+      "bytes": 926751,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAACwBQCdASogACsAPwFup1CrJqOitUwBYCAJZQDKACAy5d0bGUAblAQptluVFxiDTpm3EBTcrQAA/o726+LrA7Q/ghkbCePOm29zKq0lilc7rV+ARv1glnHU+FzUcWD5fc9Sp7jzoAbY1+QT1M9cRUfCALAAkKdcUwqN34HYx9/gB4Bzhcm9hna6XHIFirjj5Z6Bajbq4axdB6RgAAA=",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Budapest",
+    "sourceFilename": "IMG_4693.HEIC",
+    "takenAt": "2026-12-02 · 13:00",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "80f05f43d77bb0d2fe17fa08b3ee4fe65090a2bf8a0f54769d3e3bab2d8d7796"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-23b7d5cfc70f70231bbd",
+    "dayId": "backpacking-europe-heading-east-budapest-stay",
+    "src": "/private-photos/assets/v1/27bd5780800240c103fd07a0c04567e24c402ac377cce52181f0c48423ed4433.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/596e51e8600d41e94647c2d80e8b3b5d14d20919cb16059727d880ce70b2cfb4.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/2efff67ab4513d81744fcf3e5cecce76215d0c5d931f9d7bc75461e5ce865e04.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/27bd5780800240c103fd07a0c04567e24c402ac377cce52181f0c48423ed4433.webp",
+        "width": 2400
+      }
+    ],
+    "width": 2400,
+    "height": 3200,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/6c5446d6f3a2b7c04db3925e802ae33b44ccd85e56cd266c70ce7b2990018300.avif",
+      "width": 3024,
+      "height": 4032,
+      "bytes": 306909,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRuAAAABXRUJQVlA4INQAAADwBQCdASogACsAPxFqrlCsJaQitVgMAYAiCWIAxkA8DU0z2kDdwW9MjDSS3KK8nQlcZih1k6EugADiZAyeVsStjaw2TcQVwLAW7P4YXXsyU74xy814tjZks4nubChOhwUIdoc0sK4pZgeQhwaf1jdpHtXOJs4mLPDtQDOV1I65PgIU6w5MltQCcEd9xk4Yy/uMpKIuZUBRgmN0uFyAKG1y3pPjskfy5cTlQKMtC8DVlDoojouE+io0TvAQgx+yOFfjEJtJE74rptf5MeGoh/ObkpgAAA==",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Budapest",
+    "sourceFilename": "IMG_4696.jpg",
+    "takenAt": "2026-12-02 · 14:15",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "23b7d5cfc70f70231bbd4adc9ab4ac3673a85f503eceb4a167e63e07a70ea216"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-3b9e347af86a3eea49c8",
+    "dayId": "backpacking-europe-heading-east-bratislava-stay",
+    "src": "/private-photos/assets/v1/e57c43dbf630722ef4e6eb503d9212a01a6723b7d6d42b1bd66f7a6b61306aa0.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/8632970fae57678489664ab127cdbeab4ae70aff4e7cdca276a02a88e6f5b507.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/c7ac9d13b2217b59cecadbdab9f0d33965904620700ee34a40a709e32a994876.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/e57c43dbf630722ef4e6eb503d9212a01a6723b7d6d42b1bd66f7a6b61306aa0.webp",
+        "width": 2160
+      }
+    ],
+    "width": 2160,
+    "height": 2880,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/4a89171958ad6507a38a71ed2143671a6133cb6b6e2a8a2fbb6b251c4b8a78ae.avif",
+      "width": 2160,
+      "height": 2880,
+      "bytes": 316521,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAAAQBQCdASogACsAPxF2rVCsJ6QitVgIAYAiCWMAzNBFbWYQw/JTezSIZ9x9d5sXWCpAAP70G0321TGunfQZVAimlOYZHgk6Gjn5mx1MXv8wGG296pbj0ZEFl+NesmHajksUwcjy4AA=",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Bratislava",
+    "sourceFilename": "IMG_5932.HEIC",
+    "takenAt": "2026-11-14 · 12:48",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "3b9e347af86a3eea49c83a184b526a7fed487d468da8391dbb0e75682efb43e7"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-4df1711c2634b180f971",
+    "dayId": "backpacking-europe-heading-east-bratislava-stay",
+    "src": "/private-photos/assets/v1/0edc061789650a4dc48ef67979500b96637314aa542af2e31c9c237ceb3e80a6.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/98a8858a646514dbce15af2dac8202bafc48596cc0e37f2f826df9d6d31f48e9.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/bd5983f536f42a222fb0c5089390bf206a858d46c1a061f563a71d57eca8d9a8.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/0edc061789650a4dc48ef67979500b96637314aa542af2e31c9c237ceb3e80a6.webp",
+        "width": 2160
+      }
+    ],
+    "width": 2160,
+    "height": 2880,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/422e88f14f433a8a8f30fd9bde66eb347f28c43f3bd73fe44e5c5bbd53b195f7.avif",
+      "width": 2160,
+      "height": 2880,
+      "bytes": 548158,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAADwBACdASogACsAPxVyrlCspqQitVgIAZAiiU1LSi41wCbdF59gnkFGUKx6ef5dn7AA/uQcXqefEuxV6Qe2mDj3AlGPxuLMXUCeL7+xZvWHt+/aJBZmo/0/eR6BY9qR+LSXkOPtE95fZbbIBrkRFB3boiILcWNs68U/nAAA",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Bratislava",
+    "sourceFilename": "IMG_5933.HEIC",
+    "takenAt": "2026-11-14 · 12:51",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "4df1711c2634b180f971219a14a3e3c4446e1f7ab53ffd8d811a1e0ba8d17c18"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-51f22a55c1425b9c8883",
+    "dayId": "backpacking-europe-heading-east-budapest-stay",
+    "src": "/private-photos/assets/v1/2239161a6b93b3ffef1d0cabd02441d086c57380597573b3e116ad55afb2a7e7.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/b2b3414f75b8cb01486873c5a5e8e3ea7d77672991983c09515338f452017ffa.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/df7d4868c116586d4bfc1a1f3da48e6a621bb878f7df01fd57a5ad2adfcd56a6.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/2239161a6b93b3ffef1d0cabd02441d086c57380597573b3e116ad55afb2a7e7.webp",
+        "width": 2160
+      }
+    ],
+    "width": 2160,
+    "height": 2880,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/2d511a6c5944cc47cad6572048674bfe69e0a103d0f4b098e5f04ee3227df71b.avif",
+      "width": 2160,
+      "height": 2880,
+      "bytes": 263795,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAADQBQCdASogACsAPwVqqlCrpiOitUgBcCCJZQDSNC4ZoZREoAjIg+WbtfUG15W5wCABxInmqWDAAP7jSTV0Nqplj0IzPitevIOdHiFXPYH2LrCDsPX+DmItqoXclyLQ8etSwsfj2LsUQkmvPxc1J6mGQXkdmuAA",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Budapest",
+    "sourceFilename": "IMG_5934.HEIC",
+    "takenAt": "2026-11-15 · 09:26",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "51f22a55c1425b9c888360d57028bb6fc80232be4038412abd8fac198124c7be"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-8098a0356c44becbdd0d",
+    "dayId": "backpacking-europe-heading-east-budapest-stay",
+    "src": "/private-photos/assets/v1/8618dfa5159e37d8fddb0498cdf208902df0d6a88712175ce08c97493ade62f1.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/4f4cb2907c48753e4c6a12a6094d0847e782211ee4e3682569ba4e915c665c05.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/1a68362a31f34e72f855dbf99f84b7328b51d3623f8a77da07f5f70fa4915cca.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/8618dfa5159e37d8fddb0498cdf208902df0d6a88712175ce08c97493ade62f1.webp",
+        "width": 2160
+      }
+    ],
+    "width": 2160,
+    "height": 2880,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/e9b742164d49983bf596d67b74e95ff70ccbc82d967ba175c5a74a541e47eea3.avif",
+      "width": 2160,
+      "height": 2880,
+      "bytes": 475453,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAAAQBgCdASogACsAPwlwr1CrpqSitVv4AXAhCWcAz6AbI8qfJ/vsoPJ3jiz1kU1iYhkOGys4DekK0MAA/s/qWwERVXEcuL/fSGUb031Yi3RZe9W9/5U6RmavQhZA0S8UmwvZEQ2D8T2ZengV3PAzJHX6u2dhmecGGaowAAAA",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Budapest",
+    "sourceFilename": "IMG_5935.HEIC",
+    "takenAt": "2026-11-15 · 10:00",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "8098a0356c44becbdd0d5cf7eee24bab780e7db88a302f5c8ef99fb17dccd87e"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-3b69b8018247c3c1c65e",
+    "dayId": "backpacking-europe-heading-east-budapest-stay",
+    "src": "/private-photos/assets/v1/ce70c7b0701346338f0c9f89b492e9049cc465ba3f5928ffce2e6792c4db5668.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/1094a982b6139ff1b1d2902f4841d1b9119c708b6b87de23b9f5ebf34abe2b64.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/8dfc065bc35f95b99f0c2bd2c2ab994c19a792b8b2764337b3beeb16cb16de68.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/ce70c7b0701346338f0c9f89b492e9049cc465ba3f5928ffce2e6792c4db5668.webp",
+        "width": 2160
+      }
+    ],
+    "width": 2160,
+    "height": 2880,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/3042484fd1bba1cd919a0728e8d9071a4ffc5b334ec157e148cb65b2b711487d.avif",
+      "width": 2160,
+      "height": 2880,
+      "bytes": 580449,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAACQBgCdASogACsAPxl2uVUspiWjKrgKAZAjCWMAvdBih7QDy2i2sIIL4+Q5oXgoB+tw8VZNR4EJ09cA4cKAAP7l0cmPj0BHH5DyOi++rdobR1+BoGnW72uTLny/kf2lc8zFl91J+QojorCRN98a6MQrfw1RES/8VUoZFHjxYCAORs/IWc3+pkUZ0RmWxpFtpuHBWjEEA4vHjpYyNv575/UP3bEkoD2NJ1iuRWSLYySBDQAA",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Budapest",
+    "sourceFilename": "IMG_5936.HEIC",
+    "takenAt": "2026-11-16 · 15:18",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "3b69b8018247c3c1c65e352a391e3d3c53db3d2a909096760ca9705aeb486245"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-d962f895f0f32d4fe3bc",
+    "dayId": "backpacking-europe-heading-east-budapest-stay",
+    "src": "/private-photos/assets/v1/9f915734ed9907c0ab2974b2569322fe91fb1673fd6b05d86c8c1a7faf30b627.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/cab7322e5c2ccd2fe008ea22ba64691fe0e102433f94eaa5040182680b28d465.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/e4b238cb7fc765c530891f54a8650f907d6195b986fcceb78e328c1a6907725d.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/9f915734ed9907c0ab2974b2569322fe91fb1673fd6b05d86c8c1a7faf30b627.webp",
+        "width": 2880
+      }
+    ],
+    "width": 2880,
+    "height": 2160,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/c89456d986386a2db9afadc5f714418d1aad8f63427870edad1336397c132f0a.avif",
+      "width": 2880,
+      "height": 2160,
+      "bytes": 291988,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAADwBACdASogABgAPxl6sVCsqCSisBgMAZAjCWUAwcwNxjGoxYCIgeFZSOojp/OiQAAA/q94ObpOqawC8u/1ExDtsGsXHEP9ycYgCpCJb6D3/Ea9oizVLTCcSLisWXXr0GuNP43LAAA=",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Budapest",
+    "sourceFilename": "IMG_5937.HEIC",
+    "takenAt": "2026-11-16 · 15:25",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "d962f895f0f32d4fe3bce17f38679258263b147b915366b6cb88092c8612a79f"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-50989f08431ed18c3b6d",
+    "dayId": "backpacking-europe-heading-east-budapest-stay",
+    "src": "/private-photos/assets/v1/b00eeba30a5f8ae184134003b7c7f26d895b8958cc7958a4515c8ce00cbe2521.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/23cf469cdcd5853e4a05cda5926957da80ae22e169d0bd74fdb5592a14bcb1b9.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/34037e63b272e208b497ef66cb785302ca6b3e1292fe471d6f094c34dd8b6a30.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/b00eeba30a5f8ae184134003b7c7f26d895b8958cc7958a4515c8ce00cbe2521.webp",
+        "width": 2880
+      }
+    ],
+    "width": 2880,
+    "height": 2160,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/d00f041d8f0e950005e56d34e143c47d2935728ed7d48c55585e56e6ed32411f.avif",
+      "width": 2880,
+      "height": 2160,
+      "bytes": 478867,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAQBQCdASogABgAPxFwqlCsJiOisAwBgCIJZQDCgCHM4go8PDhaRSk7u1mfJJSfPyIAAP6LnoHecFO7FRdlU6Ch90LJP7jC5CEvstvmXXg0s1B+DzMX9ZVenoAAAA==",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Budapest",
+    "sourceFilename": "IMG_5938.HEIC",
+    "takenAt": "2026-11-16 · 16:11",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "50989f08431ed18c3b6dbad4c89459c37c315d3b06e7aa9009d285df71923ec8"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-5ae1f278a30fd74b1f84",
+    "dayId": "backpacking-europe-heading-east-budapest-stay",
+    "src": "/private-photos/assets/v1/2079b2e01a05e1cb52c3beffbb28aa52621f50a2bbafc0980506d33736ba36bb.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/ac0a4f28275df63ffb37306644cf36de254f966d9388c0fc4d99347f2a9d46c5.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/401e6239ebffebe06341559af47368e8c6ecd2a36770e76052a5d49b7fbf1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/2079b2e01a05e1cb52c3beffbb28aa52621f50a2bbafc0980506d33736ba36bb.webp",
+        "width": 2880
+      }
+    ],
+    "width": 2880,
+    "height": 2160,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/026198c3740e7e63b673fcb572a8f6692df0959ee17de89744a7fa9676cc8fe9.avif",
+      "width": 2880,
+      "height": 2160,
+      "bytes": 480272,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAACQBACdASogABgAPwVsrVCrpiQit/qoAXAgiWUAw3Ah3s6sRXSk5pFxDbBklcAA/tMa2FChbVZlV6ELVPRChtY3B23I8YIIiue+l8hEGW7pZdOVE0WLanr1XAA=",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Budapest",
+    "sourceFilename": "IMG_5939.HEIC",
+    "takenAt": "2026-11-16 · 16:08",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "5ae1f278a30fd74b1f84fabc0454423ba2f082f33dbc8e3f9e14c554e63a5295"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-2eb140c6c31c5d12ce78",
+    "dayId": "backpacking-europe-heading-east-budapest-stay",
+    "src": "/private-photos/assets/v1/93ed069b9f64689dfb987526c0b56cc61ee5954b6dbe5f3f21826361532a51d4.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/3426add6e3357f05089295850e8c021c30b58c1b6a3258c756310aa081a9865f.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/92fe4cd342280cedbf9bdcd10935f784c512c3a7c8a82415c5dce971dbe7b2bf.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/93ed069b9f64689dfb987526c0b56cc61ee5954b6dbe5f3f21826361532a51d4.webp",
+        "width": 2160
+      }
+    ],
+    "width": 2160,
+    "height": 2880,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/6a9f3d2bbb9762288ea1949907e25b8b7ea542f57e955d9a8ce2a088a61fda29.avif",
+      "width": 2160,
+      "height": 2880,
+      "bytes": 234833,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAABQBgCdASogACsAPxl6s1Isp6SiqrgN+ZAjCWcAzjhQ38HuGa5/Ri7wtSin+rHwTOB9U+WG77IyEpTgAAD+9oEn0Kt1NnPAi+J75SdHRfB3DCgIFtrSUSXjYNZhObki6cR8Y5qAxjDEDESr893sUyZlIHoeZSGbBzYVXP2rfNgV0gzb02w4JbIfASQAAA==",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Budapest",
+    "sourceFilename": "IMG_5940.HEIC",
+    "takenAt": "2026-11-17 · 14:50",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "2eb140c6c31c5d12ce78e5f2f840426ad1937a1ddd2dca42a301b56fdd3b7e4b"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-722daf31863f12a88481",
+    "dayId": "backpacking-europe-heading-east-budapest-stay",
+    "src": "/private-photos/assets/v1/79f30c69d6634a7f9aee6251ca1e439de22f065d06ffb8393026f378ef83fd5d.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/92d4eb29dca888cf1bc707eac377a96c9135c63de7bbfbbd243d8f31ac8eccb0.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/8ea71cd28611a18f2acdaa78e7b3d72bf361842aea86234c26267bbc1c7e5431.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/79f30c69d6634a7f9aee6251ca1e439de22f065d06ffb8393026f378ef83fd5d.webp",
+        "width": 2160
+      }
+    ],
+    "width": 2160,
+    "height": 2880,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/09f79b9b1ddf7949fe89bac46c29b16fd91909dc4f1ee56f03bc71219baae285.avif",
+      "width": 2160,
+      "height": 2880,
+      "bytes": 253794,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAAAQBwCdASogACsAPvlkqVCqpaQiurzIAVAfCWUAx2ws2vNcrNdR916ZqZACTOzEHCmfqU8aC1RkQMnB0XkzoqZQYAD+8ps2YKBhRBhGrOAohTZqAgbL8d4YBp/sJVtTIqudLJU6xy0vECoi9SItMktlBvI7XyE6E1fvMU0g0cGnKBl/qrlNW4UriFcUmEPJxf1C5K9DlW/cO4IAAAA=",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Budapest",
+    "sourceFilename": "IMG_5941.HEIC",
+    "takenAt": "2026-11-17 · 14:50",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "722daf31863f12a88481d35b1c8f15bdc6e67e659855ebb3e99177486a9d781e"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-0298ed5aeca3bf6cd04a",
+    "dayId": "backpacking-europe-heading-east-budapest-stay",
+    "src": "/private-photos/assets/v1/b32f7fcb9a2e5f29b3819c45be2e8d80b727e9b81ca0e8f0084a9d29f71f5f18.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/971a0b6a8e6d2073baec6b77b8c29fe5b312019bd006695d7d044a1fac9acb3a.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/1e806d20807868f0dba094b9f8c61419bb47216096107be296011e5d23e46116.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/b32f7fcb9a2e5f29b3819c45be2e8d80b727e9b81ca0e8f0084a9d29f71f5f18.webp",
+        "width": 2160
+      }
+    ],
+    "width": 2160,
+    "height": 2880,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/a9e0495bf854e6fccb1147433b6ac1eb6eaa5b7165ba72e2dc70728995d69678.avif",
+      "width": 2160,
+      "height": 2880,
+      "bytes": 467163,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAABQBQCdASogACsAPvFiplCppaOiuqgBMB4JZwDM0DhbURdx9K9gzhpR0+nRVVk6UuOv+IAA/q47qiFov42xMyII+nYmkuqUunav+6ydttIwbmWoejv5iVYBX/3BRkAqKcpKSDQMHgiU9Luh51RIsUR8DqCKh+H7DYLuqEeVLQYeAAAA",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Budapest",
+    "sourceFilename": "IMG_5942.HEIC",
+    "takenAt": "2026-11-17 · 14:52",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "0298ed5aeca3bf6cd04ad360f8b6a320d4e68cc0f85a4691c6ea19376fc337e7"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-25de50b958299ac4dee2",
+    "dayId": "backpacking-europe-heading-east-warsaw-stay",
+    "src": "/private-photos/assets/v1/80a7657d4047296114ef0645a2e5f7cfa28bd4518a403d58ffcb39d433879536.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/5be2e16a375f04ae880104a13bf746a0ede7b5ec5ea6a1529188c8efe6392d5f.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/49c1695ca7cfaed5d17d679f41d9f241b615922190834ae9276bdbe36a1110b6.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/80a7657d4047296114ef0645a2e5f7cfa28bd4518a403d58ffcb39d433879536.webp",
+        "width": 2400
+      }
+    ],
+    "width": 2400,
+    "height": 3200,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/33f3db0b7d23dbe201d0e1c9c328d9bc5a3cb9409236768619c214fec4eee518.avif",
+      "width": 3024,
+      "height": 4032,
+      "bytes": 1163066,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRsIAAABXRUJQVlA4ILYAAAAQBgCdASogACsAPxmCtlSsqKSjKrgKAZAjCUAXYAyw/PitdC1TgBuds/Biw13O2ar8YAHh+TTYjGAA/jKVV2p8CNLoFMNf5Qm/znC9WTSxhXAZliXtMXHz44ponUA4U972PvZJvu1xMskBNNtVyL0ThRWUjWOewzYJWx/OH5o/CvZ0wbVvtSeMj0oqK58dK/QQqNkwNfByw8+fyCpovW84+MA0w7UwcYqTFnHWhYu67ILJ7QAAAA==",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Warsaw",
+    "sourceFilename": "IMG_6040.HEIC",
+    "takenAt": "2026-11-05 · 17:39",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "25de50b958299ac4dee23ce4ce9dcfb0d39ddc7199ae1226b7da634d0fec1e4a"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-fda7c47ae26cb500b220",
+    "dayId": "backpacking-europe-heading-east-oradea-stay",
+    "src": "/private-photos/assets/v1/0b25fbd83a83766c5b470d8295992209ff96f26a04b42f1b597c66aaf42ddba4.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/fae6877daf55b7b7d66458414dc3761bc884d45968b58f013b6497ac4ef0f9f7.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/9fbc07dabb774ba08c3c5ccddcc9efb7e9bcda39dd96d6ad7685c1289c29f59a.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/0b25fbd83a83766c5b470d8295992209ff96f26a04b42f1b597c66aaf42ddba4.webp",
+        "width": 2400
+      }
+    ],
+    "width": 2400,
+    "height": 3200,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/b04e5a832ca8874f5bb7deae27e4c0e0fb05a2c56ea68caad31c920989c3f6d2.avif",
+      "width": 3024,
+      "height": 4032,
+      "bytes": 599236,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRswAAABXRUJQVlA4IMAAAAAQBwCdASogACsAPxlyr1CspqQitVQMAZAjCUAXlIdrqJNsW3AptG91Pbu+uWHSiU8yQz1Zp4bdxXMojfKcNqWjgADie8nBZTnVf8tUJ7nhiawvnKCixOk0rTaarZCXl0/DAYpxld2u9WUfFUnKsCa4++xKhe/v/bhK1W3UAOxDzHni58yNyYOl7WuA1/2IeBGu2/i6oyxV12g9rSt/xKlxqJiy+4S4+jJu4Rp6g6qNMwk7v+4+OlP3jn3ysQQCAAA=",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Oradea",
+    "sourceFilename": "IMG_6185.heic",
+    "takenAt": "2026-11-21 · 14:58",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "fda7c47ae26cb500b2204513d21cff125ba47067b762febec1a99aecd9514989"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-91ffa99b46b85fb0bc43",
+    "dayId": "backpacking-europe-heading-east-oradea-stay",
+    "src": "/private-photos/assets/v1/5c92cd3db821ff17fa801397487367c7d1b4ecfbeb5de710047b14ecacd456da.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/607c22e896de1bd48a7698b26bc31af465ba64711c73f7c028d02be6c598df2f.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/fbb783f953640169c40131acf42c2295da883e8ccf011713b40054bfa96fbd23.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/5c92cd3db821ff17fa801397487367c7d1b4ecfbeb5de710047b14ecacd456da.webp",
+        "width": 2400
+      }
+    ],
+    "width": 2400,
+    "height": 3200,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/ad8f880a53e18e46737621f8f63bf00699c7824c08afafc39bcb21fb75ab335c.avif",
+      "width": 3024,
+      "height": 4032,
+      "bytes": 603892,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAADwBgCdASogACsAPxl+tFQsqCSjKqoBkCMJYwDAKGJ9LkpMWZL18dN62sI2mfGxqYsXukPQoh3HclDMuSNIAk0AAP6pi1IZ0DxoLO5C9u2faqub0nlCIYentnkamR2TtdDskqh05C+S5ygctegln/cxV1k68k+12TWmS6V6oRw2E6l23vW5FHh8fSKcnXVpJBC6phwt6bNNhmcd4jIDp613GAVGgNZQAAA=",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Oradea",
+    "sourceFilename": "PS_20261119_173332.jpg",
+    "takenAt": "2026-11-19 · 17:33",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "91ffa99b46b85fb0bc437dd8ec397ceec938000f6e3f64f73214872bbd57dc36"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-97d253778fc98a8bc6e4",
+    "dayId": "backpacking-europe-heading-east-budapest-stay",
+    "src": "/private-photos/assets/v1/0f6fba4705d7e963286876def225c513043c2558a83dade864b915da40b8211c.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/0a448f4ff6e4c5d5323ebfe1576c4873f40507707deaceed51c37464c7e67eba.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/6a124c1d60348bcadea797dc493ce27ecbe9ca159b81e7d6ef62844207e9a8db.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/0f6fba4705d7e963286876def225c513043c2558a83dade864b915da40b8211c.webp",
+        "width": 3200
+      }
+    ],
+    "width": 3200,
+    "height": 2400,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/4bcfb5e968a53033c7b7795029b62403a269d759b686d295b69efdb78fc235d0.avif",
+      "width": 4032,
+      "height": 3024,
+      "bytes": 386159,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAACwBACdASogABgAPxl8tFIsqCUisBgIAZAjCWcAxkAQ7999yJO+ZR9Uc+FgMMkAAP7DeDdS0RD9on8tFZRlt6G9ih1DsRjxmWreT/Ve+6FBEj+2H9CFeXh8fSV9mIaxwiAAAA==",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Budapest",
+    "sourceFilename": "IMG_4708.jpg",
+    "takenAt": "2026-12-03 · 09:16",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "97d253778fc98a8bc6e4c039ea2255ac2eb0421cdf57f5d05813c57bf46f3b81"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-fed7c9d68099e673c3f4",
+    "dayId": "backpacking-europe-heading-east-bratislava-stay",
+    "src": "/private-photos/assets/v1/cd4ce63e9b3c7150e91a4d97ae868e61891f696cb373f4fc3af94734a377e038.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/ccc38c480a38bff0a14acaea53fddbfffb96d038213bc9e20d18ec068dba8da5.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/f1a217d336f9483215efc6ef345715bd08f248210973d857604d5d76c56abafd.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/cd4ce63e9b3c7150e91a4d97ae868e61891f696cb373f4fc3af94734a377e038.webp",
+        "width": 2400
+      }
+    ],
+    "width": 2400,
+    "height": 3200,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/3cc896082ba161ffa5ae1af550941c4e3ea85241b8a1d4bd983597f85065ef76.avif",
+      "width": 3024,
+      "height": 4032,
+      "bytes": 1172430,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAACwBgCdASogACsAPxF2rVCsJ6QisBqtUYAiCWgArABMrpx7llpSJxyC1BKYL7/jSnhaysHXoNvdJp404Sl8AAD5rHJKf0MrzRt9vObO3qp9cLZYV61a4dzZzf9xkwhTA8Z3y5yrqeOC3NR4F9ZjUhz96NIlIwIFOLq74mRrD7XvlXvCZXGM1XHjYU3CxCknj3xl3nV4T0UYRL5DOUvoGJJHIA17Y7b0+V40AA==",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Bratislava",
+    "sourceFilename": "cgc_00032.DNG",
+    "takenAt": "2026-11-14 · 12:50",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "fed7c9d68099e673c3f4657697a8f7811cea847dfa16788f2042706e41423bff"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-81124e5addbaf2ac7d8c",
+    "dayId": "backpacking-europe-heading-east-budapest-stay",
+    "src": "/private-photos/assets/v1/27f1ea09d6003f1acf6a03a1952153b96f20b95f17afb6a8f54d72b2fbe4bb96.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/8dbd796174f80fcd91ad3ef2c30bcb6c3810f5ac89fb263b0526d529f3b48dab.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/04178f77ed464e2eae711ddf5bc4ea2f32402cfe732ba4bc36e95eed88ee78f3.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/27f1ea09d6003f1acf6a03a1952153b96f20b95f17afb6a8f54d72b2fbe4bb96.webp",
+        "width": 2400
+      }
+    ],
+    "width": 2400,
+    "height": 3200,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/6038f894e518fd3cb4cf343e599d6fe173d614aa8f66a0639733889342ea28ad.avif",
+      "width": 3024,
+      "height": 4032,
+      "bytes": 655820,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAACQBgCdASogACsAPxl+tlOsqCUiqrgMAZAjCWcAyUx1bZEYba3/wmAZGoeJ8HjGKC7CApU0bBqpX3R/2ddgAP70y4B7PYoebp5NmsorrhwhpI7CHSFBhrsfPKIiMyHOsRBoNmFCo1ePFNMgqvzUKyeOK1CQCa9047yaQB9SpCJ7KWd9dy2Z7VxSocoDGnMAKVlT0Bm9odu4EgAA",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Budapest",
+    "sourceFilename": "cgc_00135.DNG",
+    "takenAt": "2026-11-17 · 14:52",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "81124e5addbaf2ac7d8cc4d33a81e199fec8f58b54dbe67419714e904480b9d0"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-ef00659efbf16358f500",
+    "dayId": "backpacking-europe-heading-east-budapest-stay",
+    "src": "/private-photos/assets/v1/0d19da3547f2f53283f33f924c6022aea2d938afbd14bf1dc16c0c4f657ee2bf.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/40a372184a9d492ed0e14bed49007e515a97e481f0ace94ed5fad8dddabf827a.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/c5d543e31234b7512a73ef54f90556fc661f048d9cca3fca02a4954c5fd38b1b.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/0d19da3547f2f53283f33f924c6022aea2d938afbd14bf1dc16c0c4f657ee2bf.webp",
+        "width": 2400
+      }
+    ],
+    "width": 2400,
+    "height": 3200,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/dd1160effaaace440fd9e1fa3300f73960b20c16c14e41b01af5bc1b77e8011d.avif",
+      "width": 3024,
+      "height": 4032,
+      "bytes": 760785,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAAAwBgCdASogACsAPxl6sFCsqCSisBVdUZAjCUAX/YPryZPBY1EsN9h5sBhmNV7FCbXt9n5ufGDBmZ+AALrPS7qtZxrsvpVd3SfohOgS2xCqr925Fi7bePuh/fB0VTIsoXri7NGGT8LoNJDvFzWGYm3QnNbtdF2b/sMOB1iiI5WqXRo7AvUUZvgZRqpP8ubsV2y+jZDIF+xeolRPSZLGfzce+8AAAA==",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Budapest",
+    "sourceFilename": "cgc_00148.DNG",
+    "takenAt": "2026-11-18 · 14:18",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "ef00659efbf16358f50005093cc5d2226a503e2a7923e1e3add8aca400a2b723"
+  },
+  {
+    "id": "backpacking-europe-heading-east-upload-890d71118d4d7585de64",
+    "dayId": "backpacking-europe-heading-east-budapest-stay",
+    "src": "/private-photos/assets/v1/471d4b145e217d1b0517087a87019ebd119ac0f33ce6bf4cc6b3f15a265940fd.webp",
+    "srcset": [
+      {
+        "src": "/private-photos/assets/v1/051b0392d7300b5a5399eab46a507b14449786d882e4d737e54cdc8854fce09c.webp",
+        "width": 480
+      },
+      {
+        "src": "/private-photos/assets/v1/401a80ab64745867abdfe8b90cdf88d921af977ec3b14b3cf4c54b9780e32f80.webp",
+        "width": 1280
+      },
+      {
+        "src": "/private-photos/assets/v1/471d4b145e217d1b0517087a87019ebd119ac0f33ce6bf4cc6b3f15a265940fd.webp",
+        "width": 2400
+      }
+    ],
+    "width": 2400,
+    "height": 3200,
+    "fullAvif": {
+      "src": "/private-photos/assets/v1/5cd75fe030ebeb358823ecccddf5067e074b78813f02a419a5ffa397ad879526.avif",
+      "width": 3024,
+      "height": 4032,
+      "bytes": 948391,
+      "assetStatus": "published"
+    },
+    "blur": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAADQBQCdASogACsAPwVwsFCrpqUitVgMAXAgiUAXYAI3rqGupGbAk6XX1j/Pq/wK00SJqvy70kAAAP4htxTmns/UjnAwV44iM4fuDq0mjyisd646jgQUA2Smnss7xOM/stAC31qHafR5bGKO3fFWvxkJ1tABVnU0B5cIqw9AQXeJBL5dPCBi15szzJMPKKAlrwYju1PXgGaAPuuZc4ODcNvvR+0SILAA",
+    "caption": "",
+    "description": "",
+    "captionSource": "user",
+    "alt": "Photo from Budapest",
+    "sourceFilename": "cgc_00155.DNG",
+    "takenAt": "2026-11-18 · 14:45",
+    "assetStatus": "published",
+    "protected": true,
+    "sourceHash": "890d71118d4d7585de6442c39c1d0686607d916beea254b8ae5f1b6adf5e237d"
   }
 ]

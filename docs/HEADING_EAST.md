@@ -1,5 +1,109 @@
 # Backpacking Europe: Heading East
 
+## Final photo batch — 31 December 2026
+
+Owner request: “there's a new batch of heading east photos. pls process and
+upload those”. The new ignored folder is `photos/last-of-heading-east/`: 113
+originals, comprising 98 stills and 15 MOV clips. None exactly matches a prior
+still's SHA-256. Preserve all prior records, edits, Trash, album order, cover,
+itinerary and saved places; add incrementally through the existing private-media
+pipeline, with blank optional copy and real camera dates. Existing chronology
+exceptions remain authoritative.
+
+80 stills and ten clips fall within the current trip's ending on 2 December.
+18 stills and five clips have later December capture dates. On **1 January
+2027**, the owner clarified: “leave them out for now. for the one in budapest,
+include it in the og budapest leg (etc for vienna if any)”. Include
+`IMG_4708.jpg` (3 December, 09:16; reviewed Budapest GPS) in the original
+Budapest album, retaining its real capture date. No later-December source has
+Vienna GPS. The remaining 17 stills and five clips stay held; do not extend the
+itinerary or assign them to Timișoara by default. This resolves the earlier
+album-scope question without adding a stay. Camera GPS also identifies transfer-day photos in the
+departing city and several Kraków/Budapest photos outside their existing stay
+dates. Preserve their actual capture dates and review city membership separately.
+
+As of **1 January 2027**, all **81 stills** are privately uploaded and
+checksum/MIME verified, with `assetStatus: published`; **ten videos** remain local.
+Existing 271 still records, 388 photo overrides, 60 Trash
+choices, old relative album orders, cover, stories, routes and four prior video
+records are unchanged. The source preview has 305 visible media items; the
+prepared public release exposes 292 stills/three clips (295 items). No pending
+clip descriptor or asset URL enters the public bundles. Pages deployment is pending.
+
+| City album | Added stills |
+| --- | ---: |
+| Warsaw | 11 |
+| Kraków | 19 |
+| Zakopane | 5 |
+| Bratislava | 11 |
+| Budapest | 25 |
+| Oradea | 4 |
+| Sighișoara | 4 |
+| Brașov | 2 |
+
+Camera GPS review corrects departing-city assignments on 10/13/14/26 November,
+puts the 1/12 November Kraków images in Kraków, and retains the actual 2 December
+timestamps on the two Budapest images. These are photo assignments, not new
+stays or an itinerary revision. Existing photo copy/Places links remain intact;
+new optional copy is blank. No exact source-hash repeats were found against
+the previous still collection, and the first 76 decoded stills have no identical
+oriented pixel hashes. Different edits and adjacent frames are retained.
+
+Native ImageIO command-line conversion failed in the 31 December restricted session.
+The 76 non-RAW files use full-canvas FFmpeg HEVC decoding or ordinary Sharp
+decoding; all were checked for nonblank pixels and upright orientation on four
+private contact sheets. Responsive WebP and original-canvas AVIF copies pass
+the existing publisher's size/hash/metadata checks: 303 objects, 121,626,528 bytes.
+All ten bounded H.264/AAC clips/posters also pass local publication checks:
+20 objects, 128,397,447 bytes. Original bytes are retained and all 113 source
+hashes are reverified. This one-off preparation does not change the shared
+importer's default decoder.
+
+On 1 January native Quick Look successfully rendered
+`cgc_00032.DNG` (14 November, 12:50),
+`cgc_00135.DNG` (17 November, 14:52), `cgc_00148.DNG` (18 November, 14:18), and
+`cgc_00155.DNG` (18 November, 14:45) at the verified original oriented resolution,
+3024 × 4032. All four are visually reviewed and merged into their original
+Bratislava/Budapest albums. No smaller embedded preview or different RAW renderer
+was substituted. Together with `IMG_4708.jpg`, the complete still batch now passes
+the publisher's local checks: **323 objects, 130,196,743 bytes**. The ten clips
+bring the total to **343 objects, 258,594,190 bytes**. Two supplied stills have no GPS:
+
+| Filename | Actual capture time | Current outcome |
+| --- | --- | --- |
+| `IMG_4650.PNG` | 26 November 2026, 11:22 | Prepared in Brașov, explicitly unlocated |
+| `IMG_4797.HEIC` | 10 December 2026, 10:47 | Held with later December material; unlocated |
+
+Checks on 1 January: all **975 tests**, actual Worker runtime, production build, publisher dry runs,
+preservation and diff checks pass with local-server access.
+The old fixed 214-item fixture assertion now checks complete source membership
+as batches grow; its placement/preservation checks pass. Browser review is
+now complete on desktop and a 390 × 844 phone viewport: 305 visible items,
+Budapest's real 3 December capture date within the original November album,
+full-resolution/upright stills, cross-city navigation, advancing native Cluj
+video playback without errors, and Back to its city map. No console errors
+captured. Contact-sheet, automated and responsive-browser review are not
+physical-device certification.
+
+The owner approved renewing the existing Wrangler authorization on 1 January
+and completed browser consent. All **323 still-photo objects** (130,196,743
+bytes) are privately uploaded and remotely checksum/MIME verified. No bucket
+policy changed. The ten clip uploads were stopped before any object write:
+Cloudflare reports **34,139,237,524 bytes across the account**, above the
+publisher's existing 9 GB safety ceiling; these clips would add 128,397,447
+bytes. Account-wide usage does not establish this atlas bucket's size. Their
+prepared sources stay local pending the owner's storage/hold choice, with
+no deletions or threshold change. The 17 later stills/five clips remain excluded
+by owner direction. Terminal Git fetch succeeds and remote main still matches
+the starting `a1fab54`. Matching Worker indexes are deployed as
+`528b8fe8-1847-49ec-ba27-efff365c3d7b`, with prior
+`26e6b633-287b-4e63-a92e-28b34b02ed45` retained as rollback reference.
+Pages publication and fresh public verification are next.
+Exact file outcomes, metadata, source/preservation checks and resumable prepared
+records stay ignored under `build/last-heading-east-intake/`. See
+[WIP](../WIP.md#heading-east-final-photo-batch--31-december-2026) for the exact
+next action and remaining verification.
+
 ## Final Romanian stops — 1 December 2026
 
 Owner direction: “we're ending the trip in timisoara”, followed by the final

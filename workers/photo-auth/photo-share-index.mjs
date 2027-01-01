@@ -2843,6 +2843,735 @@ export default {
             "width": 480,
             "height": 853
           }
+        },
+        "backpacking-europe-heading-east-upload-1578d1451caa2f992c93": {
+          "dayId": "backpacking-europe-heading-east-warsaw-stay",
+          "title": "Warsaw",
+          "thumbnail": {
+            "key": "v1/6d070415a4924737fc128cef51bfeb079eea657acf5e702af6bb5c5545fb8bfa.webp",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "backpacking-europe-heading-east-upload-ea4e63dbef74bc5e503e": {
+          "dayId": "backpacking-europe-heading-east-krakow-stay",
+          "title": "Kraków",
+          "thumbnail": {
+            "key": "v1/aeeddf2f64b533dbe69701f4f3310d8d6c87bb724c3c0dfc4dfd01dca47a87ff.webp",
+            "width": 480,
+            "height": 640
+          }
+        },
+        "backpacking-europe-heading-east-upload-bbad925550ac2ffb6141": {
+          "dayId": "backpacking-europe-heading-east-warsaw-stay",
+          "title": "Warsaw",
+          "thumbnail": {
+            "key": "v1/f2c3583224ab0e26896500e0778073dacedce9e95dbb6009995b5a25c503e7a8.webp",
+            "width": 480,
+            "height": 640
+          }
+        },
+        "backpacking-europe-heading-east-upload-b24941d742fdec199040": {
+          "dayId": "backpacking-europe-heading-east-warsaw-stay",
+          "title": "Warsaw",
+          "thumbnail": {
+            "key": "v1/82ffa7c96317d7825d1d7ccbd08571af67d472cd46b79f342e823d527e9d49da.webp",
+            "width": 480,
+            "height": 640
+          }
+        },
+        "backpacking-europe-heading-east-upload-23380fc62226d0e0eede": {
+          "dayId": "backpacking-europe-heading-east-warsaw-stay",
+          "title": "Warsaw",
+          "thumbnail": {
+            "key": "v1/804258aeae8b26a1f0a2002080146875693fdea4c32485c80ba2800783369bfc.webp",
+            "width": 480,
+            "height": 640
+          }
+        },
+        "backpacking-europe-heading-east-upload-6b865e59c01f9130137d": {
+          "dayId": "backpacking-europe-heading-east-warsaw-stay",
+          "title": "Warsaw",
+          "thumbnail": {
+            "key": "v1/85302588dd1a3fac3c204da4b8f492fdfbf7eec8f672982ac239756e87a2e08d.webp",
+            "width": 480,
+            "height": 640
+          }
+        },
+        "backpacking-europe-heading-east-upload-0af99ae97009d96ae7d3": {
+          "dayId": "backpacking-europe-heading-east-warsaw-stay",
+          "title": "Warsaw",
+          "thumbnail": {
+            "key": "v1/75846862a61a5cf616d7240f4b37d005982792f6c698fcbd2196f21580f3590c.webp",
+            "width": 480,
+            "height": 640
+          }
+        },
+        "backpacking-europe-heading-east-upload-14c35a6d3995da60037d": {
+          "dayId": "backpacking-europe-heading-east-warsaw-stay",
+          "title": "Warsaw",
+          "thumbnail": {
+            "key": "v1/86518ff4ea4c9be5768be1bd50ff2eafaf5c9769ac7197ae2359c2ad0f509ba6.webp",
+            "width": 480,
+            "height": 480
+          }
+        },
+        "backpacking-europe-heading-east-upload-a5eb1d6d198e73cf13c9": {
+          "dayId": "backpacking-europe-heading-east-warsaw-stay",
+          "title": "Warsaw",
+          "thumbnail": {
+            "key": "v1/707241a88bd7f6a7a6bb66b402cc374903b2964151d62bd3154b7b9bc4211ea7.webp",
+            "width": 480,
+            "height": 640
+          }
+        },
+        "backpacking-europe-heading-east-upload-7fa94ed20dbeac01d8f4": {
+          "dayId": "backpacking-europe-heading-east-warsaw-stay",
+          "title": "Warsaw",
+          "thumbnail": {
+            "key": "v1/caaa85114f066c0780609834d410962ac56eb9ec0f056b3a6be8ae9bd77e57f6.webp",
+            "width": 480,
+            "height": 640
+          }
+        },
+        "backpacking-europe-heading-east-upload-6cc2e50cbd4f15e5edc9": {
+          "dayId": "backpacking-europe-heading-east-warsaw-stay",
+          "title": "Warsaw",
+          "thumbnail": {
+            "key": "v1/73eb86863bcee827be9cd02615af380d0764dd017b3aa2d59d781e8d062134cb.webp",
+            "width": 480,
+            "height": 640
+          }
+        },
+        "backpacking-europe-heading-east-upload-d37dd639c151201d6883": {
+          "dayId": "backpacking-europe-heading-east-krakow-stay",
+          "title": "Kraków",
+          "thumbnail": {
+            "key": "v1/da8ece42c5e679105931401ac3084180761ad3b1b669b1f4bcec8205594b63d8.webp",
+            "width": 480,
+            "height": 640
+          }
+        },
+        "backpacking-europe-heading-east-upload-0fd1bffad01bc982e56d": {
+          "dayId": "backpacking-europe-heading-east-krakow-stay",
+          "title": "Kraków",
+          "thumbnail": {
+            "key": "v1/8e7b6f3bd93a7c6929232047dbc61d07d98100daf145e27fcb76b4c063e9f2f8.webp",
+            "width": 480,
+            "height": 640
+          }
+        },
+        "backpacking-europe-heading-east-upload-a6021a8ae7c68eb8f364": {
+          "dayId": "backpacking-europe-heading-east-krakow-stay",
+          "title": "Kraków",
+          "thumbnail": {
+            "key": "v1/f2ac8c8be4bc4a8cd4f86633041cf70b3efc0deb53a913f909c3b58c861eedb9.webp",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "backpacking-europe-heading-east-upload-f4f8ff72448fca5aa993": {
+          "dayId": "backpacking-europe-heading-east-krakow-stay",
+          "title": "Kraków",
+          "thumbnail": {
+            "key": "v1/7e813dcec13c2387918daf2e816a482f2e660652c27e401df47d0303013d7d29.webp",
+            "width": 480,
+            "height": 640
+          }
+        },
+        "backpacking-europe-heading-east-upload-b2b8f923c1608cfc4ff7": {
+          "dayId": "backpacking-europe-heading-east-krakow-stay",
+          "title": "Kraków",
+          "thumbnail": {
+            "key": "v1/e39c33a6f7919a2b1a2c6b7672ea1fc2f01e668448e784fa23f778ec97fd4ae5.webp",
+            "width": 480,
+            "height": 640
+          }
+        },
+        "backpacking-europe-heading-east-upload-9692a3b5309b7b0e2787": {
+          "dayId": "backpacking-europe-heading-east-krakow-stay",
+          "title": "Kraków",
+          "thumbnail": {
+            "key": "v1/5175af815d516d991017031e0e799eb555f75f692738bdc8c069342f0736647a.webp",
+            "width": 480,
+            "height": 640
+          }
+        },
+        "backpacking-europe-heading-east-upload-31a42fc6271ee2382ab8": {
+          "dayId": "backpacking-europe-heading-east-krakow-stay",
+          "title": "Kraków",
+          "thumbnail": {
+            "key": "v1/4c8532e7d03f7d4ce7a02a12ac2ac8bb02cff852c642732cf5ef4a259c357636.webp",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "backpacking-europe-heading-east-upload-5b85f6959cfdf087ba51": {
+          "dayId": "backpacking-europe-heading-east-krakow-stay",
+          "title": "Kraków",
+          "thumbnail": {
+            "key": "v1/1ae3bab79d53df8375a98dd84cd1541d486fded3f7b8a06be17f88c690821994.webp",
+            "width": 480,
+            "height": 232
+          }
+        },
+        "backpacking-europe-heading-east-upload-9fa01c2ae11238c8e955": {
+          "dayId": "backpacking-europe-heading-east-krakow-stay",
+          "title": "Kraków",
+          "thumbnail": {
+            "key": "v1/db4841be33d75a461264426c71f5e1d80012ad94d2641626cbcff27579131007.webp",
+            "width": 480,
+            "height": 640
+          }
+        },
+        "backpacking-europe-heading-east-upload-72f3e921528d777a7187": {
+          "dayId": "backpacking-europe-heading-east-krakow-stay",
+          "title": "Kraków",
+          "thumbnail": {
+            "key": "v1/97c97c73715b1a20620d664b9244228d7e267b194132c9fc10fa9016015c2bc0.webp",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "backpacking-europe-heading-east-upload-ba5465832a6f4c5946b4": {
+          "dayId": "backpacking-europe-heading-east-krakow-stay",
+          "title": "Kraków",
+          "thumbnail": {
+            "key": "v1/efa504b2cc9143a970ee46e9435cc8533a4f17b7b176156ef7e55f8b7879b97b.webp",
+            "width": 480,
+            "height": 640
+          }
+        },
+        "backpacking-europe-heading-east-upload-17d21a07fd094b2cf5d2": {
+          "dayId": "backpacking-europe-heading-east-krakow-stay",
+          "title": "Kraków",
+          "thumbnail": {
+            "key": "v1/8c142b534918d92f9adcbb4e82f69ec12fccdd69413c69dcbf3f2f673c8797f6.webp",
+            "width": 480,
+            "height": 640
+          }
+        },
+        "backpacking-europe-heading-east-upload-6d378fafd52170fdb911": {
+          "dayId": "backpacking-europe-heading-east-krakow-stay",
+          "title": "Kraków",
+          "thumbnail": {
+            "key": "v1/7fb655a9717142c373e58a5e0dcd871adcb6892b5432ffb8c3cfed4de37d6013.webp",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "backpacking-europe-heading-east-upload-e16764b740d761c24c7a": {
+          "dayId": "backpacking-europe-heading-east-krakow-stay",
+          "title": "Kraków",
+          "thumbnail": {
+            "key": "v1/2baa8753d3d244a680cd9bd8c1f66900e383f417d572eabcbdfa9ca55646a4ca.webp",
+            "width": 480,
+            "height": 640
+          }
+        },
+        "backpacking-europe-heading-east-upload-84caad46dd59fad119f9": {
+          "dayId": "backpacking-europe-heading-east-krakow-stay",
+          "title": "Kraków",
+          "thumbnail": {
+            "key": "v1/7d2b901e8c19d6ca57b377b352bce3c99677dc4ec97ae3637f462bfa2897fddb.webp",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "backpacking-europe-heading-east-upload-217e684adc31773006a8": {
+          "dayId": "backpacking-europe-heading-east-zakopane-stay",
+          "title": "Zakopane",
+          "thumbnail": {
+            "key": "v1/2c3ff15233588914cf797b14e064ae9aeb7d51c0bce7ebbf5e3cc3625ca11155.webp",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "backpacking-europe-heading-east-upload-9466e4f47bde34263b09": {
+          "dayId": "backpacking-europe-heading-east-zakopane-stay",
+          "title": "Zakopane",
+          "thumbnail": {
+            "key": "v1/582895dbaa2b7302318471f5ec7933dc5105d44090412fec89ef8de466c9b8e1.webp",
+            "width": 480,
+            "height": 640
+          }
+        },
+        "backpacking-europe-heading-east-upload-bbcfcaddd18eb3b169d3": {
+          "dayId": "backpacking-europe-heading-east-zakopane-stay",
+          "title": "Zakopane",
+          "thumbnail": {
+            "key": "v1/1e0cf8ddf5bb68a59996526fbbb91d74a055aa31e7bc5562a8c9e7e55bb3f3fb.webp",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "backpacking-europe-heading-east-upload-7cd7af386dd9a8aa39fb": {
+          "dayId": "backpacking-europe-heading-east-krakow-stay",
+          "title": "Kraków",
+          "thumbnail": {
+            "key": "v1/59d49c285739b20151b68cd63d6f3c99e3624d7316f5c0d386544acdca8c9a30.webp",
+            "width": 480,
+            "height": 640
+          }
+        },
+        "backpacking-europe-heading-east-upload-db6f0d165e0608d916b7": {
+          "dayId": "backpacking-europe-heading-east-zakopane-stay",
+          "title": "Zakopane",
+          "thumbnail": {
+            "key": "v1/3cb633d7c316b2a7fbbb27e560a8f2d4b3dadd6700dcd36be3c2cacace37c98e.webp",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "backpacking-europe-heading-east-upload-0373464b091fbdafb99d": {
+          "dayId": "backpacking-europe-heading-east-zakopane-stay",
+          "title": "Zakopane",
+          "thumbnail": {
+            "key": "v1/643dde7609df5f8e435dc1952e920008f1ee7569683e382b916d7469f430fbf4.webp",
+            "width": 480,
+            "height": 640
+          }
+        },
+        "backpacking-europe-heading-east-upload-6a182d756c24d6d66e41": {
+          "dayId": "backpacking-europe-heading-east-bratislava-stay",
+          "title": "Bratislava",
+          "thumbnail": {
+            "key": "v1/176f5fd569036c1c7aa0c4b33a40173b66daa17e21106ca96047e577c45dfff3.webp",
+            "width": 480,
+            "height": 640
+          }
+        },
+        "backpacking-europe-heading-east-upload-7711eba3b5fbec92a0d5": {
+          "dayId": "backpacking-europe-heading-east-bratislava-stay",
+          "title": "Bratislava",
+          "thumbnail": {
+            "key": "v1/27b4fff4cfb00adefb1f54ceb6e3fa0e8b191a60363248b45ff66017180eee78.webp",
+            "width": 480,
+            "height": 640
+          }
+        },
+        "backpacking-europe-heading-east-upload-789c6d02e2a41e1ba040": {
+          "dayId": "backpacking-europe-heading-east-bratislava-stay",
+          "title": "Bratislava",
+          "thumbnail": {
+            "key": "v1/7384551c42107eb784e6b9aa68219c29ae9daf7b35c18e0a3e6dabbcb66580d5.webp",
+            "width": 480,
+            "height": 640
+          }
+        },
+        "backpacking-europe-heading-east-upload-626e5d44980679882d2b": {
+          "dayId": "backpacking-europe-heading-east-bratislava-stay",
+          "title": "Bratislava",
+          "thumbnail": {
+            "key": "v1/8a9775d11720855ddab69e176fa36f6e536798431460a8f35187ae0cd7b3a74f.webp",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "backpacking-europe-heading-east-upload-78793cc8c68907814972": {
+          "dayId": "backpacking-europe-heading-east-bratislava-stay",
+          "title": "Bratislava",
+          "thumbnail": {
+            "key": "v1/f847cc9ec117882dcb018ec745edf1154dd6e3258ccd3e38465bbf5da7870f3a.webp",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "backpacking-europe-heading-east-upload-fbe5064abfa0b8297e80": {
+          "dayId": "backpacking-europe-heading-east-budapest-stay",
+          "title": "Budapest",
+          "thumbnail": {
+            "key": "v1/2118b7b8fd83eb38c3c0a745bce4493fc04a9b3891ab826f85ec91109086af48.webp",
+            "width": 480,
+            "height": 640
+          }
+        },
+        "backpacking-europe-heading-east-upload-2825e0c2b4c03024c2ba": {
+          "dayId": "backpacking-europe-heading-east-bratislava-stay",
+          "title": "Bratislava",
+          "thumbnail": {
+            "key": "v1/83677336ada099c1089c5504434c60b556e35eb8408de8b6ff939a8792f2db3a.webp",
+            "width": 480,
+            "height": 640
+          }
+        },
+        "backpacking-europe-heading-east-upload-70522d5ac5568a08063f": {
+          "dayId": "backpacking-europe-heading-east-budapest-stay",
+          "title": "Budapest",
+          "thumbnail": {
+            "key": "v1/81dfa99398daa070d3c71329b639758c5f15009258421d36cbb800401a0c0168.webp",
+            "width": 480,
+            "height": 640
+          }
+        },
+        "backpacking-europe-heading-east-upload-540c7d6869de54b38e39": {
+          "dayId": "backpacking-europe-heading-east-budapest-stay",
+          "title": "Budapest",
+          "thumbnail": {
+            "key": "v1/f002ec5fcdc29c10003393756d3ee3fdfe0d1b935cf31e53897aceb298de4525.webp",
+            "width": 480,
+            "height": 640
+          }
+        },
+        "backpacking-europe-heading-east-upload-fbfbdc49375a63c555f8": {
+          "dayId": "backpacking-europe-heading-east-budapest-stay",
+          "title": "Budapest",
+          "thumbnail": {
+            "key": "v1/117ab1ca5142e830966dc426c823046992c86e762edc3ab5422cb9fa290a8d36.webp",
+            "width": 480,
+            "height": 640
+          }
+        },
+        "backpacking-europe-heading-east-upload-20dd60b801a0f843cb1a": {
+          "dayId": "backpacking-europe-heading-east-krakow-stay",
+          "title": "Kraków",
+          "thumbnail": {
+            "key": "v1/3955c53911bfe9a5b39e9d92eaa42f3c7293e2f8d523d77a9aed2a73621b3331.webp",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "backpacking-europe-heading-east-upload-ed878647aaaf2ee624eb": {
+          "dayId": "backpacking-europe-heading-east-krakow-stay",
+          "title": "Kraków",
+          "thumbnail": {
+            "key": "v1/f5c9310b37e9a55511f12f1efde740d86bd07f72dd31701b037602f84f83e716.webp",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "backpacking-europe-heading-east-upload-b2e84dc4ebc74f6ad8b6": {
+          "dayId": "backpacking-europe-heading-east-bratislava-stay",
+          "title": "Bratislava",
+          "thumbnail": {
+            "key": "v1/5c34f71598c657173dd75a55366ffdfb0c82cce09750d200286bf3bca7b9b31c.webp",
+            "width": 480,
+            "height": 640
+          }
+        },
+        "backpacking-europe-heading-east-upload-ace9bc6b94bf74b94235": {
+          "dayId": "backpacking-europe-heading-east-bratislava-stay",
+          "title": "Bratislava",
+          "thumbnail": {
+            "key": "v1/c6573292735d4c7c39c1ff4b56414906b7a8d1e24b3264639e47dbaba4442ced.webp",
+            "width": 480,
+            "height": 640
+          }
+        },
+        "backpacking-europe-heading-east-upload-57c1c57376c2cd4bf408": {
+          "dayId": "backpacking-europe-heading-east-budapest-stay",
+          "title": "Budapest",
+          "thumbnail": {
+            "key": "v1/2c22ecf0cdfa6313614004e17e3ae5d05053e2a9395f68b3a0e03deb6f698bc6.webp",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "backpacking-europe-heading-east-upload-2cf49d641f3b12be728f": {
+          "dayId": "backpacking-europe-heading-east-budapest-stay",
+          "title": "Budapest",
+          "thumbnail": {
+            "key": "v1/8ddb10e27f611d686812c829c34900b44976ac17c9e8c3d44ea65dbc980d2035.webp",
+            "width": 480,
+            "height": 640
+          }
+        },
+        "backpacking-europe-heading-east-upload-74a5502276d213200e6a": {
+          "dayId": "backpacking-europe-heading-east-oradea-stay",
+          "title": "Oradea",
+          "thumbnail": {
+            "key": "v1/1500cff5d0cacc45593a550738723e6e5022b505ef87f7def9de9fd25daea8d7.webp",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "backpacking-europe-heading-east-upload-afe3bd7b6d204cf10d3d": {
+          "dayId": "backpacking-europe-heading-east-oradea-stay",
+          "title": "Oradea",
+          "thumbnail": {
+            "key": "v1/2d471e94af62339a04ea2d4a275fb0a3265d7c47fe2730be41e72038d364e349.webp",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "backpacking-europe-heading-east-upload-b1e8c4cee7cb291c6562": {
+          "dayId": "backpacking-europe-heading-east-budapest-stay",
+          "title": "Budapest",
+          "thumbnail": {
+            "key": "v1/37d31d00e79ee55fde035b5668d68dbbef490b3f8753ea2e0e794049baf93f3b.webp",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "backpacking-europe-heading-east-upload-745a0a7f4f87567dd837": {
+          "dayId": "backpacking-europe-heading-east-budapest-stay",
+          "title": "Budapest",
+          "thumbnail": {
+            "key": "v1/13cd9a0497e14528f32b977c792bd592d3366a499f82c9684a76fb9809b95f6e.webp",
+            "width": 480,
+            "height": 640
+          }
+        },
+        "backpacking-europe-heading-east-upload-ee5a0680df908e1d744b": {
+          "dayId": "backpacking-europe-heading-east-budapest-stay",
+          "title": "Budapest",
+          "thumbnail": {
+            "key": "v1/4c6095cb109c4f38e548202ed3d6415092f2ec4689c71a466202fc85676bf936.webp",
+            "width": 480,
+            "height": 640
+          }
+        },
+        "backpacking-europe-heading-east-upload-6baa0081f02a57aca4a8": {
+          "dayId": "backpacking-europe-heading-east-budapest-stay",
+          "title": "Budapest",
+          "thumbnail": {
+            "key": "v1/ff9509b8c3b94ceb9eb9b86eace640e7def9f41769e202cf7571ea62225c02b5.webp",
+            "width": 480,
+            "height": 640
+          }
+        },
+        "backpacking-europe-heading-east-upload-a1e506d0fc76386286a9": {
+          "dayId": "backpacking-europe-heading-east-sighisoara-stay",
+          "title": "Sighișoara",
+          "thumbnail": {
+            "key": "v1/8df5afad2429f85f0db74c9e0d34d7b758fc4b4dd067bea8bac4401f3841a48d.webp",
+            "width": 480,
+            "height": 640
+          }
+        },
+        "backpacking-europe-heading-east-upload-cdd665639a4516761356": {
+          "dayId": "backpacking-europe-heading-east-sighisoara-stay",
+          "title": "Sighișoara",
+          "thumbnail": {
+            "key": "v1/c1bd99389ca8ca53b5613742f5db57ff4c1711bd27415ae41e8ccc6adfdbb408.webp",
+            "width": 480,
+            "height": 640
+          }
+        },
+        "backpacking-europe-heading-east-upload-78dc9636f72389b6b6d3": {
+          "dayId": "backpacking-europe-heading-east-sighisoara-stay",
+          "title": "Sighișoara",
+          "thumbnail": {
+            "key": "v1/6fa5a0154a0197b45f8055ba43fe8732686cbe22fb571a973e2da98bfd3589de.webp",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "backpacking-europe-heading-east-upload-46b3659793602b1c2b39": {
+          "dayId": "backpacking-europe-heading-east-sighisoara-stay",
+          "title": "Sighișoara",
+          "thumbnail": {
+            "key": "v1/bf0a62616851097fe8cbfdace8d3a7b550bd8b1fd578eb7a478313e513098bb1.webp",
+            "width": 480,
+            "height": 640
+          }
+        },
+        "backpacking-europe-heading-east-upload-c74b203ff33d3bebb445": {
+          "dayId": "backpacking-europe-heading-east-brasov-stay",
+          "title": "Brașov",
+          "thumbnail": {
+            "key": "v1/5e64f435df5be6ddd796b8fd5abd102574c2a44c800f2590e5e3353b74195a2e.webp",
+            "width": 480,
+            "height": 1039
+          }
+        },
+        "backpacking-europe-heading-east-upload-6ce7d66d975bdef97864": {
+          "dayId": "backpacking-europe-heading-east-brasov-stay",
+          "title": "Brașov",
+          "thumbnail": {
+            "key": "v1/2175eeb18cab827e4e92f2de997800a458facd66b0288c8b1495b4bd61033e0e.webp",
+            "width": 480,
+            "height": 640
+          }
+        },
+        "backpacking-europe-heading-east-upload-80f05f43d77bb0d2fe17": {
+          "dayId": "backpacking-europe-heading-east-budapest-stay",
+          "title": "Budapest",
+          "thumbnail": {
+            "key": "v1/78d132070b2dd153c9600bf5656f26779d402de8acf96a9128340baebe9656c8.webp",
+            "width": 480,
+            "height": 640
+          }
+        },
+        "backpacking-europe-heading-east-upload-23b7d5cfc70f70231bbd": {
+          "dayId": "backpacking-europe-heading-east-budapest-stay",
+          "title": "Budapest",
+          "thumbnail": {
+            "key": "v1/596e51e8600d41e94647c2d80e8b3b5d14d20919cb16059727d880ce70b2cfb4.webp",
+            "width": 480,
+            "height": 640
+          }
+        },
+        "backpacking-europe-heading-east-upload-3b9e347af86a3eea49c8": {
+          "dayId": "backpacking-europe-heading-east-bratislava-stay",
+          "title": "Bratislava",
+          "thumbnail": {
+            "key": "v1/8632970fae57678489664ab127cdbeab4ae70aff4e7cdca276a02a88e6f5b507.webp",
+            "width": 480,
+            "height": 640
+          }
+        },
+        "backpacking-europe-heading-east-upload-4df1711c2634b180f971": {
+          "dayId": "backpacking-europe-heading-east-bratislava-stay",
+          "title": "Bratislava",
+          "thumbnail": {
+            "key": "v1/98a8858a646514dbce15af2dac8202bafc48596cc0e37f2f826df9d6d31f48e9.webp",
+            "width": 480,
+            "height": 640
+          }
+        },
+        "backpacking-europe-heading-east-upload-51f22a55c1425b9c8883": {
+          "dayId": "backpacking-europe-heading-east-budapest-stay",
+          "title": "Budapest",
+          "thumbnail": {
+            "key": "v1/b2b3414f75b8cb01486873c5a5e8e3ea7d77672991983c09515338f452017ffa.webp",
+            "width": 480,
+            "height": 640
+          }
+        },
+        "backpacking-europe-heading-east-upload-8098a0356c44becbdd0d": {
+          "dayId": "backpacking-europe-heading-east-budapest-stay",
+          "title": "Budapest",
+          "thumbnail": {
+            "key": "v1/4f4cb2907c48753e4c6a12a6094d0847e782211ee4e3682569ba4e915c665c05.webp",
+            "width": 480,
+            "height": 640
+          }
+        },
+        "backpacking-europe-heading-east-upload-3b69b8018247c3c1c65e": {
+          "dayId": "backpacking-europe-heading-east-budapest-stay",
+          "title": "Budapest",
+          "thumbnail": {
+            "key": "v1/1094a982b6139ff1b1d2902f4841d1b9119c708b6b87de23b9f5ebf34abe2b64.webp",
+            "width": 480,
+            "height": 640
+          }
+        },
+        "backpacking-europe-heading-east-upload-d962f895f0f32d4fe3bc": {
+          "dayId": "backpacking-europe-heading-east-budapest-stay",
+          "title": "Budapest",
+          "thumbnail": {
+            "key": "v1/cab7322e5c2ccd2fe008ea22ba64691fe0e102433f94eaa5040182680b28d465.webp",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "backpacking-europe-heading-east-upload-50989f08431ed18c3b6d": {
+          "dayId": "backpacking-europe-heading-east-budapest-stay",
+          "title": "Budapest",
+          "thumbnail": {
+            "key": "v1/23cf469cdcd5853e4a05cda5926957da80ae22e169d0bd74fdb5592a14bcb1b9.webp",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "backpacking-europe-heading-east-upload-5ae1f278a30fd74b1f84": {
+          "dayId": "backpacking-europe-heading-east-budapest-stay",
+          "title": "Budapest",
+          "thumbnail": {
+            "key": "v1/ac0a4f28275df63ffb37306644cf36de254f966d9388c0fc4d99347f2a9d46c5.webp",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "backpacking-europe-heading-east-upload-2eb140c6c31c5d12ce78": {
+          "dayId": "backpacking-europe-heading-east-budapest-stay",
+          "title": "Budapest",
+          "thumbnail": {
+            "key": "v1/3426add6e3357f05089295850e8c021c30b58c1b6a3258c756310aa081a9865f.webp",
+            "width": 480,
+            "height": 640
+          }
+        },
+        "backpacking-europe-heading-east-upload-722daf31863f12a88481": {
+          "dayId": "backpacking-europe-heading-east-budapest-stay",
+          "title": "Budapest",
+          "thumbnail": {
+            "key": "v1/92d4eb29dca888cf1bc707eac377a96c9135c63de7bbfbbd243d8f31ac8eccb0.webp",
+            "width": 480,
+            "height": 640
+          }
+        },
+        "backpacking-europe-heading-east-upload-0298ed5aeca3bf6cd04a": {
+          "dayId": "backpacking-europe-heading-east-budapest-stay",
+          "title": "Budapest",
+          "thumbnail": {
+            "key": "v1/971a0b6a8e6d2073baec6b77b8c29fe5b312019bd006695d7d044a1fac9acb3a.webp",
+            "width": 480,
+            "height": 640
+          }
+        },
+        "backpacking-europe-heading-east-upload-25de50b958299ac4dee2": {
+          "dayId": "backpacking-europe-heading-east-warsaw-stay",
+          "title": "Warsaw",
+          "thumbnail": {
+            "key": "v1/5be2e16a375f04ae880104a13bf746a0ede7b5ec5ea6a1529188c8efe6392d5f.webp",
+            "width": 480,
+            "height": 640
+          }
+        },
+        "backpacking-europe-heading-east-upload-fda7c47ae26cb500b220": {
+          "dayId": "backpacking-europe-heading-east-oradea-stay",
+          "title": "Oradea",
+          "thumbnail": {
+            "key": "v1/fae6877daf55b7b7d66458414dc3761bc884d45968b58f013b6497ac4ef0f9f7.webp",
+            "width": 480,
+            "height": 640
+          }
+        },
+        "backpacking-europe-heading-east-upload-91ffa99b46b85fb0bc43": {
+          "dayId": "backpacking-europe-heading-east-oradea-stay",
+          "title": "Oradea",
+          "thumbnail": {
+            "key": "v1/607c22e896de1bd48a7698b26bc31af465ba64711c73f7c028d02be6c598df2f.webp",
+            "width": 480,
+            "height": 640
+          }
+        },
+        "backpacking-europe-heading-east-upload-97d253778fc98a8bc6e4": {
+          "dayId": "backpacking-europe-heading-east-budapest-stay",
+          "title": "Budapest",
+          "thumbnail": {
+            "key": "v1/0a448f4ff6e4c5d5323ebfe1576c4873f40507707deaceed51c37464c7e67eba.webp",
+            "width": 480,
+            "height": 360
+          }
+        },
+        "backpacking-europe-heading-east-upload-fed7c9d68099e673c3f4": {
+          "dayId": "backpacking-europe-heading-east-bratislava-stay",
+          "title": "Bratislava",
+          "thumbnail": {
+            "key": "v1/ccc38c480a38bff0a14acaea53fddbfffb96d038213bc9e20d18ec068dba8da5.webp",
+            "width": 480,
+            "height": 640
+          }
+        },
+        "backpacking-europe-heading-east-upload-81124e5addbaf2ac7d8c": {
+          "dayId": "backpacking-europe-heading-east-budapest-stay",
+          "title": "Budapest",
+          "thumbnail": {
+            "key": "v1/8dbd796174f80fcd91ad3ef2c30bcb6c3810f5ac89fb263b0526d529f3b48dab.webp",
+            "width": 480,
+            "height": 640
+          }
+        },
+        "backpacking-europe-heading-east-upload-ef00659efbf16358f500": {
+          "dayId": "backpacking-europe-heading-east-budapest-stay",
+          "title": "Budapest",
+          "thumbnail": {
+            "key": "v1/40a372184a9d492ed0e14bed49007e515a97e481f0ace94ed5fad8dddabf827a.webp",
+            "width": 480,
+            "height": 640
+          }
+        },
+        "backpacking-europe-heading-east-upload-890d71118d4d7585de64": {
+          "dayId": "backpacking-europe-heading-east-budapest-stay",
+          "title": "Budapest",
+          "thumbnail": {
+            "key": "v1/051b0392d7300b5a5399eab46a507b14449786d882e4d737e54cdc8854fce09c.webp",
+            "width": 480,
+            "height": 640
+          }
         }
       }
     },

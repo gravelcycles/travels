@@ -12,6 +12,26 @@ are complete. The private bucket and Worker are deployed. The owner-selected ini
 The protected Pages site is live and both old public photo Releases are removed.
 Implementation state: [PHOTO_AUTH_HANDOFF.md](PHOTO_AUTH_HANDOFF.md).
 
+## Renewing the existing Wrangler authorization
+
+For an already-authorized publication, the agent starts browser OAuth; the
+owner only signs in and approves on Cloudflare. Account passwords and API
+tokens never belong in chat or repository files. A device flow avoids the
+short-lived localhost callback and works from another browser/device:
+
+```sh
+node node_modules/wrangler/bin/wrangler.js login --device --browser=false --scopes account:read user:read workers:write workers_scripts:write
+```
+
+These are the reduced scope arguments used for the existing private R2 upload
+and photo-gateway deployment, explicitly approved again for Heading East on
+1 January 2027. Do not expand to Wrangler's default permissions. Wrangler
+4.130.0 adds background access itself and rejects `offline_access` as an
+explicit scope argument. Give the owner the live verification link/code, keep
+the login process running, and check completion without printing tokens.
+Codes expire after five minutes; obtain a fresh one when needed. Do not store
+device codes in the docs. See [Wrangler login](https://developers.cloudflare.com/workers/wrangler/commands/general/#login).
+
 ## Password maintenance
 
 **No Workers Paid upgrade is needed.** The chosen-password implementation now
