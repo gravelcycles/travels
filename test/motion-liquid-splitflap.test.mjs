@@ -255,6 +255,9 @@ test('liquid-glass CSS opts out of iOS 10 Hz scroll throttle and enables full-bl
   assert.match(css, /--sheet-drag-progress/, 'Sheet drag synchronizes backdrop dimming');
   assert.match(css, /\.photo-prev\s*\{\s*justify-self:\s*start;\s*\}/, 'Left fullscreen arrow stays on the left edge');
   assert.match(css, /\.photo-next\s*\{\s*justify-self:\s*end;\s*\}/, 'Right fullscreen arrow stays on the right edge');
+  assert.match(css, /:root\[data-liquid-glass="on"\] \.photo-viewer \.photo-nav \{[\s\S]*width: 72px;[\s\S]*height: clamp\(112px, 22vh, 184px\);/, 'Desktop fullscreen L/R arrows render as prominent Liquid Glass edge capsules');
+  assert.match(css, /:root\[data-liquid-glass="on"\] \.photo-viewer \.photo-nav \.ui-icon \{[\s\S]*width: 44px;[\s\S]*height: 44px;/, 'Desktop fullscreen chevron icons stay large and legible');
+  assert.match(css, /--glass-header-bottom/, 'Floating desktop map header clearance keeps map zoom buttons uncovered');
   assert.match(css, /:root\[data-liquid-glass="on"\] \.location-pin-number \{[\s\S]*backdrop-filter:/, 'Map stop pins render as translucent Liquid Crystal');
   assert.match(css, /:root\[data-liquid-glass="on"\] \.photo-bubble::before \{/, 'Map photo bubbles carry convex glass dome highlights');
   assert.match(css, /:root\[data-liquid-glass="on"\] \.pp-pin \{[\s\S]*backdrop-filter:/, 'Map place pins render as Liquid Crystal orbs');

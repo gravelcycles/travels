@@ -76,8 +76,10 @@
         // during pinch/double-tap without stalling on a cold native decode.
         const w = entry.cssW, h = entry.cssH;
         const tx = item.delta === 0 ? pose.dx + panX : pose.dx + item.delta * (stageW + (pose.gap || 16));
-        const ty = (item.fitY || 0) + (item.delta === 0 ? panY : 0);
-        const s = (item.fitScale || 1) * (item.delta === 0 ? zoomScale : 1);
+        const baseY = item.delta === 0 && typeof pose.fitY === 'number' ? pose.fitY : (item.fitY || 0);
+        const baseScale = item.delta === 0 && typeof pose.fitScale === 'number' ? pose.fitScale : (item.fitScale || 1);
+        const ty = baseY + (item.delta === 0 ? panY : 0);
+        const s = baseScale * (item.delta === 0 ? zoomScale : 1);
         ctx.save();
         ctx.translate(cx + tx, cy + ty);
         if (s !== 1) ctx.scale(s, s);

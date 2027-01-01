@@ -20,6 +20,8 @@
     let state = {scale: 1, x: 0, y: 0}, photoId = null, ownedTransform = null;
     let pointers = new Map(), drag = null, pinch = null, nativeGesture = null, animation = null;
     let lastPoint = {x: 0, y: 0}, cachedDims = null, releaseBoost = null;
+    let movedSinceDown = false, lastClickToggle = null;
+    const nowMs = () => (root.performance?.now ? root.performance.now() : Date.now());
     const active = () => desktop.matches && dialog.open && !image.hidden && viewer.dataset.mediaType !== 'video';
     const eligible = event => active() && !event.target.closest('button, a, input, select, textarea, video, #viewer-video, #viewer-photo-feedback');
     function setBoost(on) {
@@ -31,14 +33,15 @@
       const width = Number(image.getAttribute('width')) || image.naturalWidth;
       const height = Number(image.getAttribute('height')) || image.naturalHeight;
       if (!fresh && cachedDims && cachedDims.natW === width && cachedDims.natH === height &&
-          cachedDims.rect.width === frame.clientWidth && cachedDims.rect.height === frame.clientHeight) {
+          cachedDims.clientW === frame.clientWidth && cachedDims.clientH === frame.clientHeight) {
         return cachedDims;
       }
       const rect = frame.getBoundingClientRect();
       const w = width || rect.width, h = height || rect.height;
       const fit = Math.min(rect.width / Math.max(1, w), rect.height / Math.max(1, h));
-      cachedDims = {rect, width: w * fit, height: h * fit, natW: width, natH: height};
-      return cachedDims;
+      const dims = {rect, width: w * fit, height: h * fit, natW: width, natH: height, clientW: frame.clientWidth, clientH: frame.clientHeight};
+      if (rect.width > 0 && rect.height > 0) cachedDims = dims;
+      return dims;
     }
     function point(event) {
       const {rect} = dimensions();
@@ -60,9 +63,9 @@
       animation = null;
       setBoost(false);
     }
-    function clearGesture() { pointers.clear(); drag = pinch = nativeGesture = null; setBoost(false); if (viewer.dataset.desktopPanning) delete viewer.dataset.desktopPanning; }
+    function clearGesture() { pointers.clear(); drag = pinch = nativeGesture = null; movedSinceDown = false; setBoost(false); if (viewer.dataset.desktopPanning) delete viewer.dataset.desktopPanning; }
     function reset() {
-      stopAnimation(); clearGesture(); clearDims(); state = {scale: 1, x: 0, y: 0};
+      stopAnimation(); clearGesture(); clearDims(); lastClickToggle = null; state = {scale: 1, x: 0, y: 0};
       // The mobile breakpoint listener may already have painted its transform.
       // Release only our own value regardless of matchMedia callback ordering.
       if (ownedTransform !== null && image.style.transform === ownedTransform) image.style.transform = '';
@@ -93,9 +96,14 @@
     frame.addEventListener('pointerdown', event => {
       if (!eligible(event) || event.button > 0) return;
       stopAnimation(); const current = point(event); lastPoint = current;
-      pointers.set(event.pointerId, current); frame.setPointerCapture?.(event.pointerId);
-      if (pointers.size > 1) { pinch = pair(); drag = null; }
-      else drag = {start: current, last: current, zoomed: state.scale > 1, wasPinch: false};
+      pointers.set(event.pointerId, current);
+      if (pointers.size > 1) {
+        pinch = pair(); drag = null; movedSinceDown = true;
+        frame.setPointerCapture?.(event.pointerId);
+      } else {
+        movedSinceDown = false;
+        drag = {start: current, last: current, zoomed: state.scale > 1, wasPinch: false};
+      }
       if (state.scale > 1 || pinch) event.preventDefault();
     });
     frame.addEventListener('pointermove', event => {
@@ -106,6 +114,10 @@
         zoom(state.scale * next.distance / Math.max(1, pinch.distance), pinch.center, next.center);
         pinch = next; event.preventDefault();
       } else if (drag) {
+        if (!movedSinceDown && Math.hypot(current.x - drag.start.x, current.y - drag.start.y) >= 6) {
+          movedSinceDown = true;
+          frame.setPointerCapture?.(event.pointerId);
+        }
         if (state.scale > 1) {
           render({...state, x: state.x + current.x - drag.last.x, y: state.y + current.y - drag.last.y});
           if (viewer.dataset.desktopPanning !== 'true') viewer.dataset.desktopPanning = 'true';
@@ -121,24 +133,46 @@
       pinch = null; delete viewer.dataset.desktopPanning;
       if (pointers.size === 1) {
         const remaining = [...pointers.values()][0];
-        drag = {start: remaining, last: remaining, zoomed: true, wasPinch: true}; return;
+        drag = {start: remaining, last: remaining, zoomed: true, wasPinch: true}; movedSinceDown = true; return;
       }
       const dx = drag ? current.x - drag.start.x : 0, dy = drag ? current.y - drag.start.y : 0;
-      if (event.type === 'pointerup' && active() && drag && !drag.zoomed && !drag.wasPinch && !wasPinch && state.scale === 1 && Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.2) onSwipe?.(dx < 0 ? 1 : -1);
+      if (event.type !== 'pointerup' || wasPinch || drag?.wasPinch || Math.hypot(dx, dy) >= 6) movedSinceDown = true;
+      if (event.type === 'pointerup' && active() && drag && !drag.zoomed && !drag.wasPinch && !wasPinch && state.scale === 1 && Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        movedSinceDown = true;
+        onSwipe?.(dx < 0 ? 1 : -1);
+      }
       drag = null;
     }
     for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) frame.addEventListener(type, finishPointer);
     frame.addEventListener('dragstart', event => { if (active()) event.preventDefault(); });
+    frame.addEventListener('click', event => {
+      if (!eligible(event) || movedSinceDown || (event.detail || 0) > 1) return;
+      event.preventDefault();
+      const focus = point(event);
+      const {rect, width, height} = dimensions();
+      const cover = Math.max(rect.width / Math.max(1, width), rect.height / Math.max(1, height));
+      const targetScale = state.scale > 1 ? 1 : Math.max(2.5, cover);
+      lastClickToggle = {targetScale, focus, time: nowMs()};
+      zoomAnimated(targetScale, focus);
+    });
     frame.addEventListener('dblclick', event => {
       if (!eligible(event)) return;
       event.preventDefault();
+      const now = nowMs();
+      if (lastClickToggle && now - lastClickToggle.time < 450) {
+        const pending = lastClickToggle;
+        lastClickToggle = null;
+        if (Math.abs(state.scale - pending.targetScale) > 0.01) zoomAnimated(pending.targetScale, pending.focus);
+        return;
+      }
+      lastClickToggle = null;
       const {rect, width, height} = dimensions();
       const cover = Math.max(rect.width / Math.max(1, width), rect.height / Math.max(1, height));
       zoomAnimated(state.scale > 1 ? 1 : Math.max(2.5, cover), point(event));
     });
     frame.addEventListener('wheel', event => {
       if (!eligible(event) || !event.ctrlKey && state.scale === 1) return;
-      event.preventDefault(); stopAnimation();
+      event.preventDefault(); stopAnimation(); lastClickToggle = null;
       if (nativeGesture) return; // Safari may also emit wheel events for its GestureEvent stream.
       const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? frame.clientHeight : 1;
       if (event.ctrlKey) zoom(state.scale * Math.exp(-clamp(event.deltaY * unit, -120, 120) * .01), point(event));

@@ -221,7 +221,7 @@
       // native 12 MP paint; hand back to full native <img> once zoom settles.
       const rasterForZoom = Boolean(zoomActive && swipeRaster?.isOffscreen?.());
       swipeRaster?.active((scale === 1 || rasterForZoom) && !grid);
-      swipeRaster?.pose?.({ dx, panX, panY, zoomScale: scale, gap: 16 });
+      swipeRaster?.pose?.({ dx, panX, panY, zoomScale: scale, fitY: fit.y, fitScale: fit.fit, gap: 16 });
     }
     function queueSwipe(dx, width) {
       dragOffset = dx; dragWidth = width;

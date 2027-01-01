@@ -196,17 +196,18 @@
     font-size: clamp(1.45rem, 2.2vw, 2.05rem);
   }
   :root[data-liquid-glass="on"] .day-navigator {
-    top: 112px;
+    top: var(--glass-header-bottom, 128px);
     left: 14px;
   }
   :root[data-liquid-glass="on"] .map-planning-filter {
-    top: 112px;
+    top: var(--glass-header-bottom, 128px);
   }
   :root[data-liquid-glass="on"] .route-inspector {
-    top: 172px;
+    top: calc(var(--glass-header-bottom, 128px) + 56px);
   }
   :root[data-liquid-glass="on"] .maplibregl-ctrl-top-right {
-    top: 108px;
+    top: var(--glass-header-bottom, 128px);
+    z-index: 7;
   }
 }
 
@@ -495,16 +496,27 @@
   color: #fff;
 }
 :root[data-liquid-glass="on"] .photo-viewer .photo-nav {
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
+  width: 72px;
+  height: clamp(112px, 22vh, 184px);
+  border-radius: 999px;
   align-self: center;
-  margin-inline: 14px;
+  margin-inline: 18px;
 }
 :root[data-liquid-glass="on"] .photo-viewer .photo-prev { justify-self: start; }
 :root[data-liquid-glass="on"] .photo-viewer .photo-next { justify-self: end; }
+@media (hover: hover) {
+  :root[data-liquid-glass="on"] .photo-viewer .photo-nav:hover:not(:disabled) {
+    background: linear-gradient(155deg, rgba(255, 255, 255, .28), rgba(255, 255, 255, .12));
+    border-color: rgba(255, 255, 255, .52);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .72), 0 12px 32px rgba(0, 0, 0, .44);
+  }
+}
 @media (min-width: 901px) {
-  :root[data-liquid-glass="on"] .photo-viewer .photo-nav .ui-icon { width: 26px; height: 26px; }
+  :root[data-liquid-glass="on"] .photo-viewer .photo-nav .ui-icon {
+    width: 44px;
+    height: 44px;
+    stroke-width: 2.25;
+  }
   :root[data-liquid-glass="on"] .photo-context {
     background: var(--glass-panel);
     -webkit-backdrop-filter: var(--glass-blur);
@@ -651,14 +663,24 @@
     display: inline-block;
     margin-bottom: 4px;
   }
+  :root[data-liquid-glass="on"] .photo-viewer .mobile-photo-footer > div {
+    grid-template-columns: 52px minmax(0, 1fr) 52px;
+  }
   :root[data-liquid-glass="on"] .photo-viewer #mobile-photo-prev,
   :root[data-liquid-glass="on"] .photo-viewer #mobile-photo-next {
+    width: 52px;
+    height: 52px;
     background: linear-gradient(155deg, rgba(255, 255, 255, .26), rgba(255, 255, 255, .12));
     -webkit-backdrop-filter: var(--glass-blur-dark);
     backdrop-filter: var(--glass-blur-dark);
     border: 1px solid rgba(255, 255, 255, .44);
     box-shadow: var(--glass-rim-dark), var(--glass-shadow-dark);
     color: #fff;
+  }
+  :root[data-liquid-glass="on"] .photo-viewer #mobile-photo-prev .ui-icon,
+  :root[data-liquid-glass="on"] .photo-viewer #mobile-photo-next .ui-icon {
+    width: 30px;
+    height: 30px;
   }
   :root[data-liquid-glass="on"] .photo-viewer #mobile-photo-prev:active:not(:disabled),
   :root[data-liquid-glass="on"] .photo-viewer #mobile-photo-next:active:not(:disabled) {

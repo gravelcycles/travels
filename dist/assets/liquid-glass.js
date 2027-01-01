@@ -505,6 +505,22 @@
     if (!doc?.documentElement) return null;
     let enabled = readSavedPreference(env);
     let bars = [];
+    let headerObserver = null;
+
+    function syncMapHeaderClearance() {
+      const panel = doc.querySelector?.('.map-panel');
+      const header = doc.querySelector?.('.map-header');
+      if (!panel || !header) return;
+      if (!enabled) {
+        panel.style?.removeProperty?.('--glass-header-bottom');
+        return;
+      }
+      const height = header.offsetHeight || header.getBoundingClientRect?.().height || 0;
+      if (height > 0) {
+        const top = header.offsetTop || 12;
+        panel.style?.setProperty?.('--glass-header-bottom', `${Math.ceil(top + height + 10)}px`);
+      }
+    }
 
     function syncButtons() {
       const buttons = doc.querySelectorAll ? [...doc.querySelectorAll('[data-glass-toggle]')] : [];
@@ -520,6 +536,9 @@
     function teardownBars() {
       for (const bar of bars) bar.destroy();
       bars = [];
+      headerObserver?.disconnect?.();
+      headerObserver = null;
+      syncMapHeaderClearance();
     }
 
     function mountBars() {
@@ -532,6 +551,12 @@
           const instance = attachLensBar(node, { dark, env });
           if (instance) bars.push(instance);
         }
+      }
+      syncMapHeaderClearance();
+      const header = doc.querySelector?.('.map-header');
+      if (header && typeof env.ResizeObserver === 'function') {
+        headerObserver = new env.ResizeObserver(syncMapHeaderClearance);
+        headerObserver.observe(header);
       }
     }
 

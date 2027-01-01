@@ -49,9 +49,18 @@
   off-screen neighbor and stage CSS-variable churn while zoomed, and kept the
   120 Hz `OffscreenCanvas` stage active through mobile pinch/double-tap before
   handing off to full native resolution at settle.
+- Click-zoom & arrow sizing fixes: wired desktop single-click focal zoom in/out
+  (`photo-zoom.js`) to match `#modal-photo`'s `zoom-in` cursor (while keeping
+  drag-to-pan, swipe and double-click consistent without reversing); passed
+  explicit `fitY`/`fitScale` into `photo-swipe-raster.js` so mobile 120 Hz
+  zoom never double-scales; enlarged desktop Liquid Glass `.photo-nav` L/R
+  arrows to `72px × clamp(112px, 22vh, 184px)` capsules with `44px` chevrons
+  (and `52px` / `30px` on phone); and added dynamic `--glass-header-bottom`
+  clearance in `liquid-glass.js`/`.css` so the floating desktop `.map-header`
+  never covers the map `+`/`-` zoom controls.
 - Updated `docs/OWNER_DECISIONS.md`, `docs/FRAMEWORK.md`, `docs/FEATURES.md`,
   `docs/ARRIVAL_CITY_DEMO.md`, `WIP.md` and added
-  `test/motion-liquid-splitflap.test.mjs` (all 982 tests and production build
+  `test/motion-liquid-splitflap.test.mjs` (all 983 tests and production build
   pass).
 
 ## 1 January 2027 — Approved 40 GB R2 video budget

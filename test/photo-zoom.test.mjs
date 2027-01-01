@@ -206,3 +206,44 @@ test('desktop reset never erases a mobile transform painted before its breakpoin
   assert.equal(f.image.style.transform, 'translate3d(12px,34px,0) scale(3)');
   f.resize(); assert.equal(f.image.style.transform, 'translate3d(12px,34px,0) scale(3)');
 });
+
+test('single-click zooms in at cursor and a second single-click zooms out without dragging, while drags and double-clicks stay consistent', () => {
+  const f = fixture(), focus = {x: 120, y: -40};
+  f.send('pointerdown', {clientX: 720, clientY: 410});
+  f.send('pointerup', {clientX: 720, clientY: 410});
+  f.send('click', {detail: 1, clientX: 720, clientY: 410});
+  f.tick(90);
+  assert.ok(f.controller.state().scale > 1 && f.controller.state().scale < 2.5);
+  assertSamePixel({scale: 1, x: 0, y: 0}, focus, f.controller.state());
+  f.tick(100);
+  near(f.controller.state().scale, 2.5);
+
+  // Dragging while zoomed pans and does NOT zoom out on click release.
+  f.send('pointerdown', {clientX: 600, clientY: 450});
+  f.send('pointermove', {clientX: 640, clientY: 460});
+  f.send('pointerup', {clientX: 640, clientY: 460});
+  f.send('click', {detail: 1, clientX: 640, clientY: 460});
+  f.tick();
+  near(f.controller.state().scale, 2.5);
+
+  // Clean click (no drag) zooms back out to 1x.
+  f.tick(500);
+  f.send('pointerdown', {clientX: 640, clientY: 460});
+  f.send('pointerup', {clientX: 640, clientY: 460});
+  f.send('click', {detail: 1, clientX: 640, clientY: 460});
+  f.tick();
+  near(f.controller.state().scale, 1);
+
+  // Rapid double-click (click1 -> click2 -> dblclick) completes zooming in rather than reversing it.
+  f.tick(500);
+  f.send('pointerdown', {clientX: 700, clientY: 400});
+  f.send('pointerup', {clientX: 700, clientY: 400});
+  f.send('click', {detail: 1, clientX: 700, clientY: 400});
+  f.tick(80);
+  f.send('pointerdown', {clientX: 700, clientY: 400});
+  f.send('pointerup', {clientX: 700, clientY: 400});
+  f.send('click', {detail: 2, clientX: 700, clientY: 400});
+  f.send('dblclick', {clientX: 700, clientY: 400});
+  f.tick();
+  near(f.controller.state().scale, 2.5);
+});

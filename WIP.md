@@ -38,7 +38,7 @@ Implemented on `main`:
   120 Hz `OffscreenCanvas` WebGL SDF rounded-pill refraction lens on
   `.mobile-nav` and `#day-navigator`.
 
-Verified: all **982 tests** (`npm test`) including new unit/contract coverage in
+Verified: all **983 tests** (`npm test`) including new unit/contract coverage in
 `test/motion-liquid-splitflap.test.mjs`, production build (`npm run build`),
 and CSS layout/specificity audit pass. Cleanup pass fixed: full-bleed map
 underneath detached floating Liquid Glass headers/cards/pills (with `mainMap.resize()`
@@ -60,7 +60,14 @@ attribute thrashing (preventing Liquid Glass `backdrop-filter` re-compositing
 mid-zoom), cached mobile stage geometry during pinch, skipped off-screen
 neighbor/CSS-var writes while zoomed, and kept the 120 Hz `OffscreenCanvas`
 bitmap live during active mobile pinch/double-tap before handing off to the
-full native `<img>` on settle. Live
+full native `<img>` on settle. Click-zoom and arrow sizing pass wired desktop
+single-click focal zoom in/out (matching the `zoom-in` cursor while keeping
+double-click, drag-to-pan and swipe intact), passed explicit unzoomed `fitY` /
+`fitScale` into the mobile 120 Hz stage worker so pinch/double-tap never
+double-scales, scaled desktop Liquid Glass `.photo-nav` arrows to prominent
+edge capsules (`72px × clamp(112px, 22vh, 184px)` with `44px` icons, `52px` /
+`30px` on phone), and added dynamic `--glass-header-bottom` clearance so the
+floating desktop `.map-header` never overlaps the map zoom buttons. Live
 Chrome DevTools inspection could not connect (`DevToolsActivePort` absent on
 host); physical ProMotion iPhone Safari verification remains the real test after
 publication.
