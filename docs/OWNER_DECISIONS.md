@@ -27,79 +27,48 @@ permission to erase it. An agent suggestion, passing test or prototype is not an
 owner decision. Resolve apparent conflicts from dated evidence and record which
 choice supersedes which; ask only if a consequential ambiguity remains.
 
-## 120 Hz iOS Safari motion, full Liquid Glass and split-flap arrival ticker — 1 January 2027
+## Split-flap departure board and 2.0-second arrival timing — 2 January 2027
 
-**O23 · 120 Hz ProMotion pipeline, full Liquid Glass and split-flap departure board.**
-After reviewing the iOS Safari 120 Hz `OffscreenCanvas` / scroll-controller /
-Liquid Glass techniques, the owner explicitly directed: “hmm let's try it all.
-let's try full liquid glass as well. even if it conflicts against ‘OWNER
-DECIOSNS’”, “in the day animation thingy, let's include a train ticker style
-a -> b animation a swell (the old style letterboard thingy)”, and followed up:
-“before full deploy pls have this be toggleable on-off.” This applies to shared
-code across every atlas, demo, catalog and fresh draft.
+**O23 · Solari split-flap arrival board (Liquid Glass & 120 Hz experiment scrapped).**
+On 1 January 2027 the owner explored a toggleable Liquid Glass UI, 120 Hz
+`OffscreenCanvas` motion pipeline, and mechanical split-flap arrival board.
+On 2 January 2027 the owner explicitly reversed Liquid Glass and the surrounding
+changes: “ok let's revert all of the changes since hte start of liquid glass.
+scrap the liquid glass change. just keep the timing change to the animation and
+the usage of the train board animation. deploy it and remove all liq glass code.”
+This applies to shared code across every atlas, demo, catalog and fresh draft.
 
-Toggle boundary (off by default):
+Current standing direction:
 
-- **Default off:** every fresh visitor continues to see the reviewed O22 warm
-  paper palette, solid fullscreen controls, standard 60 Hz canvas/DOM path and
-  normal arrival title.
-- **Header toggle & persistence:** desktop, phone and catalog headers include a
-  `Glass` toggle (`[data-glass-toggle]`) backed by `localStorage`
-  (`atlas-liquid-glass-v1`) and `?glass=on|off`, applied synchronously in
-  `page-entry.js` before first paint so switching never flashes (O04). Toggling
-  on/off works live without a reload, cleanly mounting or tearing down the
-  Liquid Glass surfaces, WebGL lens bars, 120 Hz `OffscreenCanvas` paths and
-  split-flap arrival board.
+- **No Liquid Glass or 120 Hz experimental layer:** all Liquid Glass styles,
+  scripts, WebGL lenses, header toggle buttons, `motion-120hz.js` and
+  `OffscreenCanvas` photo/trace overrides are removed. O22's warm-paper
+  palette, solid fullscreen photo controls, standard canvas/DOM rendering and
+  established desktop/phone layout remain the single design.
+- **2.0-second arrival route trace (updates O09):** shared arrival route
+  playback runs for **2.0 seconds** (+0.5 s from 1.5 s, retaining the 250 ms
+  arrival hold) after one direct 850 ms camera framing move.
+- **Always-on Solari split-flap arrival board & settled place plaque (`split-flap.js`):**
+  during framing and arrival in `#arrival-chapter`, sighted visitors see a
+  Solari di Udine mechanical `FROM → TO` departure board driven by one vsync
+  `requestAnimationFrame` loop and GPU-composited Web Animations API (zero
+  forced reflows, unidirectional forward drum stepping paced over ~1.6–2.2 s so
+  it spills organically into the 2.0 s route trace, European diacritic support
+  `Ș`, `Ț`, `Ó`, `Ü`, etc.), while `#arrival-title` retains the accessible text
+  and reduced motion settles immediately without flipping. Once arrival settles
+  (`stay` / `explore`), the destination keeps that Solari look and FLIP-glides
+  into the settled place slot (`#arrival-ticker` on desktop and
+  `#mobile-day-ticker` inside `.mobile-day-summary` on phone, while
+  `#mobile-day-title` stays accessible); Replay arrival plays the departure
+  board again.
 
-Supersessions (when toggled on) and preserved boundaries:
-
-- **Full Liquid Glass supersedes** O22's solid full-screen photo controls and
-  the 16 October “never translucent” / no-glass-button constraint across
-  headers, floating map chrome, fullscreen photo controls, sheets, dialogs and
-  catalog cards. Controls keep readable contrast, 44 px phone targets, ≥12 px
-  text, hover-only pointer states (`@media (hover: hover)`) and keyboard focus.
-- **120 Hz ProMotion pipeline:** ref-counted booster (`motion-120hz.js`) runs
-  only during active animations/drags and never while idle; route traces
-  (`arrival-chapter.js` / `opening-route.js`), the mobile fullscreen photo
-  stage (`photo-swipe-raster.js` + `mobile-ux.js`) and floating navigation
-  lenses (`liquid-glass.js`) use worker `OffscreenCanvas` presentation where
-  supported, with automatic 2D/CSS/native fallback and unchanged privacy,
-  48 MB raster bounds and `prefers-reduced-motion: reduce` support.
-- **Split-flap arrival ticker & settled place plaque (`split-flap.js`):** during
-  framing and arrival in `#arrival-chapter`, sighted visitors see a realistic
-  Solari di Udine mechanical `FROM → TO` departure board driven by a single
-  vsync `requestAnimationFrame` loop and GPU-composited Web Animations API
-  (recessed module wells, single-card 180° 3D hinged flaps with zero forced
-  reflows, unidirectional drum stepping scaled to alphabet distance paced over
-  ~1.6–2.2 s so it spills organically into the 2.0 s route trace per 2 January
-  2027 owner direction, and European diacritic support `Ș`, `Ț`, `Ó`, `Ü`, etc.),
-  while `#arrival-title` retains the accessible text and reduced motion settles
-  immediately without flipping. Once arrival settles (`stay` / `explore`), the
-  destination place name keeps that same final Solari split-flap look and
-  physically FLIP-glides from the right side of `FROM → TO` into the settled
-  place slot (in `#arrival-chapter` on desktop and `#mobile-day-ticker` inside
-  `.mobile-day-summary` on phone, while `#mobile-day-title` stays accessible);
-  Replay arrival plays the departure board again (owner follow-up, 1 January 2027).
-- **Floating title clearance in route & map framing (2 January 2027):** when
-  Liquid Glass floats `.map-header` / `.mobile-header` over the full-bleed map,
-  both `arrival-chapter.js` `routePadding()` and `app.js` `mapPadding()` include
-  the floating title bar's actual rendered height plus endpoint-label clearance
-  so the start stop and northernmost markers are never cut off beneath the title.
-- **Classic map markers retained:** per owner preference (1 January 2027), map
-  stop signposts, photo bubbles, curated place pins and rail/photo dots keep
-  their original crisp solid styling even when Liquid Glass is toggled on
-  (preserving map readability and avoiding per-marker GPU `backdrop-filter`
-  overhead).
-
-Acceptance: check desktop and 390 × 844 phone across Switzerland–Italy, Heading
-East, a demo, the catalog and a fresh draft — Liquid Glass surfaces and
-floating lens bars render cleanly without blocking clicks or console errors;
-selecting a stop triggers the split-flap `FROM → TO` board and `OffscreenCanvas`
-route trace; fullscreen photo controls stay legible over bright/dark photos;
-reduced motion removes flipping/shader motion; all unit/contract tests pass.
-Physical ProMotion iPhone 120 Hz cadence requires on-device Safari testing
-after publication and is not certified by desktop headless checks. Contract:
-[FRAMEWORK](FRAMEWORK.md#120-hz-motion-liquid-glass-and-split-flap-ticker--1-january-2027).
+Acceptance: check desktop and phone across Switzerland–Italy, Heading East, a
+demo, the catalog and a fresh draft — zero Liquid Glass or 120 Hz assets or
+toggles remain; selecting a stop frames the route cleanly beneath the classic
+header, plays the 2.0 s route trace while the split-flap `FROM → TO` board
+clatters into place, and glides the destination into the settled plaque;
+reduced motion settles without flipping; all unit/contract tests pass.
+Contract: [FRAMEWORK](FRAMEWORK.md#split-flap-arrival-board--2-january-2027).
 
 ## Feel and finish — 11 November 2026
 
@@ -526,7 +495,7 @@ owns the compact-group rule; this extends O07 without changing trip facts.
 | O06 · Map hierarchy | The map is the main experience. The opening has one “Explore the journey” action that enters the whole-trip map, with no separate Whole trip map button (owner, 11 October 2026); an unmapped draft retains one day/stop-list fallback. The whole-trip map has no selected day/stop; see the [16 October correction](#unselected-map-opening--16-october-2026). On the first map reveal, trace the full visible route from start to end over three seconds on desktop and phone (owner, 12 October 2026: “do a 3 second animation where you trace through the full roout from start to end”). Keep the whole route framed; direct day/photo links retain direct entry, input interrupts the trace, and reduced motion shows the completed overview. This replaces the old opening camera drift and does not re-enable full-trip Replay. The opening action stays visible from first load at every description length: scroll the full content above a separate bottom action row (owner-approved follow-up, 11 October 2026). Keep terrain legible but routes dominant; preserve transport colors/patterns during selection and match the key. Settlement labels stay readable above routes; road labels/shields stay below. On overlapping confirmed/TBD corridors, solid routes stay continuous in overview; TBD gaps must not paint a continuous casing over another route. Selected-day and explicit leg previews retain foreground priority. Credits start collapsed but remain accessible. | Check the single opening action on desktop/phone for the reference, demo and populated fresh draft: it reveals a three-second itinerary-order trace, then the complete whole-trip map without a selected event or day arrival; direct day/photo links still bypass the opening and select their target. Choose the first and another event, then return to All days/stops: clear selection again. From overview the next arrow selects the first event, including a single-event trip. The owner reported later on 12 October that mobile “starts and then flashes to show the full map”; automatic browser/map resizing and delayed source redraws must preserve the same three-second trace, while deliberate input still interrupts. Check those events during playback, slow map readiness, interruption, reduced motion, no-route drafts and separate group legs without invented connecting lines. Check long copy, 320/390px, short landscape and enlarged text: the button stays within the viewport while all copy remains reachable by touch and keyboard. Inspect intersections and coincident solid/TBD lines in both source orders, overview, selected days and close zoom (23 October 2026 owner overlap correction); desktop travel-row hover/focus highlights only that leg without a click action, popup or camera jump. Phone route taps select without desktop tooltips. [Journey workflow](../JOURNEY_WORKFLOW.md#map-location-labels). |
 | O07 · Map markers | Use the reviewed upright signposts, quiet grouped/repeat dots and compact linked hover/focus previews. Before switching the displayed day/stop, close its map popups and hover previews and cancel pending opens; an old popup must not remain over the next map. No sideways/upside-down balloons or large leader-line clutter. Intermediate rail dots are small; each train leg's endpoints are larger. Overview shows endpoints, not intermediate stations. Signpost stems meet the orange endpoint ring's top. | Open a map popup, switch day/stop through the day list, previous/next and photo navigation, and check that it closes before the new map appears. Rapid transitions must not reopen stale previews. Check route/label/control collisions; dots appear after their route lines and stale pending markers cannot leak into another view. [Location labels](LOCATION_LABELS.md). |
 | O08 · Phone navigation | Keep the map-led day/stop screen, persistent header and one bottom event picker. Use one resting date/title card with one Photos action and contextual Places; arrival controls belong in that card. Photos opens that event's grid. Ordinary fullscreen photo browsing is a continuous camera roll across all visible journey photos in event/album order, including city/day boundaries; explicit Places collections retain their scope. Use clear previous/next photo arrows and distinct city/day jumps. The fullscreen top-left control says “Back”. Back and pull-down return to the preceding screen: photo → presenting grid, grid → its prior screen, or direct photo → its presenting map/story/Places surface (owner follow-up, 12 October 2026). Browser Back/Forward follow those same layers and preserve grid scroll/selection. Keep the presenting grid mounted beneath its photo throughout dismissal; no map, blank-frame or thumbnail-reload flash (owner follow-up, 12 October 2026). On return to a map, preserve its previous zoom, center and scope for the same event; direct cross-event browsing keeps the current event on the presenting surface. Large photos, responsive swipe/pinch, animated double-tap and deliberate pull-up location remain. Pulling an unzoomed photo downward follows the finger and dismisses fullscreen; short/cancelled pulls return it to place (owner, 12 October 2026). Open location details collapse first, and zoomed drags still pan. The [16 October photo correction](#fullscreen-photo-controls-and-focal-zoom--16-october-2026) adds right-aligned Comments with Share immediately to its left, a top-right Close control, tap-to-hide/restore all photo chrome and full-viewport focal zoom. | Manually pan/zoom, open a photo or grid, then close/Back: the same-event map camera must be unchanged. Swipe across event boundaries in both directions; verify photo arrows, distinct city/day jumps, empty-event skipping and bounded journey ends. Closing location stays closed through swipes/grid round trips; zoomed drags pan the photo. Check downward dismissal and snap-back, pinch/multitouch cancellation, location-first collapse and map-camera return; keep “Back” and the top-right Close visible whenever photo chrome is shown; check tap-to-restore controls and reduced motion. Verify grid → photo → pull/Back → same grid, a second Back to the presenting screen, direct map/story entry, and browser Back/Forward. Check All days, Back/Forward, Escape, 320/390 px and landscape. Desktop retains its left list, without a second day picker. No stray orange pointer-focus rings; keyboard focus stays visible. |
-| O09 · Replay and arrival | Full-trip Replay is disabled across every atlas, demo and draft, on desktop and phone (owner, 11 October 2026). Remove its entry/resume actions and keep the player and Studio chapter editor inaccessible; retain existing chapter data. Arrival → city keeps a steady, readable route and visible moving marker, particularly on north–south legs. Day/stop navigation frames the route in one direct move (clearing any floating Liquid Glass title header above and arrival card below, 2 January 2027), holds the camera still during the 2.0-second trace (increased +0.5 s from 1.5 s per owner direction, 2 January 2027) and 0.25-second arrival hold, then settles into the city; retain the plain orange circle. After completion or Skip to city, keep the selected event’s routes active in their transport colors, normal selected width and full opacity; only other events stay quiet (owner, 3 November 2026: “keep the current route live … and colored”). This supersedes fading/thinning the current route on entering the city and applies to Replay arrival, reduced motion and subsequent map returns across every atlas. Mobile must match desktop route clarity with the same leg, stroke and marker visibility (owner correction and comparison follow-up, 11 October 2026). | No full-trip Replay action or playback through navigation/history, and no Replay map/autoplay initialization. Compare the same north–south and wide leg on desktop and phone: full geometry, both endpoint labels and the circle stay clear of UI and stationary signposts; delayed route loading cannot obscure travel or raise false map errors. Day/stop navigation and Replay arrival still work for a rest event and a multi-leg event, with cancellation and reduced motion. After completion, skipping, repeating, reduced motion and returning from photos, selected routes retain their transport colors/patterns, foreground width and full opacity; other days remain quiet, TBD gaps remain clear and route inspection still works. City framing includes nearby photos and assigned marked places using the documented boundary/radius rules. [Arrival contract](ARRIVAL_CITY_DEMO.md). |
+| O09 · Replay and arrival | Full-trip Replay is disabled across every atlas, demo and draft, on desktop and phone (owner, 11 October 2026). Remove its entry/resume actions and keep the player and Studio chapter editor inaccessible; retain existing chapter data. Arrival → city keeps a steady, readable route and visible moving marker, particularly on north–south legs. Day/stop navigation frames the route in one direct move, holds the camera still during the 2.0-second trace (increased +0.5 s from 1.5 s per owner direction, 2 January 2027) and 0.25-second arrival hold, then settles into the city; retain the plain orange circle. After completion or Skip to city, keep the selected event’s routes active in their transport colors, normal selected width and full opacity; only other events stay quiet (owner, 3 November 2026: “keep the current route live … and colored”). This supersedes fading/thinning the current route on entering the city and applies to Replay arrival, reduced motion and subsequent map returns across every atlas. Mobile must match desktop route clarity with the same leg, stroke and marker visibility (owner correction and comparison follow-up, 11 October 2026). | No full-trip Replay action or playback through navigation/history, and no Replay map/autoplay initialization. Compare the same north–south and wide leg on desktop and phone: full geometry, both endpoint labels and the circle stay clear of UI and stationary signposts; delayed route loading cannot obscure travel or raise false map errors. Day/stop navigation and Replay arrival still work for a rest event and a multi-leg event, with cancellation and reduced motion. After completion, skipping, repeating, reduced motion and returning from photos, selected routes retain their transport colors/patterns, foreground width and full opacity; other days remain quiet, TBD gaps remain clear and route inspection still works. City framing includes nearby photos and assigned marked places using the documented boundary/radius rules. [Arrival contract](ARRIVAL_CITY_DEMO.md). |
 | O10 · Editorial restraint | Blank stories/taglines are valid. No generated “stayed here” or “In one place” filler. Optional authored taglines are italic; story paragraphs survive saving. First album photo is the event preview; journey cover is a separate choice. Keep technical/prototype explanations out of the story. | Preview deliberately blank and authored fields after save/rebuild; opening a day's lead starts at photo 1. Do not revive the retired independent daily lead picker. Keep research/uncertainty in provenance with only useful factual context in public copy. |
 | O11 · Creator safety | Save locally works without a required Preview/Check step. Unpublished drafts autosave and recover after reload; saved/draft differences are readable, discard is recoverable, and real conflicts require field choices. Do not lose edits to background updates. All non-trashed photos show; there is no Hide feature. | Test reload recovery, save, preview, independent/concurrent edits and failed save. Trash stays deleted until an explicit restore; never interpret removal of Hide as restoring Trash. New editable features use this same recovery/save flow; see the [Studio photo checks](#studio-photo-editing--12-october-2026). |
 | O12 · Route quality | Follow the mode's physical network, using GPX when available and reviewed reconstruction otherwise. Straight lines are temporary guides, not completed route work. Exact network alignment does not prove a booked service. Preserve reviewed overrides and durable anchors; endpoint-only edits preserve the rest of the line. | Inspect every supplied leg at close zoom, regenerate without losing edits, and prepare local mode data for Studio proposals. Missing sources stay explicit; do authorized research instead of returning a finished-looking endpoint sketch. [Route workflow](../ROUTE_GEOMETRY_WORKFLOW.md). |

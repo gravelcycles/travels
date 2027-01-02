@@ -1,5 +1,17 @@
 # Changelog
 
+## 2 January 2027 — Remove Liquid Glass & 120 Hz experiment; keep 2.0 s arrival timing and Solari train board
+
+- Reverted all Liquid Glass and 120 Hz `OffscreenCanvas` changes back to the
+  pre-Liquid-Glass O22 baseline (`1e18a9a`) and deleted `liquid-glass.js`,
+  `liquid-glass.css`, `motion-120hz.js`, header `[data-glass-toggle]` buttons,
+  and experimental test fixtures while preserving Heading East's clip chronology
+  and Places refresh.
+- Kept the 2.0-second arrival route trace (+0.5 s from 1.5 s) and enabled the
+  Solari di Udine mechanical split-flap `FROM → TO` departure board and settled
+  place plaque (`split-flap.js`, `arrival-chapter.css`) directly across every
+  atlas, demo and fresh draft ([O23](docs/OWNER_DECISIONS.md#split-flap-departure-board-and-20-second-arrival-timing--2-january-2027)).
+
 ## 2 January 2027 — Floating title clearance in arrival framing, +0.5 s route trace, and longer split-flap board
 
 - Included the floating Liquid Glass `.map-header` / `.mobile-header` height

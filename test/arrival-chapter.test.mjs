@@ -65,17 +65,6 @@ test('arrival padding clears the overlay and endpoint labels without counting th
     assert.ok(height-phone.top-phone.bottom>=60);
     assert.ok(width-phone.left-phone.right>=224);
   }
-  // Floating Liquid Glass title header above the map must be included in top
-  // padding so the start stop and its Start label never hide behind the title.
-  const fullBleed={top:0,bottom:840,width:760,height:840};
-  const withHeader=routePadding(fullBleed,{top:736,bottom:822},{top:12,bottom:136});
-  assert.equal(withHeader.top,200,'Floating title header height + 64 px endpoint clearance');
-  assert.equal(withHeader.bottom,168);
-  assert.ok(fullBleed.height-withHeader.top-withHeader.bottom>=400);
-  // Short viewport with both floating header and bottom card still preserves usable route height.
-  const tight={top:0,bottom:320,width:390,height:320};
-  const tightPad=routePadding(tight,{top:210,bottom:310},{top:8,bottom:80});
-  assert.ok(tight.height-tightPad.top-tightPad.bottom>=60);
 });
 
 test('multi-stage camera preparation waits for all moves and cancels the remaining stages',()=>{

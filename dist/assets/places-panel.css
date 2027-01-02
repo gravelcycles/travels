@@ -205,12 +205,11 @@
 .pp-pin>svg { width:20px; height:20px; }
 .pp-pin-sight { background:#477155; }
 .pp-pin-cluster { background:#274e40; font:600 14px var(--font-ui); }
-.pp-pin.is-selected { z-index:8; outline:3px solid #264b3f; outline-offset:3px; }
-@media(hover:hover) { .pp-pin:hover { z-index:9; } }
+.pp-pin.is-selected { z-index:4; outline:3px solid #264b3f; outline-offset:3px; }
+@media(hover:hover) { .pp-pin:hover { z-index:5; } }
 .pp-pin-label { position:absolute; display:none; left:50%; top:calc(100% + 9px); transform:translateX(-50%); padding:7px 10px; border-radius:7px; border:1px solid #dce3d5; background:#fffef8; color:#25483e; box-shadow:0 3px 10px #1c392220; font:550 12px/1.35 var(--font-ui); max-width:180px; width:max-content; }
 .pp-pin:focus-visible .pp-pin-label,.pp-pin.is-selected .pp-pin-label { display:block; }
 @media(hover:hover) { .pp-pin:hover .pp-pin-label { display:block; } }
-.maplibregl-popup { z-index:20; }
 .pp-cluster-popup .maplibregl-popup-content { padding:19px 12px 10px; border-radius:14px; color:#153238; background:#fbfaf6; box-shadow:0 8px 35px #12352230; }
 .pp-cluster-popup .maplibregl-popup-close-button { min-width:44px; min-height:44px; font-size:21px; }
 .pp-cluster-chooser>strong { display:block; font-size:12px; font-weight:600; padding:0 28px 10px 5px; }

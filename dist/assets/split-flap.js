@@ -243,7 +243,6 @@
     if (Math.hypot(dx, dy) < 2 && Math.abs(scaleX - 1) < 0.02 && Math.abs(sy - 1) < 0.02) return null;
     if (typeof targetEl.animate !== 'function') return null;
 
-    const releaseBoost = env.JOURNEY_ATLAS_120HZ?.acquireBoost?.() || null;
     targetEl.classList.add('is-gliding');
     const anim = targetEl.animate([
       { transformOrigin: 'top left', transform: `translate3d(${dx}px, ${dy}px, 0) scale(${scaleX}, ${sy})` },
@@ -258,7 +257,6 @@
       if (done) return;
       done = true;
       targetEl.classList.remove('is-gliding');
-      releaseBoost?.();
       onCancel?.(finish);
     };
     const cancel = () => {
@@ -276,7 +274,6 @@
     let lastKey = '';
     let lastKind = '';
     let statusLabelEl = null;
-    let releaseBoost = null;
     let cancelGlide = null;
     const activeGhosts = new Set();
 
@@ -297,8 +294,6 @@
       for (const cell of cells) cancelTileAnims(cell);
       clearTransients();
       if (container?.dataset) delete container.dataset.flipping;
-      releaseBoost?.();
-      releaseBoost = null;
     }
 
     function clear() {
@@ -343,7 +338,7 @@
     }
 
     // Single vsync-locked rAF loop drives every column without setTimeout storms
-    // or forced reflows, keeping MapLibre + Liquid Glass silky smooth.
+    // or forced reflows, keeping MapLibre animations smooth.
     function runDrumCascade(allCells, { reducedMotion = false, compact = false } = {}) {
       if (reducedMotion || typeof env.requestAnimationFrame !== 'function') {
         for (const cell of allCells) setInstant(cell, cell.target);
@@ -374,7 +369,6 @@
       if (!tracks.length) return;
 
       if (container?.dataset) container.dataset.flipping = 'true';
-      releaseBoost = env.JOURNEY_ATLAS_120HZ?.acquireBoost?.() || null;
 
       function tick(frameNow) {
         rafId = null;
@@ -398,10 +392,8 @@
         }
         if (remainingTracks > 0) {
           rafId = env.requestAnimationFrame(tick);
-        } else {
-          if (container?.dataset) delete container.dataset.flipping;
-          releaseBoost?.();
-          releaseBoost = null;
+        } else if (container?.dataset) {
+          delete container.dataset.flipping;
         }
       }
 

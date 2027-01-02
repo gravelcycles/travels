@@ -170,23 +170,16 @@ uses the existing album-order overrides, with no shared renderer change.
 | Update checkpoints and message drafts | Agent-operated live-site baseline, stable-ID new-trip/photo counts by city/stop, compact manual WhatsApp text, trip-specific frozen drafts and acknowledgments, per-trip status and recoverable local history | Select a trip when multiple are published; combined `--all` is explicit. Sharing one trip leaves others pending and preserves the original baseline. Demos/drafts/local-only/trashed photos excluded. Prepare/copy never acknowledges or sends. No Studio UI or provider integration | update-inventory, update-public-snapshot, update-announcements; [workflow](UPDATE_ANNOUNCEMENTS.md) |
 | Reproducible delivery | Validated generation, cache-busted assets, Pages CI, bounded orphan-deployment recovery/retry and public verification | Reviewed published sources; no private originals/network fetch needed for site build; GitHub service failures remain visible | build-site, Pages workflow, recover-pages |
 
-The **1 January 2027 120 Hz, Liquid Glass and split-flap pass**
-([O23](OWNER_DECISIONS.md#120-hz-ios-safari-motion-full-liquid-glass-and-split-flap-arrival-ticker--1-january-2027))
-is **toggleable on/off** from the desktop, phone and catalog headers (and
-`?glass=on|off`, persisted in `localStorage`, **off by default** so fresh
-visitors see the classic O22 experience). When toggled on across any atlas,
-demo, catalog or fresh draft: route traces (opening 3 s and arrival 2.0 s) and
-the mobile fullscreen photo stage upgrade to 120 Hz `OffscreenCanvas` workers
-where supported (with automatic 2D/native fallback), bottom sheet drags acquire
-the ref-counted ProMotion boost and velocity-aware dismiss, full Liquid Glass
-frosted surfaces and an interactive 120 Hz WebGL pill lens wrap headers,
-floating map chrome, fullscreen photo controls, sheets, dialogs and catalog
-cards, and the day/stop arrival card displays an authentic Solari di Udine
-mechanical split-flap `FROM → TO` departure board while traveling (single-card
-180° 3D hinged flaps with dynamic shadows, gravity rebound and real drum
-stepping), then FLIP-glides the destination tiles into the settled place-name
-plaque (`#arrival-ticker` on desktop, `#mobile-day-ticker` on phone) keeping the
-same final Solari look (settling immediately under reduced motion).
+The **2 January 2027 split-flap departure board and arrival timing update**
+([O23](OWNER_DECISIONS.md#split-flap-departure-board-and-20-second-arrival-timing--2-january-2027))
+applies across every atlas, demo and fresh draft on the classic O22 warm-paper
+design (the 1 January Liquid Glass and 120 Hz experiment was removed): the
+day/stop arrival card displays a Solari di Udine mechanical split-flap
+`FROM → TO` departure board while traveling (~1.6–2.2 s drum cascade spilling
+naturally into the 2.0-second route trace), then FLIP-glides the destination
+tiles into the settled place-name plaque (`#arrival-ticker` on desktop,
+`#mobile-day-ticker` on phone) while keeping `#arrival-title` and
+`#mobile-day-title` accessible and settling immediately under reduced motion.
 
 The **11 November feel and finish pass** ([O22](OWNER_DECISIONS.md#feel-and-finish--11-november-2026))
 applies to every atlas, demo and draft through shared `feel.css` and tokens:

@@ -190,7 +190,6 @@ button { color: inherit; }
 .progressive-image { filter: blur(16px); opacity: 0.86; transition: filter 650ms ease, opacity 650ms ease, transform 220ms ease; }
 .progressive-image.is-loaded { filter: blur(0); opacity: 1; }
 #modal-photo { filter:none; opacity:1; transition:none; }
-.photo-dialog[open] #modal-photo { will-change:transform; }
 #modal-photo[data-photo-state]:not([data-photo-state="ready"]) { visibility:hidden; }
 @keyframes photo-resolve {
   from { opacity: 0; filter: blur(16px); }
@@ -638,8 +637,7 @@ html[data-input-mode="pointer"] :focus:not(:is(input, textarea, [contenteditable
 .day-row.route-preview { box-shadow:inset 3px 0 #167e97; }
 .day-row.route-preview .day-index { background:#167e97; color:#fff; border-color:#167e97; }
 @media(max-width:900px),(pointer:coarse) { .location-pin { width:44px; } }
-.map-place-card { position:absolute; z-index:18; width:216px; max-width:calc(100% - 16px); max-height:calc(100% - 16px); padding:12px 12px 6px; overflow:auto; border:1px solid #fff9; border-radius:14px; background:rgba(251,252,250,.97); color:#153238; box-shadow:0 4px 20px #15323824,0 1px 4px #15323814; font-size:12px; }
-.maplibregl-popup { z-index:20; }
+.map-place-card { position:absolute; z-index:7; width:216px; max-width:calc(100% - 16px); max-height:calc(100% - 16px); padding:12px 12px 6px; overflow:auto; border:1px solid #fff9; border-radius:14px; background:rgba(251,252,250,.97); color:#153238; box-shadow:0 4px 20px #15323824,0 1px 4px #15323814; font-size:12px; }
 .map-place-card > strong { display:block; padding-right:24px; font-size:13px; font-weight:650; line-height:1.3; }
 .map-place-meta { display:block; margin-top:3px; padding-right:18px; color:#52696e; font-size:12px; line-height:1.4; }
 .map-place-close { position:absolute; right:4px; top:3px; width:28px; height:28px; padding:0; border:0; border-radius:50%; background:transparent; color:#52696e; font-size:18px; cursor:pointer; }
@@ -711,7 +709,6 @@ html[data-input-mode="pointer"] :focus:not(:is(input, textarea, [contenteditable
   .photo-stage > .photo-next { justify-self: end; }
   .photo-viewer[data-media-type="photo"] #viewer-photo-frame { touch-action: none; }
   .photo-viewer[data-media-type="photo"] #modal-photo { cursor: zoom-in; user-select: none; -webkit-user-drag: none; transform-origin: center; }
-  .photo-viewer[data-media-type="photo"][data-over-backdrop="true"] #modal-photo { cursor: default; }
   .photo-viewer[data-desktop-zoomed="true"] #modal-photo { cursor: grab; }
   .photo-viewer[data-desktop-panning="true"] #modal-photo { cursor: grabbing; }
 }

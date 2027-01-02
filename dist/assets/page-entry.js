@@ -3,15 +3,6 @@
   // Run in the head, before any page chrome can paint. Keep layout measurable
   // while the view and access controllers independently resolve initial state.
   const root = document.documentElement, pending = new Set(['view', 'access']), entryScript = document.currentScript;
-  if (root?.dataset) {
-    try {
-      const qGlass = new URLSearchParams(location.search).get('glass');
-      if (qGlass === 'on' || qGlass === 'off') localStorage.setItem('atlas-liquid-glass-v1', qGlass);
-      root.dataset.liquidGlass = localStorage.getItem('atlas-liquid-glass-v1') === 'on' ? 'on' : 'off';
-    } catch {
-      root.dataset.liquidGlass = 'off';
-    }
-  }
   root.classList.add('page-starting');
   const style = document.createElement('style');
   style.textContent = `html.page-starting{background:#f4f1ea}html.page-starting body *{visibility:hidden!important}html.page-starting dialog::backdrop{visibility:hidden!important}html.page-starting #page-entry,html.page-starting #page-entry *{visibility:visible!important}#page-entry{position:fixed;inset:0;z-index:2147483647;display:grid;place-content:center;gap:16px;padding:32px;background:#f4f1ea;color:#153238;font:16px/1.6 system-ui,sans-serif;text-align:center}#page-entry[hidden]{display:none!important}#page-entry p{margin:0}#page-entry button{font:inherit;padding:12px 20px;border:1px solid #728b86;border-radius:8px;background:#235c56;color:white;cursor:pointer}`;

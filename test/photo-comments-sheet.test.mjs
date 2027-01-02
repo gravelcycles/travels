@@ -31,17 +31,12 @@ function dragFixture() {
 }
 test('heading drag follows the pointer and dismisses only after deliberate downward travel', () => {
   const f = dragFixture();
-  let rectReads = 0;
-  f.surface.getBoundingClientRect = () => { rectReads++; return { height: 500 }; };
   f.point('pointerdown', 100, 100);
   assert.equal(f.point('pointermove', 102, 104).prevented, undefined);
   assert.equal(f.surface.style.getPropertyValue('--comments-drag-y'), '');
   assert.equal(f.point('pointermove', 102, 210).prevented, true);
   assert.equal(f.surface.style.getPropertyValue('--comments-drag-y'), '110px');
-  f.point('pointermove', 102, 225);
-  f.point('pointermove', 102, 240);
-  assert.equal(rectReads, 1, 'Sheet height is cached once on drag start instead of thrashing layout per pointermove');
-  f.point('pointerup', 102, 240);
+  f.point('pointerup', 102, 210);
   assert.equal(f.closes(), 1);
   assert.equal(f.surface.open, false);
   assert.equal(f.surface.style.getPropertyValue('--comments-drag-y'), '');

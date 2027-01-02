@@ -38,7 +38,7 @@
     let locationFoot = 84, viewerHeight = 0, locationWidth = 0, locationStageHeight = 0;
     let mediaHead = 0, mediaFoot = 0, chromeHead = 0, chromeFoot = 0;
     let locationAnimating = false, revealDragging = false, locationVisualHeight = null;
-    let dragOffset = 0, dragWidth = 0, swipeOffset = 0, pendingSwipeOffset = null;
+    let dragOffset = 0, dragWidth = 0, swipeOffset = 0;
     let replayState = null;
     let overlay = null, overlayDepth = 0, afterDismiss = null;
     const overlayScrolls = new Map();
@@ -52,13 +52,9 @@
     for (const node of [img,...neighbors.map(item=>item.node)]) node.addEventListener('load',()=>{
       const ratio=node.naturalWidth/node.naturalHeight;
       if(ratio>0)mediaRatios.set(node,ratio);
-      if(enabled() && dialog.open && !grid && !viewer.classList.contains('is-swipe-settling'))transform(swipeOffset,locationWidth || stage.clientWidth);
+      if(enabled() && dialog.open && !grid)transform(swipeOffset,locationWidth || stage.clientWidth);
     });
-    let swipeRaster = null, rasterInitialized = false, releaseMotionBoost = null, zoomActive = false, cachedStageRect = null;
-    function setMotionBoost(on) {
-      if (on && !releaseMotionBoost) releaseMotionBoost = root.JOURNEY_ATLAS_120HZ?.acquireBoost?.() || null;
-      else if (!on && releaseMotionBoost) { releaseMotionBoost(); releaseMotionBoost = null; }
-    }
+    let swipeRaster = null, rasterInitialized = false;
     function initSwipeRaster() {
       if (rasterInitialized || !enabled()) return;
       rasterInitialized = true;
@@ -66,10 +62,7 @@
         enabled:()=>enabled() && dialog.open && !grid,
         preview:node=>neighbors.find(neighbor=>neighbor.node === node)?.photo?.blur || '',
         moving:()=>Boolean(gesture?.axis === 'x' || swipeOffset || viewer.classList.contains('is-swipe-settling'))});
-      if (swipeRaster) {
-        swipeRaster.register(img, 0);
-        neighbors.forEach(neighbor => swipeRaster.register(neighbor.node, neighbor.delta));
-      }
+      if (swipeRaster) [img, ...neighbors.map(neighbor => neighbor.node)].forEach(node => swipeRaster.register(node));
     }
     initSwipeRaster();
     function snapshot() {
@@ -199,38 +192,18 @@
       const fittedWidth = Math.min(width,Math.max(1,height-mediaHead-foot)*ratio);
       return {width:fittedWidth,height:fittedWidth/ratio,fit:fittedWidth/Math.max(1,fullWidth),y:(mediaHead-foot)/2};
     }
-    function transform(dx = 0, width = locationWidth || stage.clientWidth, { skipWorkerPose = false } = {}) {
+    function transform(dx = 0, width = stage.clientWidth) {
       swipeOffset = dx;
       const zoomed = String(scale > 1);
       if (viewer.dataset.zoomed !== zoomed) viewer.dataset.zoomed = zoomed;
       const fit = mediaFit();
       img.style.transform = `translate3d(${dx + panX}px,${panY + fit.y}px,0) scale(${scale * fit.fit})`;
-      swipeRaster?.setSlotFit?.(img, fit.y, fit.fit);
-      // Avoid thrashing stage custom properties and off-screen neighbor styles
-      // on every zoom/pan frame while zoomed in.
-      if (scale === 1 || dx !== 0) {
-        const fitScaleStr = `${fit.fit}`, fitYStr = `${fit.y}px`, dxStr = `${dx}px`;
-        if (stage.style.getPropertyValue?.('--photo-fit-scale') !== fitScaleStr) stage.style.setProperty('--photo-fit-scale', fitScaleStr);
-        if (stage.style.getPropertyValue?.('--photo-fit-y') !== fitYStr) stage.style.setProperty('--photo-fit-y', fitYStr);
-        if (stage.style.getPropertyValue?.('--photo-swipe-x') !== dxStr) stage.style.setProperty('--photo-swipe-x', dxStr);
-        if (current.photos[current.index]?.mediaType === 'video') videoShell.style.transform = `translate3d(${dx}px,0,0)`;
-        neighbors.forEach(({node,delta,photo}) => {
-          const nFit = mediaFit(photo, node);
-          swipeRaster?.setSlotFit?.(node, nFit.y, nFit.fit);
-          node.style.transform = `translate3d(${dx + delta * (width + 16)}px,${nFit.y ? `${nFit.y}px` : '0'},0)${nFit.fit===1?'':` scale(${nFit.fit})`}`;
-        });
-      }
-      swipeRaster?.setRoles?.(img, neighbors.find(n => n.delta === -1)?.node, neighbors.find(n => n.delta === 1)?.node);
-      // In 120 Hz OffscreenCanvas mode, keep the GPU-ready bitmap live through
-      // active pinch / double-tap zoom so first zoom never stalls on a cold
-      // native 12 MP paint; hand back to full native <img> once zoom settles.
-      const rasterForZoom = Boolean(zoomActive && swipeRaster?.isOffscreen?.());
-      // Skip sync's fallback pose so we never emit a stale previous-frame pose
-      // right before the fresh pose (or right before settle() takes ownership).
-      swipeRaster?.active((scale === 1 || rasterForZoom) && !grid, { skipPose: true });
-      if (!skipWorkerPose) {
-        swipeRaster?.pose?.({ dx, panX, panY, zoomScale: scale, fitY: fit.y, fitScale: fit.fit, gap: 16 });
-      }
+      stage.style.setProperty('--photo-fit-scale', `${fit.fit}`);
+      stage.style.setProperty('--photo-fit-y', `${fit.y}px`);
+      stage.style.setProperty('--photo-swipe-x', `${dx}px`);
+      if (current.photos[current.index]?.mediaType === 'video') videoShell.style.transform = `translate3d(${dx}px,0,0)`;
+      neighbors.forEach(({node,delta,photo}) => { const fit=mediaFit(photo,node);node.style.transform = `translate3d(${dx + delta * (width + 16)}px,${fit.y ? `${fit.y}px` : '0'},0)${fit.fit===1?'':` scale(${fit.fit})`}`; });
+      swipeRaster?.active(scale === 1 && !grid);
     }
     function queueSwipe(dx, width) {
       dragOffset = dx; dragWidth = width;
@@ -293,31 +266,19 @@
         stopZoom(); zoom(1);
       }
     });
-    function clampZoomTarget(next, nextPanX, nextPanY) {
-      if (next <= 1) return { scale: 1, x: 0, y: 0, viewportWidth: locationWidth || stage.clientWidth };
-      const viewportWidth = cachedStageRect?.width || locationWidth || stage.clientWidth;
-      const viewportHeight = cachedStageRect?.height || locationStageHeight || stage.clientHeight;
-      const {width,height,y} = mediaFit(undefined,img,true);
-      const cover = Math.max(viewportWidth / Math.max(1, width), viewportHeight / Math.max(1, height));
-      const clampedScale = clamp(next, 1, Math.max(4, cover));
-      if (clampedScale === 1) return { scale: 1, x: 0, y: 0, viewportWidth };
-      const xLimit = panLimit(width, clampedScale, viewportWidth);
-      const verticalLimit = panLimit(height, clampedScale, viewportHeight);
-      return {
-        scale: clampedScale,
-        x: clamp(nextPanX, -xLimit, xLimit),
-        y: height * clampedScale > viewportHeight ? clamp(nextPanY, -verticalLimit - y, verticalLimit - y) : 0,
-        viewportWidth
-      };
-    }
     function zoom(next) {
       // At fitted size all pan bounds collapse to zero, even while the next
       // photo's natural dimensions are not ready. Avoid measuring those bounds
       // twice during each selection update.
-      if (next <= 1) { scale = 1; panX = panY = 0; transform(pendingSwipeOffset ?? 0); return; }
-      const clamped = clampZoomTarget(next, panX, panY);
-      scale = clamped.scale; panX = clamped.x; panY = clamped.y;
-      transform(0, clamped.viewportWidth);
+      if (next <= 1) { scale = 1; panX = panY = 0; transform(); return; }
+      const viewportWidth = stage.clientWidth, viewportHeight = stage.clientHeight;
+      const {width,height,y} = mediaFit(undefined,img,true);
+      const cover = Math.max(viewportWidth / Math.max(1, width), viewportHeight / Math.max(1, height));
+      scale = clamp(next, 1, Math.max(4, cover)); if (scale === 1) panX = panY = 0;
+      panX = clamp(panX, -panLimit(width,scale,viewportWidth), panLimit(width,scale,viewportWidth));
+      const verticalLimit=panLimit(height,scale,viewportHeight);
+      panY = height*scale>viewportHeight ? clamp(panY,-verticalLimit-y,verticalLimit-y) : 0;
+      transform(0, viewportWidth);
     }
     function renderZoomGesture() {
       if (pinch && pointers.size === 2) {
@@ -325,8 +286,7 @@
         const next = pinch.scale * Math.hypot(a.x-b.x,a.y-b.y) / Math.max(1,pinch.distance);
         // zoom() owns the same bounds used by buttons and double-tap. Clamp the
         // target before focal calculation so a scale limit cannot move focus.
-        const width = cachedStageRect?.width || stage.clientWidth;
-        const height = cachedStageRect?.height || stage.clientHeight;
+        const width = stage.clientWidth, height = stage.clientHeight;
         const {width:fittedWidth,height:fittedHeight} = mediaFit(undefined,img,true);
         const targetScale = clamp(next, 1, Math.max(4, width / Math.max(1,fittedWidth), height / Math.max(1,fittedHeight)));
         const target = root.JourneyPhotoZoom.focalZoom(pinch, targetScale, pinch.center, photoPoint((a.x+b.x)/2,(a.y+b.y)/2));
@@ -347,34 +307,25 @@
     function stopZoom() {
       cancelAnimationFrame(zoomFrame); zoomFrame = null;
       cancelAnimationFrame(zoomInputFrame); zoomInputFrame = null;
-      cachedStageRect = null;
-      if (zoomActive) { zoomActive = false; setMotionBoost(false); }
     }
     function toggleZoom(event) {
       stopZoom();
       const {width,height} = mediaFit(undefined,img,true);
       const from = {scale, x:panX, y:panY};
-      const next = scale > 1 ? 1 : Math.max(2, (locationWidth || stage.clientWidth) / Math.max(1,width), (locationStageHeight || stage.clientHeight) / Math.max(1,height));
+      const next = scale > 1 ? 1 : Math.max(2, stage.clientWidth / Math.max(1,width), stage.clientHeight / Math.max(1,height));
       // Keep the tapped part of the image under the finger, within its edges.
-      // Compute clamped target purely so we never flash the final zoom before
-      // starting the animated curve.
       const focal = root.JourneyPhotoZoom.focalZoom(from, next, photoPoint(event.clientX,event.clientY));
-      const target = clampZoomTarget(next, focal.x, focal.y);
-      if (reduced.matches) { panX = target.x; panY = target.y; zoom(target.scale); return; }
-      const start = performance.now();
-      cachedStageRect = stage.getBoundingClientRect();
-      zoomActive = true; setMotionBoost(true);
+      panX = focal.x; panY = focal.y;
+      zoom(next);
+      if (reduced.matches) return;
+      const target = {scale, x:panX, y:panY}, start = performance.now();
+      scale = from.scale; panX = from.x; panY = from.y; transform();
       const frame = now => {
-        const progress = clamp((now - start) / 280, 0, 1), eased = 1 - (1 - progress) ** 3;
+        const progress = clamp((now - start) / 300, 0, 1), eased = 1 - (1 - progress) ** 3;
         panX = from.x + (target.x - from.x) * eased;
         panY = from.y + (target.y - from.y) * eased;
-        if (progress < 1) {
-          zoom(from.scale + (target.scale - from.scale) * eased);
-          zoomFrame = requestAnimationFrame(frame);
-        } else {
-          cachedStageRect = null; zoomActive = false; setMotionBoost(false); zoomFrame = null;
-          zoom(target.scale);
-        }
+        zoom(from.scale + (target.scale - from.scale) * eased);
+        zoomFrame = progress < 1 ? requestAnimationFrame(frame) : null;
       };
       zoomFrame = requestAnimationFrame(frame);
     }
@@ -424,9 +375,8 @@
       $('.map-panel').style.setProperty('--day-summary-height', `${$('.mobile-day-summary').offsetHeight}px`);
     }
     function stopSwipe(preserveVisual = false) {
-      const workerDx = swipeRaster?.stopSettle?.();
-      let offset = preserveVisual ? (typeof workerDx === 'number' ? workerDx : swipeOffset) : 0;
-      if (preserveVisual && typeof workerDx !== 'number' && viewer.classList.contains('is-swipe-settling')) {
+      let offset = preserveVisual ? swipeOffset : 0;
+      if (preserveVisual && viewer.classList.contains('is-swipe-settling')) {
         // The declared transform is already the endpoint. Read the rendered
         // translation before removing its transition so a new touch can take
         // over at the visible position, including a reversal halfway through.
@@ -435,7 +385,6 @@
       }
       cancelAnimationFrame(swipeFrame); cancelAnimationFrame(dragFrame); swipeFrame = dragFrame = null; clearTimeout(swipeTimer);
       viewer.classList.remove('is-swipe-settling');
-      setMotionBoost(false);
       if (preserveVisual && offset) transform(offset);
       return offset;
     }
@@ -466,7 +415,6 @@
       } else stage.style.setProperty('--location-photo-transform', 'none');
     }
     function settleSwipe(offset) {
-      pendingSwipeOffset = null;
       stopSwipe();
       if (reduced.matches || !offset) { transform(); return; }
       transform(offset);
@@ -475,13 +423,8 @@
       img.getBoundingClientRect();
       swipeFrame = requestAnimationFrame(() => {
         swipeFrame = null;
-        viewer.classList.add('is-swipe-settling');
-        // Update native/3-canvas elements to 0 for CSS transition while letting
-        // the 120 Hz OffscreenCanvas worker own the continuous settle curve
-        // without snapping to 0 first.
-        transform(0, locationWidth || stage.clientWidth, { skipWorkerPose: Boolean(swipeRaster?.isOffscreen?.()) });
-        swipeRaster?.settle?.({ fromDx: offset, toDx: 0, fromDy: 0, toDy: 0, fromScale: 1, toScale: 1, fromAlpha: 1, toAlpha: 1, duration: 220 });
-        swipeTimer = setTimeout(() => { viewer.classList.remove('is-swipe-settling'); setMotionBoost(false); swipeRaster?.sync({ skipPose: true }); }, 220);
+        viewer.classList.add('is-swipe-settling'); transform();
+        swipeTimer = setTimeout(() => { viewer.classList.remove('is-swipe-settling'); swipeRaster?.sync(); }, 220);
       });
     }
     // A grid photo grows out of its thumbnail and, on Back or Close, returns
@@ -527,7 +470,6 @@
     }
     function resetDismiss() {
       clearTimeout(dismissTimer); dismissTimer = null;
-      if (dialog.classList.contains('is-photo-dismissing')) setMotionBoost(false);
       dialog.classList.remove('is-photo-dismissing');
       dialog.classList.remove('is-dismiss-settling');
       for (const [name, value] of Object.entries({x:'0px', y:'0px', scale:1, backdrop:1, chrome:1, image:1})) {
@@ -536,11 +478,10 @@
     }
     function dragDismiss(dx, dy, leaving = false) {
       const distance = Math.max(0, dy), progress = clamp(distance / Math.max(1, stage.clientHeight * .65), 0, 1);
-      const dismissScale = reduced.matches ? 1 : 1 - progress * .18;
       dialog.classList.add('is-photo-dismissing');
       dialog.style.setProperty('--dismiss-x', `${dx}px`);
       dialog.style.setProperty('--dismiss-y', `${distance}px`);
-      dialog.style.setProperty('--dismiss-scale', String(dismissScale));
+      dialog.style.setProperty('--dismiss-scale', String(reduced.matches ? 1 : 1 - progress * .18));
       dialog.style.setProperty('--dismiss-backdrop', String(leaving ? 0 : 1 - progress * .9));
       dialog.style.setProperty('--dismiss-chrome', String(leaving ? 0 : 1 - clamp(progress * 2, 0, 1)));
       dialog.style.setProperty('--dismiss-image', leaving ? '0' : '1');
@@ -548,7 +489,7 @@
     function settleDismiss(action, cancelled) {
       const distance = Math.max(0, action.dy), elapsed = Math.max(1, performance.now() - action.time);
       const commit = !cancelled && (distance > Math.min(120, Math.max(64, stage.clientHeight * .22)) || distance > 36 && distance / elapsed > .55);
-      const finish = () => { setMotionBoost(false); if (commit && dialog.open) back(); else resetDismiss(); };
+      const finish = () => { if (commit && dialog.open) back(); else resetDismiss(); };
       if (reduced.matches) { finish(); return; }
       // Animate from the finger's release position. New input, selection or
       // closing cancels this timer so it cannot dismiss a later photograph.
@@ -697,7 +638,7 @@
       $('#mobile-photo-location .location-hint').textContent = photo?.caption || photo?.description ? 'Details & location' : photo?.mediaType === 'video' ? 'Video location' : 'Photo location';
       $('#photo-location-subtitle').textContent = Number.isFinite(photo?.lng) && Number.isFinite(photo?.lat) ? `${eventWord('title')} ${data.day.number} · ${data.day.title}` : api.destinationName?.(data.day) ? `No exact photo location · showing ${api.destinationName(data.day)}` : 'No saved photo location';
       if (grid) clearNeighbors(); else refreshNeighbors();
-      measure(); transform(pendingSwipeOffset ?? 0); save();
+      measure(); transform(); save();
     }
     function prepareOpen() {
       if (!restoring && !dialog.open && !preparedEntry) preparedEntry = snapshot();
@@ -727,7 +668,6 @@
     }
     function closed() {
       cancelMorph();
-      setMotionBoost(false);
       swipeRaster?.clear();
       scale = 1; panX = panY = 0; viewer.dataset.zoomed = 'false';
       cancelTap();
@@ -832,8 +772,6 @@
         // old endpoint. Subsequent focal zoom keeps that image point anchored.
         if (offset) { panX += offset; transform(); }
         const [a,b] = [...pointers.values()];
-        cachedStageRect = stage.getBoundingClientRect();
-        zoomActive = true; setMotionBoost(true);
         pinch = {distance:Math.hypot(a.x-b.x,a.y-b.y),scale,x:panX,y:panY,center:photoPoint((a.x+b.x)/2,(a.y+b.y)/2)};
         gesture = null; cancelTap(); suppressClick = true; return;
       }
@@ -869,19 +807,12 @@
       cancelTap();
       suppressClick = true;
       if (scale > 1 && !gesture.handle) { queueZoomGesture(); return; }
-      if (gesture.dismiss) { setMotionBoost(true); dragDismiss(gesture.dx, gesture.dy); return; }
+      if (gesture.dismiss) { dragDismiss(gesture.dx, gesture.dy); return; }
       if (gesture.axis === 'x' && !gesture.handle) {
-        setMotionBoost(true);
         finishPhotoReveal();
         const edge = gesture.dx > 0 ? current.index === 0 : current.index === current.photos.length-1;
-        const offset = gesture.swipeOffset + gesture.dx * (edge ? .2 : 1);
-        const fit = mediaFit();
-        // Push immediately to the 120 Hz OffscreenCanvas worker with exact fit
-        // coordinates so dragging never waits on 60 Hz rAF or jumps vertically.
-        swipeRaster?.pose?.({ dx: offset, panX: 0, panY: 0, zoomScale: 1, fitY: fit.y, fitScale: fit.fit, gap: 16 });
-        queueSwipe(offset, gesture.width);
+        queueSwipe(gesture.swipeOffset + gesture.dx * (edge ? .2 : 1), gesture.width);
       } else if (gesture.axis === 'y' && current.photos.length) {
-        setMotionBoost(true);
         setChrome(true); queueReveal(gesture.startReveal - gesture.dy);
       }
     }
@@ -897,37 +828,28 @@
         suppressClick = true;
         if (cancelled) pointers.clear();
         if (pointers.size < 2) {
-          pinch = null; cachedStageRect = null; zoomActive = false; setMotionBoost(false);
-          zoom(scale < 1.1 ? 1 : scale);
+          pinch = null; zoom(scale < 1.1 ? 1 : scale);
           const remaining = [...pointers.values()][0];
           gesture = remaining && scale > 1 ? {x:remaining.x,y:remaining.y,time:performance.now(),axis:null,dx:0,dy:0,startReveal:reveal,panX,panY,handle:false} : null;
         }
         return;
       }
       const action = gesture; gesture = null;
-      if (!action) { setMotionBoost(false); return; }
+      if (!action) return;
       if (!action.axis && locationVisualHeight !== null) {
-        setMotionBoost(false); animateLocation(); revealTo(locationOpen ? locationHeight : 0); return;
+        animateLocation(); revealTo(locationOpen ? locationHeight : 0); return;
       }
       if (!action.axis && action.swipeOffset) { settleSwipe(action.swipeOffset); return; }
-      if (scale > 1 && !action.handle) { setMotionBoost(false); return; }
+      if (scale > 1 && !action.handle) return;
       if (action.dismiss) { settleDismiss(action, cancelled); return; }
       if (action.axis === 'x' && !action.handle) {
         const delta = cancelled ? 0 : swipeStep(action.dx, performance.now()-action.time, stage.clientWidth, current.index, current.photos.length);
         const offset = action.swipeOffset + action.dx + delta * (stage.clientWidth + 16);
-        if (delta) {
-          // Hold the release offset through updateViewer() -> update() -> measure()
-          // so neither native DOM nor the 120 Hz OffscreenCanvas snaps to 0 for a frame.
-          pendingSwipeOffset = offset;
-          try { api.move(delta); } finally { pendingSwipeOffset = null; }
-        }
+        if (delta) api.move(delta);
         settleSwipe(delta ? offset : action.swipeOffset + action.dx * (current.index === 0 && action.dx > 0 || current.index === current.photos.length - 1 && action.dx < 0 ? .2 : 1));
       } else if (action.axis === 'y') {
-        setMotionBoost(false);
         const target = cancelled ? locationOpen : action.dy < -35 ? true : action.dy > 35 ? false : reveal > locationHeight*.45;
         setLocation(target);
-      } else {
-        setMotionBoost(false);
       }
     }
     dialog.addEventListener('pointerdown', event => {
@@ -980,7 +902,7 @@
       }
     });
     function photoPoint(x, y) {
-      const rect = cachedStageRect || stage.getBoundingClientRect();
+      const rect = stage.getBoundingClientRect();
       return {x:x-rect.left-rect.width/2,y:y-rect.top-rect.height/2-mediaFit().y};
     }
     $('.photo-close').addEventListener('click', event => {

@@ -49,134 +49,38 @@ remains. Ignored originals, manifests, prepared derivatives and verification
 reports are also retained in the primary checkout under
 `build/heading-east-order-places/` and `build/place-image-assets/v1/`.
 
-## 120 Hz iOS Safari motion, full Liquid Glass and split-flap arrival ticker — 1 January 2027
+## Split-flap arrival board and 2.0 s route timing (Liquid Glass scrapped) — 2 January 2027
 
-Authorized: try the full iOS Safari 120 Hz ProMotion / `OffscreenCanvas`
-pipeline, full Liquid Glass UI (including fullscreen controls, explicitly
-superseding O22's solid-controls constraint when enabled), and a vintage
-Solari-style mechanical split-flap `FROM → TO` departure board during the
-day/stop arrival animation across every atlas, demo, catalog and fresh draft —
-**gated behind an on/off toggle** (owner follow-up: “before full deploy pls
-have this be toggleable on-off”, defaulting to off for fresh visitors and
-persisted in `localStorage` / `?glass=on|off`).
-[O23](docs/OWNER_DECISIONS.md#120-hz-ios-safari-motion-full-liquid-glass-and-split-flap-arrival-ticker--1-january-2027)
-and [FRAMEWORK.md](docs/FRAMEWORK.md#120-hz-motion-liquid-glass-and-split-flap-ticker--1-january-2027)
-own the contract and supersession.
+Owner direction (2 January 2027): “ok let's revert all of the changes since hte
+start of liquid glass. scrap the liquid glass change. just keep the timing
+change to the animation and the usage of the train board animation. deploy it
+and remove all liq glass code.”
+[O23](docs/OWNER_DECISIONS.md#split-flap-departure-board-and-20-second-arrival-timing--2-january-2027)
+and [FRAMEWORK.md](docs/FRAMEWORK.md#split-flap-arrival-board--2-january-2027)
+own the current contract.
 
 Implemented on `main`:
 
-- `dist/assets/motion-120hz.js`: shared ref-counted ProMotion 120 Hz booster,
-  phase-locked sampler and scroll/touch controller (idle-free, disabled under
-  reduced motion).
-- `dist/assets/split-flap.js` + `arrival-chapter.css` + `app.js` +
-  `content/templates/journey.html`: mechanical split-flap `FROM → TO` board
-  with European diacritics (`Ș`, `Ț`, `Ó`, `Ü`, etc.) inside `#arrival-ticker`
-  while preserving accessible `#arrival-title` text and instant reduced-motion
-  settlement.
-- `dist/assets/arrival-chapter.js`: 120 Hz `OffscreenCanvas` route-trace worker
-  for opening and arrival traces with automatic 2D canvas fallback.
-- `dist/assets/photo-swipe-raster.js` + `mobile-ux.js` + `photo-comments.js` +
-  `places-panel.js`: single 120 Hz `OffscreenCanvas` mobile photo stage
-  compositor (retaining 3-slot bounds, native zoom, lock cleanup and 3-canvas
-  `bitmaprenderer` fallback), plus 120 Hz boost and velocity-aware sheet
-  dismiss.
-- `dist/assets/liquid-glass.js` + `liquid-glass.css` + `feel.css` +
-  `content/templates/journey.html` + `content/templates/catalog.html`: full
-  Liquid Glass optical surfaces across desktop/phone headers, floating map
-  chrome, fullscreen photo controls, sheets, dialogs and catalog cards, plus a
-  120 Hz `OffscreenCanvas` WebGL SDF rounded-pill refraction lens on
-  `.mobile-nav` and `#day-navigator`.
-
-Verified: all **984 tests** (`npm test`) including new unit/contract coverage in
-`test/motion-liquid-splitflap.test.mjs`, production build (`npm run build`),
-and CSS layout/specificity audit pass. Cleanup pass fixed: full-bleed map
-underneath detached floating Liquid Glass headers/cards/pills (with `mainMap.resize()`
-on live toggle), `photo-swipe-raster.js` double-scaling / double-dismiss / live
-mode-switch bugs, `arrival-chapter.js` capped 120 Hz forward extrapolation,
-`liquid-glass.js` resting pill + double-click + listener leak fixes, mobile
-split-flap vertical stacking, iOS Safari 10 Hz scroll-throttle opt-out
-(`animation-timeline: scroll(root)`), and Silk/React Aria gesture-synced sheet
-backdrop fade + bleeding overscroll skirt. Follow-up polish fixed desktop
-fullscreen `.photo-prev`/`.photo-next` edge alignment, eliminated the split-flap
-double-flash on `framing -> arrival` by keying on route+mode instead of phase,
-rebuilt the Solari drum with sequential forward alphabet steps (~125 ms
-gravity-weighted flaps, DIN Condensed type, side hinge pins and latch
-deceleration), and added Liquid Crystal styling for map stop pins, photo orbs,
-place pins, rail endpoints, popups and mobile photo cards when toggled on.
-Zoom smoothness pass promoted desktop `#modal-photo` (`will-change: transform`),
-cached frame dimensions and stopped per-frame `desktopZoomed`/`desktopPanning`
-attribute thrashing (preventing Liquid Glass `backdrop-filter` re-compositing
-mid-zoom), cached mobile stage geometry during pinch, skipped off-screen
-neighbor/CSS-var writes while zoomed, and kept the 120 Hz `OffscreenCanvas`
-bitmap live during active mobile pinch/double-tap before handing off to the
-full native `<img>` on settle. Click-zoom and arrow sizing pass wired desktop
-single-click focal zoom in/out (matching the `zoom-in` cursor while keeping
-double-click, drag-to-pan and swipe intact), passed explicit unzoomed `fitY` /
-`fitScale` into the mobile 120 Hz stage worker so pinch/double-tap never
-double-scales, scaled desktop Liquid Glass `.photo-nav` arrows to prominent
-edge capsules (`72px × clamp(112px, 22vh, 184px)` with `44px` icons, `52px` /
-`30px` on phone), and added dynamic `--glass-header-bottom` clearance so the
-floating desktop `.map-header` never overlaps the map zoom buttons. Authentic
-Solari & settled-place glide pass rebuilt `split-flap.js` / `arrival-chapter.css`
-around true single-card 180° 3D hinged flaps (removing `overflow: hidden` from
-`.flap-tile` so perspective flare renders cleanly), deep recessed metal module
-channels, four dynamic overhead/cast-shadow passes, `linear()` gravity-rebound
-easing (with `cubic-bezier` fallback), unidirectional alphabet-distance drum
-stepping, dark Solari map endpoint labels, and a GPU FLIP glide moving the
-destination tiles from `FROM → TO` into the settled place plaque (keeping the
-exact same Solari look in `#arrival-ticker` on desktop and `#mobile-day-ticker`
-on phone). Flash-elimination pass waited for `photo-swipe-raster.js`'s worker
-`painted` ack before hiding native `<img>`, avoided unnecessary OffscreenCanvas
-resizes on `arrival-chapter.js` `project()`, synced `split-flap.js` flap
-completion to `animationend` with non-overlapping intervals, moved the hidden
-ProMotion scroller off-viewport (`-4px`), and added an inert-by-default
-`?debug=1` copyable timeline log pill in `motion-120hz.js`. Regression audit
-against `1e18a9a` and `docs/FEATURES.md` restored desktop click-outside-photo
-backdrop dismissal on the dark teal `#0a1b1f` letterbox area (`photo-zoom.js` +
-`app.js`, with cursor distinguishing photo vs backdrop), added floating glass
-headers/cards to `mapPadding()` and pin `obstacles()` so routes and markers
-never hide behind full-bleed Liquid Glass chrome, restored `.mobile-nav`
-`z-index: 1200` above `#places-panel`, removed dialog `overflow: visible` and
-`.trip-intro` top gap, lifted phone `.map-status` / `.map-feedback` clear of
-floating bars, and bounded `.bubble-card` height on small phones. Performance
-audit & marker preference pass rebuilt `split-flap.js` onto a single vsync
-`requestAnimationFrame` loop + GPU-composited Web Animations API (removing all
-`offsetWidth` forced reflows and `setTimeout` storms, adding `contain: layout
-style`), restored the original crisp map markers (removing 30–50 per-marker
-`backdrop-filter` GPU passes per map frame per owner preference), stripped
-redundant nested `backdrop-filter` passes and per-mousemove `--glass-x`/`--glass-y`
-style recalcs in `liquid-glass.css`/`.js`, gated `motion-120hz.js`'s
-smooth-scroll nudge to iOS WebKit, and fixed `.maplibregl-popup` (`z-index: 20`)
-/ `.map-place-card` (`18`) stacking so open map popups always sit cleanly above
-photo bubbles and stop signposts. Deep photo-viewer flash/jump & next-level
-polish pass eliminated: unconditional `OffscreenCanvas` buffer reallocations on
-unchanged `resize()` calls during photo changes, swipe-commit `dx = 0` snaps
-before `settleSwipe`, conflicting `pose(dx=0)` messages before `settle()` and
-stale `lastPose` frames in `transform()`, stale-canvas-over-native-`<img>`
-flashes via `data-painted` opacity gating plus seamless promotion of
-already-painted swipe neighbors, `toggleZoom()`'s 1-frame final-scale jump via
-pure target clamping, mid-settle neighbor `load` aborts, regex-parsed zoomed
-transforms, desktop single/double-click zoom swallowing (`>= 240 ms` toggle)
-and per-`pointermove` layout reads, accidental post-drag desktop backdrop
-closes, low-contrast desktop Liquid Glass `.photo-close`/`.open-photo-comments`,
-backward 120 Hz route-trace dot jitter (plus per-leg `Path2D` worker caching),
-split-flap phone departing-ghost detach bug, uniform FLIP glide scaling,
-idle `will-change` GPU layers, infinite hover WebGL ticking in `lensWorkerMain`,
-hidden opposite-breakpoint WebGL lens allocation (halving iOS Safari WebGL
-contexts), no-op desktop sidebar `backdrop-filter` passes, `feel.css`'s
-`.map-header` specular override, backgrounded-tab booster ticks, and
-per-`pointermove` `getBoundingClientRect()` layout thrashing in
-`bindDismissGesture`. 2 January 2027 follow-up (owner screenshot + timing
-direction): updated `arrival-chapter.js` `routePadding()` and `app.js`
-`prepareArrivalView()` / `mapPadding()` to include the floating Liquid Glass
-title bar's rendered height so the start stop and its label stay clear below
-the title; extended the shared arrival route trace by +0.5 s (1.5 s → 2.0 s);
-lengthened `split-flap.js`'s drum cascade (~1.6–2.2 s) so it spills into the
-route animation; and added a dark recessed tray halo + faster departing ghost
-fade during the settled-place FLIP glide. Verified with all **986 tests**
-(`npm test`) and a clean `npm run build`. Live Chrome DevTools inspection could
-not connect (`DevToolsActivePort` absent on host); physical ProMotion iPhone
-Safari verification remains the real test after publication.
+- Removed `dist/assets/liquid-glass.js`, `dist/assets/liquid-glass.css`,
+  `dist/assets/motion-120hz.js` and `test/motion-liquid-splitflap.test.mjs`,
+  and restored `content/templates/catalog.html`, `dist/assets/feel.css`,
+  `dist/assets/mobile.css`, `dist/assets/mobile-ux.js`, `dist/assets/page-entry.js`,
+  `dist/assets/photo-comments.js`, `dist/assets/photo-swipe-raster.js`,
+  `dist/assets/photo-zoom.js`, `dist/assets/places-panel.css`,
+  `dist/assets/places-panel.js` and `dist/assets/styles.css` cleanly to the
+  pre-Liquid-Glass baseline (`1e18a9a`), preserving the separate Heading East
+  clip-chronology and Places refresh commits (`b1df453`, `05ca1ba`, `6bcec7f`).
+- Retained the **2.0-second arrival route trace** (`dist/assets/arrival-chapter.js`,
+  +0.5 s from 1.5 s, keeping the 250 ms hold) on the classic 2D canvas path.
+- Retained the always-on **Solari di Udine mechanical split-flap board**
+  (`dist/assets/split-flap.js`, `dist/assets/arrival-chapter.css`,
+  `content/templates/journey.html`, `dist/assets/app.js`) across every atlas,
+  demo and fresh draft: ~1.6–2.2 s unidirectional drum cascade spilling into
+  the 2.0 s route trace, single-card 180° 3D WAAPI flaps with zero forced
+  reflows, settled destination FLIP glide into `#arrival-ticker` (desktop) and
+  `#mobile-day-ticker` (phone), and instant reduced-motion fallback.
+- Replaced the experimental test file with focused `test/split-flap.test.mjs`
+  covering the board, inheritance and absence of any Liquid Glass/120 Hz code.
 
 ## Heading East final photo batch — 31 December 2026
 

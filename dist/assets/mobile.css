@@ -4,7 +4,6 @@
 /* Outrank the shared .photo-stage img rule, including after a phone resize. */
 .photo-stage .mobile-photo-neighbor { display:none; }
 .photo-stage .mobile-photo-raster { display:none; }
-.photo-stage .mobile-photo-stage-canvas { display:none; }
 @media(max-width:900px) {
  button { touch-action:manipulation; }
  body:not(.catalog-page) { --mobile-top:calc(54px + env(safe-area-inset-top)); --mobile-bottom:calc(58px + env(safe-area-inset-bottom)); }
@@ -86,8 +85,6 @@
  .photo-stage .mobile-photo-neighbor:not([hidden]) { position:absolute; inset:0; display:block; pointer-events:none; object-fit:contain; will-change:transform; }
  .photo-stage .mobile-photo-neighbor:not(.is-loaded) { filter:blur(24px); }
  .photo-stage .mobile-photo-raster:not([hidden]) { position:absolute; inset:0; margin:auto; display:block; pointer-events:none; will-change:transform; }
- .photo-stage .mobile-photo-stage-canvas:not([hidden]) { position:absolute; inset:0; width:100%; height:100%; display:block; pointer-events:none; z-index:2; }
- .photo-stage .mobile-photo-stage-canvas:not([data-painted="true"]) { opacity:0; }
  .photo-stage .mobile-photo-raster[data-photo-raster-preview="true"] { background-position:center; background-repeat:no-repeat; background-size:contain; filter:blur(24px); }
  .photo-stage img[data-photo-raster-visible="true"] { visibility:hidden; }
  .photo-context { display:contents; border:0; }

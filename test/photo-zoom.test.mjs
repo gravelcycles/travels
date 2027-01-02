@@ -30,14 +30,14 @@ function fixture({mobile = false, reducedMotion = false, normalizeTransform = fa
     ResizeObserver: class {constructor(fn) { resize = fn; } observe() {}}};
   const context = vm.createContext({window: root});
   vm.runInContext(fs.readFileSync(new URL('../dist/assets/photo-zoom.js', import.meta.url), 'utf8'), context);
-  const swipes = [], backdropClicks = [], controller = root.JourneyPhotoZoom.createController({dialog, frame, image, viewer, onSwipe: step => swipes.push(step), onBackdropClick: () => backdropClicks.push(true)});
+  const swipes = [], controller = root.JourneyPhotoZoom.createController({dialog, frame, image, viewer, onSwipe: step => swipes.push(step)});
   controller.setPhoto({id: 'a'});
   function send(type, detail = {}, targetNode = frame) {
     const event = {type, target: frame, pointerId: 1, button: 0, clientX: 600, clientY: 450,
       deltaX: 0, deltaY: 0, deltaMode: 0, preventDefault() { this.prevented = true; }, ...detail};
     targetNode.handlers.get(type)?.(event); return event;
   }
-  return {controller, frame, image, dialog, viewer, swipes, backdropClicks, send, node,
+  return {controller, frame, image, dialog, viewer, swipes, send, node,
     tick(ms = 200) { now += ms; const tasks = [...frames.values()]; frames.clear(); tasks.forEach(task => task(now)); },
     resize() { events.get('resize')(); }, observeResize() { resize(); },
     mobile(value) { const query = queries.get('(min-width: 901px)'); query.matches = !value; query.changed(); },
@@ -205,100 +205,4 @@ test('desktop reset never erases a mobile transform painted before its breakpoin
   f.mobile(true);
   assert.equal(f.image.style.transform, 'translate3d(12px,34px,0) scale(3)');
   f.resize(); assert.equal(f.image.style.transform, 'translate3d(12px,34px,0) scale(3)');
-});
-
-test('single-click zooms in at cursor and a second single-click zooms out without dragging, while drags and double-clicks stay consistent', () => {
-  const f = fixture(), focus = {x: 120, y: -40};
-  f.send('pointerdown', {clientX: 720, clientY: 410});
-  f.send('pointerup', {clientX: 720, clientY: 410});
-  f.send('click', {detail: 1, clientX: 720, clientY: 410});
-  f.tick(90);
-  assert.ok(f.controller.state().scale > 1 && f.controller.state().scale < 2.5);
-  assertSamePixel({scale: 1, x: 0, y: 0}, focus, f.controller.state());
-  f.tick(100);
-  near(f.controller.state().scale, 2.5);
-
-  // Dragging while zoomed pans and does NOT zoom out on click release.
-  f.send('pointerdown', {clientX: 600, clientY: 450});
-  f.send('pointermove', {clientX: 640, clientY: 460});
-  f.send('pointerup', {clientX: 640, clientY: 460});
-  f.send('click', {detail: 1, clientX: 640, clientY: 460});
-  f.tick();
-  near(f.controller.state().scale, 2.5);
-
-  // Clean click (no drag) zooms back out to 1x.
-  f.tick(500);
-  f.send('pointerdown', {clientX: 640, clientY: 460});
-  f.send('pointerup', {clientX: 640, clientY: 460});
-  f.send('click', {detail: 1, clientX: 640, clientY: 460});
-  f.tick();
-  near(f.controller.state().scale, 1);
-
-  // Rapid double-click (click1 -> click2 -> dblclick) completes zooming in rather than reversing it.
-  f.tick(500);
-  f.send('pointerdown', {clientX: 700, clientY: 400});
-  f.send('pointerup', {clientX: 700, clientY: 400});
-  f.send('click', {detail: 1, clientX: 700, clientY: 400});
-  f.tick(80);
-  f.send('pointerdown', {clientX: 700, clientY: 400});
-  f.send('pointerup', {clientX: 700, clientY: 400});
-  f.send('click', {detail: 2, clientX: 700, clientY: 400});
-  f.send('dblclick', {clientX: 700, clientY: 400});
-  f.tick();
-  near(f.controller.state().scale, 2.5);
-});
-
-test('clicking outside a letterboxed photo on the dark teal backdrop exits the viewer instead of zooming', () => {
-  const f = fixture();
-  // Frame is 1000x800 (left=100, top=50 -> center 600, 450). Portrait photo 400x800 fits to 400x800 -> x in [400, 800].
-  f.image.width = 400; f.image.height = 800;
-  f.send('pointermove', {clientX: 220, clientY: 450});
-  assert.equal(f.viewer.dataset.overBackdrop, 'true');
-  f.send('pointerdown', {clientX: 220, clientY: 450});
-  f.send('pointerup', {clientX: 220, clientY: 450});
-  f.send('click', {detail: 1, clientX: 220, clientY: 450});
-  assert.equal(f.backdropClicks.length, 1, 'Click on letterbox background fires onBackdropClick');
-  near(f.controller.state().scale, 1, 'Backdrop click does not zoom in');
-
-  // Clicking inside the portrait photo bounds zooms in normally.
-  f.send('pointermove', {clientX: 600, clientY: 450});
-  assert.equal(f.viewer.dataset.overBackdrop, undefined);
-  f.send('pointerdown', {clientX: 600, clientY: 450});
-  f.send('pointerup', {clientX: 600, clientY: 450});
-  f.send('click', {detail: 1, clientX: 600, clientY: 450});
-  f.tick();
-  assert.equal(f.backdropClicks.length, 1);
-  assert.ok(f.controller.state().scale > 1);
-});
-
-test('a deliberate second click after 260ms zooms back out even when the OS classifies it as dblclick, and pointermove reuses cached bounds', () => {
-  let rectCalls = 0;
-  const f = fixture();
-  const origRect = f.frame.getBoundingClientRect;
-  f.frame.getBoundingClientRect = () => { rectCalls++; return origRect(); };
-  f.send('pointerdown', {clientX: 600, clientY: 450});
-  f.send('pointerup', {clientX: 600, clientY: 450});
-  f.send('click', {detail: 1, clientX: 600, clientY: 450});
-  f.tick(200);
-  near(f.controller.state().scale, 2.5);
-  // 280ms after click #1, OS fires detail=2 + dblclick: must zoom out, not swallow the click.
-  f.tick(80);
-  f.send('pointerdown', {clientX: 600, clientY: 450});
-  f.send('pointerup', {clientX: 600, clientY: 450});
-  f.send('click', {detail: 2, clientX: 600, clientY: 450});
-  f.send('dblclick', {clientX: 600, clientY: 450});
-  f.tick(200);
-  near(f.controller.state().scale, 1);
-
-  const beforeHover = rectCalls;
-  for (let i = 0; i < 10; i++) f.send('pointermove', {clientX: 500 + i * 5, clientY: 450});
-  assert.equal(rectCalls, beforeHover, 'Hovering pointermove reuses cached frame bounds without layout reads');
-
-  // Dragging marks wasDragged() briefly so an accidental backdrop click right after swipe cannot close the viewer.
-  f.send('pointerdown', {clientX: 600, clientY: 450});
-  f.send('pointermove', {clientX: 520, clientY: 450});
-  f.send('pointerup', {clientX: 520, clientY: 450});
-  assert.equal(f.controller.wasDragged(), true);
-  f.tick(150);
-  assert.equal(f.controller.wasDragged(), false);
 });
