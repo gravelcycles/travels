@@ -96,8 +96,8 @@ retain resting bars. Verification and deployment status are in
 
 Shared [Arrival → city](ARRIVAL_CITY_DEMO.md) playback traces the incoming
 route with a plain orange tracking circle at display cadence after one direct
-850 ms pan/zoom. The camera stays still for the linear 2.0-second trace and
-0.25-second arrival hold, then eases into the destination over 900 ms. The
+850 ms pan/zoom. The camera stays still for the linear 2.5-second trace and
+0.5-second arrival freeze, then eases into the destination over 900 ms. The
 selected event’s route retains its transport colors, selected width and full
 opacity after completion, skipping, replaying, reduced motion and map returns;
 other events stay quiet ([3 November correction, O09](OWNER_DECISIONS.md)). Full-route
@@ -176,7 +176,7 @@ applies across every atlas, demo and fresh draft on the classic O22 warm-paper
 design (the 1 January Liquid Glass and 120 Hz experiment was removed): the
 day/stop arrival card displays a Solari di Udine mechanical split-flap
 `FROM → TO` departure board while traveling (~1.6–2.2 s drum cascade spilling
-naturally into the 2.0-second route trace), then FLIP-glides the destination
+naturally into the 2.5-second route trace and 0.5-second end freeze), then FLIP-glides the destination
 tiles into the settled place-name plaque (`#arrival-ticker` on desktop,
 `#mobile-day-ticker` on phone) while keeping `#arrival-title` and
 `#mobile-day-title` accessible and settling immediately under reduced motion.

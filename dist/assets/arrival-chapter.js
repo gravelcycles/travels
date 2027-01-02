@@ -78,7 +78,7 @@
     let start = 0;
     for (const leg of legs) { leg.start = start; leg.end = start += leg.weight / total; }
     if (legs.length) legs.at(-1).end = 1;
-    return { legs, duration: 2000, arrivalHold: 250 };
+    return { legs, duration: 2500, arrivalHold: 500 };
   }
 
   // Interpolate by distance, with no route-wide measurements in the animation loop.

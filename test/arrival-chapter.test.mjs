@@ -42,7 +42,7 @@ test('arrival waits for its camera to finish before drawing or starting its trav
   camera.emit({arrivalCamera:{}});assert.equal(h.controller.phase,'framing','Unrelated map events cannot start playback');
   camera.finish();assert.equal(h.controller.phase,'arrival');assert.deepEqual(h.arrivals,['city']);assert.equal(camera.listeners.size,0);
   h.tick(5000);assert.equal(h.samples.at(-1).progress,0,'Framing time does not consume travel time');
-  h.tick(7000);assert.deepEqual(h.stays,[]);h.tick(7250);assert.deepEqual(h.stays,['city']);
+  h.tick(7500);assert.deepEqual(h.stays,[]);h.tick(8000);assert.deepEqual(h.stays,['city']);
 });
 
 test('arrival uses one direct route fit without zooming out then back in',()=>{
@@ -165,33 +165,33 @@ test('speed stays continuous across connected legs with different lengths',()=>{
   assert.deepEqual(frame(p,.4,{since:.3}).lines.map(line=>line.segment.id),['long'],'Completed legs are not sent to the map again');
 });
 
-test('travel takes 2.0 seconds then holds the endpoint for 250 ms',()=>{
+test('travel takes 2.5 seconds then holds the endpoint for 500 ms',()=>{
   const h=harness(),p=plan([{id:'rail',geometry:[[0,0],[4,0]]}],routes);
-  assert.equal(p.duration,2000);assert.equal(plan(legs,routes).duration,2000);
+  assert.equal(p.duration,2500);assert.equal(p.arrivalHold,500);assert.equal(plan(legs,routes).duration,2500);
   h.controller.start('smooth',p);h.tick(0);
   let markerUpdates=0,previous=0;
   for(let timestamp=10;timestamp<=1010;timestamp+=10){
     h.tick(timestamp);const f=h.samples.at(-1);
-    assert.equal(f.progress,timestamp/2000);
+    assert.equal(f.progress,timestamp/2500);
     assert.deepEqual(f.lines,[],'The animation must not rebuild GeoJSON');
     if(f.progress>previous)markerUpdates++;
     previous=f.progress;
   }
   assert.equal(markerUpdates,101);
-  h.tick(1999);assert.equal(h.controller.phase,'arrival');assert.deepEqual(h.stays,[]);
-  h.tick(2000);
+  h.tick(2499);assert.equal(h.controller.phase,'arrival');assert.deepEqual(h.stays,[]);
+  h.tick(2500);
   assert.deepEqual(h.samples.at(-1).position,[4,0]);
   assert.deepEqual(h.stays,[]);assert.equal(h.controller.phase,'arrival');
-  h.tick(2249);assert.deepEqual(h.samples.at(-1).position,[4,0]);assert.deepEqual(h.stays,[]);
-  h.tick(2250);
+  h.tick(2999);assert.deepEqual(h.samples.at(-1).position,[4,0]);assert.deepEqual(h.stays,[]);
+  h.tick(3000);
   assert.deepEqual(h.stays,['smooth']);assert.equal(h.queued.size,0);
 });
 
-test('navigation and skip cancel the quarter-second hold without leaving a late zoom',()=>{
+test('navigation and skip cancel the half-second hold without leaving a late zoom',()=>{
   const h=harness(),p=plan(legs,routes);
-  h.controller.start('first',p);h.tick(0);h.tick(2000);const stale=[...h.queued.values()][0];
-  h.controller.start('second',p);stale(2250);assert.deepEqual(h.stays,[]);
-  h.tick(0);h.tick(2000);h.controller.stay();assert.deepEqual(h.stays,['second']);assert.equal(h.queued.size,0);
+  h.controller.start('first',p);h.tick(0);h.tick(2500);const stale=[...h.queued.values()][0];
+  h.controller.start('second',p);stale(3000);assert.deepEqual(h.stays,[]);
+  h.tick(0);h.tick(2500);h.controller.stay();assert.deepEqual(h.stays,['second']);assert.equal(h.queued.size,0);
 });
 
 function drawingHarness(p){

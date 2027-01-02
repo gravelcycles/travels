@@ -70,8 +70,9 @@ Implemented on `main`:
   `dist/assets/places-panel.js` and `dist/assets/styles.css` cleanly to the
   pre-Liquid-Glass baseline (`1e18a9a`), preserving the separate Heading East
   clip-chronology and Places refresh commits (`b1df453`, `05ca1ba`, `6bcec7f`).
-- Retained the **2.0-second arrival route trace** (`dist/assets/arrival-chapter.js`,
-  +0.5 s from 1.5 s, keeping the 250 ms hold) on the classic 2D canvas path.
+- Retained the **2.5-second arrival route trace and 0.5-second end freeze**
+  (`dist/assets/arrival-chapter.js`, per 2 January 2027 owner follow-ups) on
+  the classic 2D canvas path.
 - Retained the always-on **Solari di Udine mechanical split-flap board**
   (`dist/assets/split-flap.js`, `dist/assets/arrival-chapter.css`,
   `content/templates/journey.html`, `dist/assets/app.js`) across every atlas,

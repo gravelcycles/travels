@@ -1,5 +1,11 @@
 # Changelog
 
+## 2 January 2027 — Extend arrival route trace to 2.5 s with 0.5 s end freeze
+
+- Increased shared arrival route trace duration by an additional +0.5 s (from
+  2.0 s to 2.5 s) and extended the end-of-route freeze before zooming into the
+  city from 250 ms to 500 ms (`arrival-chapter.js`, [O09](docs/OWNER_DECISIONS.md#standing-decisions-and-acceptance-checks)).
+
 ## 2 January 2027 — Remove Liquid Glass & 120 Hz experiment; keep 2.0 s arrival timing and Solari train board
 
 - Reverted all Liquid Glass and 120 Hz `OffscreenCanvas` changes back to the
