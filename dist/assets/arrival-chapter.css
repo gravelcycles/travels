@@ -135,6 +135,9 @@
   position: relative;
   z-index: 12;
   will-change: transform;
+  background: #07090b;
+  border-radius: 5px;
+  box-shadow: 0 0 0 5px #07090b, 0 10px 28px rgba(8, 16, 20, .44);
 }
 /* Individual Solari module well — NO overflow:hidden so 3D rotateX flare reads realistically */
 .flap-tile {
@@ -286,6 +289,9 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  background: #07090b;
+  border-radius: 5px;
+  box-shadow: 0 0 0 4px #07090b;
   pointer-events: none;
   will-change: transform, opacity;
 }

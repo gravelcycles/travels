@@ -96,7 +96,7 @@ retain resting bars. Verification and deployment status are in
 
 Shared [Arrival → city](ARRIVAL_CITY_DEMO.md) playback traces the incoming
 route with a plain orange tracking circle at display cadence after one direct
-850 ms pan/zoom. The camera stays still for the linear 1.5-second trace and
+850 ms pan/zoom. The camera stays still for the linear 2.0-second trace and
 0.25-second arrival hold, then eases into the destination over 900 ms. The
 selected event’s route retains its transport colors, selected width and full
 opacity after completion, skipping, replaying, reduced motion and map returns;
@@ -175,7 +175,7 @@ The **1 January 2027 120 Hz, Liquid Glass and split-flap pass**
 is **toggleable on/off** from the desktop, phone and catalog headers (and
 `?glass=on|off`, persisted in `localStorage`, **off by default** so fresh
 visitors see the classic O22 experience). When toggled on across any atlas,
-demo, catalog or fresh draft: route traces (opening 3 s and arrival 1.5 s) and
+demo, catalog or fresh draft: route traces (opening 3 s and arrival 2.0 s) and
 the mobile fullscreen photo stage upgrade to 120 Hz `OffscreenCanvas` workers
 where supported (with automatic 2D/native fallback), bottom sheet drags acquire
 the ref-counted ProMotion boost and velocity-aware dismiss, full Liquid Glass

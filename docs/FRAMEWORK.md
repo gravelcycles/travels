@@ -799,8 +799,8 @@ with one cancellable direct route ease. Bounds padding is applied once after
 resizing for the arrival card; endpoint labels and the circle clear controls on
 desktop and phone. Named endpoints and the route title retain geographic context.
 Playback waits for camera completion and keeps that view stationary. Late route
-redraws preserve the canvas trace and quiet guide, guarding missing layers. All routed events play linearly for 1.5 seconds (40%
-shorter than the previous 2.5 seconds), hold for 250 ms, then
+redraws preserve the canvas trace and quiet guide, guarding missing layers. All routed events play linearly for 2.0 seconds (increased
++0.5 s from 1.5 s per 2 January 2027 owner direction), hold for 250 ms, then
 start the city zoom; empty/reduced-motion stays skip playback and the hold.
 The overlay is transient shared rendering, with regular map layers restored on
 completion/cancellation and projection refreshed on resize. City framing leaves

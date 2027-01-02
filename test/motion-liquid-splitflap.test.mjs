@@ -140,6 +140,7 @@ test('split-flap board parses routes, preserves European diacritics and settles 
   assert.equal(timers.size, initialFrames, 'Same-route phase change does not re-flash tiles');
   assert.match(host.children[0].children[1].textContent, /EN ROUTE · TRAIN \+ FERRY/);
   assert.deepEqual([...api.drumSequence('M', 5)], ['I', 'J', 'K', 'L', 'M'], 'Drum steps sequentially forward through the alphabet');
+  assert.ok(api.drumStepsFor('A', 0) >= 8, 'Board clatters long enough to spill naturally into the 2.0 s route animation');
   assert.ok(api.drumStepsFor('Z', 0) > api.drumStepsFor('A', 0), 'Later alphabet letters travel farther along the mechanical drum');
 
   // Settling onto the destination keeps the same final Solari look and glides

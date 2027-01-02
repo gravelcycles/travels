@@ -78,7 +78,7 @@
     let start = 0;
     for (const leg of legs) { leg.start = start; leg.end = start += leg.weight / total; }
     if (legs.length) legs.at(-1).end = 1;
-    return { legs, duration: 1500, arrivalHold: 250 };
+    return { legs, duration: 2000, arrivalHold: 250 };
   }
 
   // Interpolate by distance, with no route-wide measurements in the animation loop.
@@ -116,7 +116,7 @@
   // presents frames at ProMotion 120 Hz without waiting on the 60 Hz main pass.
   function traceWorkerMain() {
     let canvas = null, ctx = null, width = 0, height = 0, ratio = 1;
-    let trails = [], progress = 0, duration = 1500, syncTime = 0, running = false, timer = null, lastDrawn = -1;
+    let trails = [], progress = 0, duration = 2000, syncTime = 0, running = false, timer = null, lastDrawn = -1;
     const hasPath2D = typeof self.Path2D === 'function';
 
     function resetTrailPaths() {
@@ -226,7 +226,7 @@
         ctx = canvas.getContext('2d');
       } else if (data.type === 'project') {
         width = data.width; height = data.height; ratio = data.ratio;
-        trails = data.trails; duration = data.duration || 1500;
+        trails = data.trails; duration = data.duration || 2000;
         resetTrailPaths();
         if (canvas && ctx) {
           const nextW = Math.max(1, Math.round(width * ratio));
@@ -302,7 +302,7 @@
         distances: leg.distances, offsets: leg.offsets,
         style: styleForSegment(leg.segment)
       }));
-      worker.postMessage({ type: 'project', width: base.clientWidth, height: base.clientHeight, ratio, trails, duration: plan.duration || 1500 });
+      worker.postMessage({ type: 'project', width: base.clientWidth, height: base.clientHeight, ratio, trails, duration: plan.duration || 2000 });
     }
     project();
     map.on('move', project); map.on('resize', project);
@@ -310,7 +310,7 @@
       draw(frame) {
         if (destroyed || !worker || frame.progress === lastProgress) return;
         lastProgress = frame.progress;
-        worker.postMessage({ type: 'sync', progress: frame.progress, duration: plan.duration || 1500 });
+        worker.postMessage({ type: 'sync', progress: frame.progress, duration: plan.duration || 2000 });
       },
       destroy
     };
@@ -383,14 +383,26 @@
     return segments.slice().reverse().flatMap(segment => coordinates(segment).slice().reverse()).find(located) || null;
   }
 
-  function routePadding(mapRect, panelRect) {
+  function routePadding(mapRect, panelRect, headerRect = null) {
     const side = Math.min(64, Math.max(48, mapRect.width * 0.08));
     const overlap = panelRect && panelRect.top < mapRect.bottom && panelRect.bottom > mapRect.top
       ? mapRect.bottom - Math.max(mapRect.top, panelRect.top) : 0;
-    // Leave room for the circle and the endpoint label below it. On phones the
-    // arrival card sits outside the map, so it must not shrink the route twice.
-    return { top: Math.min(64, mapRect.height / 3), right: side,
-      bottom: Math.min(overlap + 64, mapRect.height * 0.45), left: side };
+    const topOverlap = headerRect && headerRect.bottom > mapRect.top && headerRect.top < mapRect.bottom
+      ? Math.min(mapRect.bottom, headerRect.bottom) - mapRect.top : 0;
+    // Leave room for the circle and endpoint labels clear of any floating title
+    // header above and arrival card below. When either sits outside the map
+    // (classic layout), it costs zero map space.
+    let top = Math.min(topOverlap + 64, topOverlap > 0 ? mapRect.height * 0.44 : mapRect.height / 3);
+    let bottom = Math.min(overlap + 64, mapRect.height * 0.45);
+    if (topOverlap > 0) {
+      const maxVertical = Math.max(0, mapRect.height - 60);
+      if (top + bottom > maxVertical && top + bottom > 0) {
+        const scale = maxVertical / (top + bottom);
+        top = Math.floor(top * scale);
+        bottom = Math.floor(bottom * scale);
+      }
+    }
+    return { top, right: side, bottom, left: side };
   }
 
   function cameraMoves(from, route) {

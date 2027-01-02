@@ -988,7 +988,7 @@
       const topBar = $(phone ? '.mobile-header' : '.map-header');
       if (topBar && topBar.getClientRects().length) {
         const barBottom = topBar.getBoundingClientRect().bottom - mapRect.top;
-        if (barBottom > 0) top = Math.max(top, Math.min(Math.ceil(barBottom + 18), Math.floor(height * 0.28)));
+        if (barBottom > 0) top = Math.max(top, Math.min(Math.ceil(barBottom + 54), Math.floor(height * 0.40)));
       }
       if (phone) {
         const card = $('.mobile-day-summary');
@@ -1218,8 +1218,13 @@
     const from = {center:mainMap.getCenter().toArray(),zoom:mainMap.getZoom()};
     const coordinates = arrivalPlan.legs.flatMap(leg => leg.coordinates);
     const previous = from.zoom > 4 && previousDay && previousDay.id !== day.id ? cityCoordinate(previousDay) : null;
+    const glassOn = document.documentElement?.dataset?.liquidGlass === 'on';
+    const phone = Boolean(window.matchMedia?.('(max-width: 900px)')?.matches);
+    const headerEl = glassOn ? $(phone ? '.mobile-header' : '.map-header') : null;
+    const headerRect = headerEl && (!headerEl.getClientRects || headerEl.getClientRects().length)
+      ? headerEl.getBoundingClientRect() : null;
     const padding = window.JOURNEY_ATLAS_ARRIVAL.routePadding(
-      $('#map').getBoundingClientRect(), $('#arrival-chapter').getBoundingClientRect());
+      $('#map').getBoundingClientRect(), $('#arrival-chapter').getBoundingClientRect(), headerRect);
     const route = mainMap.cameraForBounds(boundsFromCoordinates(coordinates), {padding,maxZoom:12.5});
     const first = arrivalPlan.legs[0], last = arrivalPlan.legs.at(-1);
     const places = [

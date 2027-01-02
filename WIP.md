@@ -166,10 +166,17 @@ hidden opposite-breakpoint WebGL lens allocation (halving iOS Safari WebGL
 contexts), no-op desktop sidebar `backdrop-filter` passes, `feel.css`'s
 `.map-header` specular override, backgrounded-tab booster ticks, and
 per-`pointermove` `getBoundingClientRect()` layout thrashing in
-`bindDismissGesture`. Verified with all **986 tests** (`npm test`) and a clean
-`npm run build`. Live Chrome DevTools inspection could not connect
-(`DevToolsActivePort` absent on host); physical ProMotion iPhone Safari
-verification remains the real test after publication.
+`bindDismissGesture`. 2 January 2027 follow-up (owner screenshot + timing
+direction): updated `arrival-chapter.js` `routePadding()` and `app.js`
+`prepareArrivalView()` / `mapPadding()` to include the floating Liquid Glass
+title bar's rendered height so the start stop and its label stay clear below
+the title; extended the shared arrival route trace by +0.5 s (1.5 s → 2.0 s);
+lengthened `split-flap.js`'s drum cascade (~1.6–2.2 s) so it spills into the
+route animation; and added a dark recessed tray halo + faster departing ghost
+fade during the settled-place FLIP glide. Verified with all **986 tests**
+(`npm test`) and a clean `npm run build`. Live Chrome DevTools inspection could
+not connect (`DevToolsActivePort` absent on host); physical ProMotion iPhone
+Safari verification remains the real test after publication.
 
 ## Heading East final photo batch — 31 December 2026
 

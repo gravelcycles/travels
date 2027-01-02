@@ -41,11 +41,12 @@
 
   // Real Solari drums only spin forward. Compute realistic drum step count
   // proportional to alphabet position (A-E settle earlier, R-Z clatter longer)
-  // while completing crisply within the arrival window (~0.85-1.15 s).
+  // so the board takes ~1.6-2.2 s and spills organically into the 2.0 s route
+  // trace before locking in cleanly ahead of arrival settlement.
   function drumStepsFor(targetChar, index = 0) {
     if (targetChar === ' ') return 1;
     const idx = baseDrumIndex(targetChar);
-    return 4 + Math.round((idx / (DRUM.length - 1)) * 7) + (index % 2);
+    return 8 + Math.round((idx / (DRUM.length - 1)) * 10) + (index % 3);
   }
 
   // Build an ordered unidirectional forward drum sequence ending on targetChar.
@@ -215,8 +216,8 @@
     if (typeof ghost.animate === 'function') {
       const anim = ghost.animate([
         { opacity: 1, transform: 'translate3d(0, 0, 0) scale(1)' },
-        { opacity: 0, transform: 'translate3d(-12px, -4px, 0) scale(.96)' }
-      ], { duration: 220, easing: 'cubic-bezier(.4, 0, 1, 1)', fill: 'forwards' });
+        { opacity: 0, transform: 'translate3d(-14px, -2px, 0) scale(.96)' }
+      ], { duration: 150, easing: 'cubic-bezier(.4, 0, 1, 1)', fill: 'forwards' });
       const cleanup = () => { activeGhosts?.delete(cleanup); try { anim.cancel?.(); } catch {} ghost.remove(); };
       activeGhosts?.add(cleanup);
       anim.finished.then(cleanup, cleanup);
@@ -356,12 +357,12 @@
           return;
         }
         const steps = cell.isArrow
-          ? 4
+          ? 7
           : compact
-            ? Math.min(5, Math.max(3, Math.round(drumStepsFor(cell.target, index) * 0.5)))
+            ? Math.min(6, Math.max(3, Math.round(drumStepsFor(cell.target, index) * 0.38)))
             : drumStepsFor(cell.target, index);
-        const sequence = cell.isArrow ? ['·', '-', '▸', '→'] : drumSequence(cell.target, steps);
-        const delay = Math.min(compact ? 140 : 240, index * (compact ? 14 : 18));
+        const sequence = cell.isArrow ? ['·', '-', '/', '▸', '>', '▸', '→'] : drumSequence(cell.target, steps);
+        const delay = Math.min(compact ? 160 : 360, index * (compact ? 16 : 24));
         tracks.push({
           cell,
           index,
@@ -384,13 +385,13 @@
           if (t >= item.nextAt) {
             const remaining = item.sequence.length - 1 - item.step;
             const isFinal = remaining === 0;
-            const duration = isFinal ? 110 : remaining === 1 ? 86 : 74;
+            const duration = isFinal ? 128 : remaining === 1 ? 96 : 82;
             const nextChar = item.sequence[item.step++];
             flipTile(item.cell, nextChar, false, { duration, isFinal });
             if (item.step < item.sequence.length) {
-              const jitter = ((item.index * 17 + item.step * 11) % 8) - 4;
-              const latch = remaining === 1 ? 18 : remaining === 2 ? 8 : 0;
-              item.nextAt = t + Math.max(duration + 6, 82 + jitter + latch);
+              const jitter = ((item.index * 17 + item.step * 11) % 10) - 5;
+              const latch = remaining === 1 ? 22 : remaining === 2 ? 12 : 0;
+              item.nextAt = t + Math.max(duration + 6, 94 + jitter + latch);
             }
           }
           if (item.step < item.sequence.length) remainingTracks++;

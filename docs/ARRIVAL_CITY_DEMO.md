@@ -64,8 +64,8 @@ the full active stroke or emit a false map error over the moving marker.
 The camera stays stationary throughout route tracing and the arrival hold, then
 uses a direct 900 ms ease into the photo/place-aware city view.
 
-Playback waits for the camera move to finish, then plays for **1.5 seconds**
-(40% shorter than 2.5 seconds), holds the completed route and circle for **0.25
+Playback waits for the camera move to finish, then plays for **2.0 seconds**
+(increased +0.5 s from 1.5 s per 2 January 2027 owner direction), holds the completed route and circle for **0.25
 seconds**, and starts the city zoom. Framing time does not consume travel time.
 Travel itself remains linear.
 Replay arrival uses the same preparation; reduced motion skips it. Changing stops,
@@ -121,7 +121,7 @@ journeys, samples and drafts. No journey ID check or new content flag is used.
 Regression checks cover one-move framing, single application of bounds padding,
 phone/desktop overlay clearance, resize-before-fit, completion/cancellation, overhead pacing,
 switchbacks/backtracking, the exact
-1.5-second travel plus 250 ms hold, synchronized canvas painting and cleanup,
+2.0-second travel plus 250 ms hold, synchronized canvas painting and cleanup,
 sequence/cancellation/reduced-motion checks, city-camera
 fallback and shared template parity for Switzerland–Italy, Alpine Crossing and a
 fresh draft. The site build passes. Desktop and 390 px phone checks exercised

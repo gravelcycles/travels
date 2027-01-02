@@ -42,7 +42,7 @@ test('arrival waits for its camera to finish before drawing or starting its trav
   camera.emit({arrivalCamera:{}});assert.equal(h.controller.phase,'framing','Unrelated map events cannot start playback');
   camera.finish();assert.equal(h.controller.phase,'arrival');assert.deepEqual(h.arrivals,['city']);assert.equal(camera.listeners.size,0);
   h.tick(5000);assert.equal(h.samples.at(-1).progress,0,'Framing time does not consume travel time');
-  h.tick(6500);assert.deepEqual(h.stays,[]);h.tick(6750);assert.deepEqual(h.stays,['city']);
+  h.tick(7000);assert.deepEqual(h.stays,[]);h.tick(7250);assert.deepEqual(h.stays,['city']);
 });
 
 test('arrival uses one direct route fit without zooming out then back in',()=>{
@@ -65,6 +65,17 @@ test('arrival padding clears the overlay and endpoint labels without counting th
     assert.ok(height-phone.top-phone.bottom>=60);
     assert.ok(width-phone.left-phone.right>=224);
   }
+  // Floating Liquid Glass title header above the map must be included in top
+  // padding so the start stop and its Start label never hide behind the title.
+  const fullBleed={top:0,bottom:840,width:760,height:840};
+  const withHeader=routePadding(fullBleed,{top:736,bottom:822},{top:12,bottom:136});
+  assert.equal(withHeader.top,200,'Floating title header height + 64 px endpoint clearance');
+  assert.equal(withHeader.bottom,168);
+  assert.ok(fullBleed.height-withHeader.top-withHeader.bottom>=400);
+  // Short viewport with both floating header and bottom card still preserves usable route height.
+  const tight={top:0,bottom:320,width:390,height:320};
+  const tightPad=routePadding(tight,{top:210,bottom:310},{top:8,bottom:80});
+  assert.ok(tight.height-tightPad.top-tightPad.bottom>=60);
 });
 
 test('multi-stage camera preparation waits for all moves and cancels the remaining stages',()=>{
@@ -165,33 +176,33 @@ test('speed stays continuous across connected legs with different lengths',()=>{
   assert.deepEqual(frame(p,.4,{since:.3}).lines.map(line=>line.segment.id),['long'],'Completed legs are not sent to the map again');
 });
 
-test('travel takes 1.5 seconds, 40 percent less time, then holds the endpoint for 250 ms',()=>{
+test('travel takes 2.0 seconds then holds the endpoint for 250 ms',()=>{
   const h=harness(),p=plan([{id:'rail',geometry:[[0,0],[4,0]]}],routes);
-  assert.equal(p.duration,1500);assert.equal(p.duration/2500,.6);assert.equal(plan(legs,routes).duration,1500);
+  assert.equal(p.duration,2000);assert.equal(plan(legs,routes).duration,2000);
   h.controller.start('smooth',p);h.tick(0);
   let markerUpdates=0,previous=0;
   for(let timestamp=10;timestamp<=1010;timestamp+=10){
     h.tick(timestamp);const f=h.samples.at(-1);
-    assert.equal(f.progress,timestamp/1500);
+    assert.equal(f.progress,timestamp/2000);
     assert.deepEqual(f.lines,[],'The animation must not rebuild GeoJSON');
     if(f.progress>previous)markerUpdates++;
     previous=f.progress;
   }
   assert.equal(markerUpdates,101);
-  h.tick(1499);assert.equal(h.controller.phase,'arrival');assert.deepEqual(h.stays,[]);
-  h.tick(1500);
+  h.tick(1999);assert.equal(h.controller.phase,'arrival');assert.deepEqual(h.stays,[]);
+  h.tick(2000);
   assert.deepEqual(h.samples.at(-1).position,[4,0]);
   assert.deepEqual(h.stays,[]);assert.equal(h.controller.phase,'arrival');
-  h.tick(1749);assert.deepEqual(h.samples.at(-1).position,[4,0]);assert.deepEqual(h.stays,[]);
-  h.tick(1750);
+  h.tick(2249);assert.deepEqual(h.samples.at(-1).position,[4,0]);assert.deepEqual(h.stays,[]);
+  h.tick(2250);
   assert.deepEqual(h.stays,['smooth']);assert.equal(h.queued.size,0);
 });
 
 test('navigation and skip cancel the quarter-second hold without leaving a late zoom',()=>{
   const h=harness(),p=plan(legs,routes);
-  h.controller.start('first',p);h.tick(0);h.tick(1500);const stale=[...h.queued.values()][0];
-  h.controller.start('second',p);stale(1750);assert.deepEqual(h.stays,[]);
-  h.tick(0);h.tick(1500);h.controller.stay();assert.deepEqual(h.stays,['second']);assert.equal(h.queued.size,0);
+  h.controller.start('first',p);h.tick(0);h.tick(2000);const stale=[...h.queued.values()][0];
+  h.controller.start('second',p);stale(2250);assert.deepEqual(h.stays,[]);
+  h.tick(0);h.tick(2000);h.controller.stay();assert.deepEqual(h.stays,['second']);assert.equal(h.queued.size,0);
 });
 
 function drawingHarness(p){

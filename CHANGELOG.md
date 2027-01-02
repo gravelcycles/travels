@@ -1,5 +1,20 @@
 # Changelog
 
+## 2 January 2027 — Floating title clearance in arrival framing, +0.5 s route trace, and longer split-flap board
+
+- Included the floating Liquid Glass `.map-header` / `.mobile-header` height
+  in `arrival-chapter.js` `routePadding()` (and expanded `mapPadding()` top
+  clearance in `app.js`) so the start stop and northernmost endpoint labels
+  never sit cut off behind the floating title bar.
+- Increased the shared arrival route trace duration by +0.5 s (from 1.5 s to
+  2.0 s, keeping the 250 ms arrival hold) across every atlas, demo and draft
+  ([O09](docs/OWNER_DECISIONS.md#standing-decisions-and-acceptance-checks)).
+- Extended the Solari split-flap `FROM → TO` drum cascade (`split-flap.js`)
+  to ~1.6–2.2 s so the mechanical board spills naturally into the 2.0 s route
+  animation, and added a recessed dark cassette halo + faster departing ghost
+  fade (`arrival-chapter.css`) so gliding destination tiles never overhang the
+  settled plaque awkwardly.
+
 ## 1 January 2027 — Photo viewer flash/jump elimination and 120 Hz / Liquid Glass polish
 
 - Eliminated mobile fullscreen photo viewer flashes and jumps in

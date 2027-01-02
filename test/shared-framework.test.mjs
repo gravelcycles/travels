@@ -384,7 +384,7 @@ test('full-trip Replay stays inaccessible while arrival works for reference, dem
     const segments = day.segmentIds.map(id=>journey.segments.find(s=>s.id===id));
     const plan = globalThis.JOURNEY_ATLAS_ARRIVAL.plan(segments,s=>s.geometry||routes[s.id]||[s.from,s.to].map(id=>journey.places.find(p=>p.id===id)).filter(Boolean).map(p=>[p.lng,p.lat]));
     assert.ok(plan.legs.length,journey.id);
-    assert.equal(plan.duration,1500); assert.equal(plan.arrivalHold,250);
+    assert.equal(plan.duration,2000); assert.equal(plan.arrivalHold,250);
     assert.ok(globalThis.JOURNEY_ATLAS_ARRIVAL.frame(plan,.5).position.every(Number.isFinite));
   }
   const studio = read(repo,'studio/index.html');
@@ -404,7 +404,7 @@ test('arrival and stay controls inherit across reference, demo and fresh draft w
     const segments=day.segmentIds.map(id=>journey.segments.find(s=>s.id===id)).filter(Boolean);
     const coordinate=s=>s.geometry||routes[s.id]||[];
     const plan=globalThis.JOURNEY_ATLAS_ARRIVAL.plan(segments,coordinate);
-    assert.equal(plan.duration,1500,'Every journey inherits the same 1.5-second arrival');
+    assert.equal(plan.duration,2000,'Every journey inherits the same 2.0-second arrival');
     assert.equal(plan.arrivalHold,250,'Every journey inherits the quarter-second arrival pause');
     const place=journey.places.find(p=>p.id===(day.destinationId||day.placeId));
     const center=place?[place.lng,place.lat]:null;
@@ -1595,7 +1595,7 @@ test('arrival completion preserves selected routes for reference, demo, city sto
       const h=arrivalRouteHarness(journey,routes,day.id);
       const paints=()=>h.layers().filter(layer=>layer.id.startsWith('main-')).map(({id,paint})=>({id,paint}));
       const expected=paints();
-      h.start();if(h.context.arrivalPlan.legs.length){h.tick(0);h.tick(1750);}
+      h.start();if(h.context.arrivalPlan.legs.length){h.tick(0);h.tick(2250);}
       assert.equal(h.context.phase,'stay',`${journey.id}: ${day.id}`);
       assert.deepEqual(paints(),expected,'Completion retains transport colors, patterns, width, opacity and context');
       for(const layer of h.layers().filter(layer=>layer.id.startsWith('arrival-guide-')))assert.equal(layer.layout.visibility,'none','The transient gray guide cannot cover restored routes');

@@ -57,9 +57,9 @@ test('completed, skipped, repeated and reduced-motion arrivals retain active rou
     for(const id of ['rail','bus'])for(const part of ['line','casing'])assert.equal(h.map.getLayer(`arrival-guide-${part}-${id}`).layout.visibility,'none','The gray guide must not cover the active route after playback');
     assert.equal(h.map.getLayer('main-casing-bus').paint['line-opacity'],0,'TBD gaps stay transparent');
   };
-  h.start();h.tick(0);h.tick(1750);check();
+  h.start();h.tick(0);h.tick(2250);check();
   h.start();h.skip();check();
-  h.start();h.tick(0);h.tick(1750);check();
+  h.start();h.tick(0);h.tick(2250);check();
   h.start(true);check();
   assert.equal(h.cameraMoves.length,4,'Each stay still frames the destination');
 });
